@@ -11,17 +11,28 @@ Made by Ferran on 6 Dec 2026. The colours are the display's own: blue `#4FB6E3` 
 ## Where the app shows them
 
 - **Start screen:** `Logo.svelte` draws the one-colour logo inline in `currentColor`, so it takes the page's `moon` like the title under it. Its height is `min(168px, 24dvh)`, so it fits from 375 × 600 pt with both rider buttons. It is hidden from screen readers: the title next to it names the app. Ride screens stay without it (3C, Direction: nothing but the band is loud).
-- **Home Screen icon:** `display/src/assets/apple-touch-icon.png`, 180 × 180, linked from `display/index.html` with `<link rel="apple-touch-icon">`. Vite builds it into `/assets/` with a hash in its name, so the server's existing `/assets` route serves it with the year-long cache; the server is unchanged. iOS takes the icon when the page is added to the Home Screen, so an icon added before this change stays as it was until it is removed and added again.
+- **Home Screen icon:** `display/public/apple-touch-icon.png`, 180 × 180, opaque. Vite copies it unchanged to the root of the built display, and `display/index.html` links it with `<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">`. The server answers `/apple-touch-icon.png` and `/apple-touch-icon-precomposed.png` with it (`no-cache`, so a new icon reaches the phone), or 404 when the display has none. iOS takes the icon when the page is added to the Home Screen, so an icon added before stays as it was until it is removed and added again.
+- **Why at the root (6 Dec 2026):** with the icon only under `/assets/` (hashed name), Safari's share sheet showed it, but iOS 26's Add to Home Screen sheet showed a letter "W". Others saw the same on iOS 26 and fixed it by serving the icon at the root paths iOS probes (assumption B-1).
 
 Regenerate the 180 px icon after changing the 1024 px one, from the repository root:
 
 ```
-uv run --with pillow python -c "from PIL import Image; Image.open('docs/brand/app-icon-1024.png').convert('RGB').resize((180, 180), Image.Resampling.LANCZOS).save('display/src/assets/apple-touch-icon.png', optimize=True)"
+uv run --with pillow python -c "from PIL import Image; Image.open('docs/brand/app-icon-1024.png').convert('RGB').resize((180, 180), Image.Resampling.LANCZOS).save('display/public/apple-touch-icon.png', optimize=True)"
 ```
 
 ## Before merging into main
 
-Made on `feature/garmin-upload`, outside the approved phase documents. 3C needs a revision first: the Start screen with the logo; the Safari rules' row on Add to Home Screen, now with the icon and with iOS 26 opening every Home Screen page as a web app by default (Safari's bars hidden, A-59 then in use); Figure 8 regenerated.
+Made on `feature/garmin-upload`, outside the approved phase documents. Before merging:
+
+- 3C revision: the Start screen with the logo; the Safari rules' row on Add to Home Screen, now with the icon and with iOS 26 opening every Home Screen page as a web app by default (Safari's bars hidden, A-59 then in use); Figure 8 regenerated.
+- ICD IF-07: the HTTPS site's two icon paths.
+- S-ICN-01 (`tests/web/test_server.py`) mapped to a catalogue ID.
+
+## Assumptions
+
+| ID | Assumption | Source | Check |
+|---|---|---|---|
+| B-1 | iOS 26's Add to Home Screen takes the icon from the site root (`/apple-touch-icon.png` or the precomposed name) when the linked one isn't used, and shows a letter when neither answers with a PNG | Two projects' fixes for the same symptom: github.com/thats-it-dev/pi-web/pull/6, github.com/nuotsu/mlb/pull/76; not in Apple's documentation | Add to Home Screen on the iPhone shows the shield after this change |
 
 ## Sources
 
