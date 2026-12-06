@@ -5,7 +5,8 @@ HTTP site that redirects and serves the root certificate for set-up
 (ICD IF-07; 3A, web/server; APP-410, APP-816).
 
 `/`, `/assets/*`, `/ws`, the FIT download `/rides/{ride_id}/ride.fit`
-(APP-610), and port 80.
+(APP-610), the Home Screen icon at the two root paths iOS asks for, and
+port 80.
 """
 
 import logging
@@ -22,6 +23,9 @@ logger = logging.getLogger(__name__)
 
 ASSETS_CACHE: Final[str] = "public, max-age=31536000, immutable"
 ROOT_CERT_PATH: Final[str] = "/setup/root.crt"
+TOUCH_ICON: Final[str] = "apple-touch-icon.png"
+TOUCH_ICON_PATHS: Final[tuple[str, ...]] = (
+    "/apple-touch-icon.png", "/apple-touch-icon-precomposed.png")
 
 WsHandler = Callable[[web.Request], Awaitable[web.StreamResponse]]
 
@@ -44,6 +48,7 @@ def https_app(static: Path, ws: WsHandler,
               rides: Path | None = None) -> web.Application:
     """Return the HTTPS site: display, assets, WebSocket, FIT files."""
     index = static / "index.html"
+    icon = static / TOUCH_ICON
 
     async def fit_file(request: web.Request) -> web.StreamResponse:
         ride_dir = None if rides is None else ride_path(
@@ -62,6 +67,12 @@ def https_app(static: Path, ws: WsHandler,
             return web.Response(status=503, text="display not built\n")
         return web.FileResponse(index, headers={"Cache-Control": "no-cache"})
 
+    async def touch_icon(_request: web.Request) -> web.StreamResponse:
+        if not icon.is_file():
+            return web.Response(status=404, text="no icon\n")
+        return web.FileResponse(icon, headers={
+            "Content-Type": "image/png", "Cache-Control": "no-cache"})
+
     async def cache_assets(request: web.Request,
                            response: web.StreamResponse) -> None:
         if request.path.startswith("/assets/") and response.status == 200:
@@ -71,6 +82,8 @@ def https_app(static: Path, ws: WsHandler,
     app.router.add_get("/", page)
     app.router.add_get("/ws", ws)
     app.router.add_get("/rides/{ride_id}/ride.fit", fit_file)
+    for path in TOUCH_ICON_PATHS:
+        app.router.add_get(path, touch_icon)
     if (static / "assets").is_dir():
         app.router.add_static("/assets", static / "assets")
     app.on_response_prepare.append(cache_assets)

@@ -12,7 +12,8 @@ from yarl import URL
 from tests.support.app_rig import INDEX, TLS, app_config
 from wow.adapters.clock_system import SystemClock
 from wow.app.main import App
-from wow.web.server import ASSETS_CACHE, redirect_target
+from wow.web.server import (ASSETS_CACHE, TOUCH_ICON, TOUCH_ICON_PATHS,
+                            redirect_target)
 
 KEY_PATHS = (
     "/setup/root.key", "/setup/server.key", "/setup/../tls/server.key",
@@ -22,6 +23,7 @@ KEY_PATHS = (
 
 
 DECOY = "-----BEGIN PRIVATE KEY-----\ndecoy\n"
+ICON = b"\x89PNG\r\n\x1a\nicon"
 
 
 def plant_decoys(tmp: Path) -> None:
@@ -119,3 +121,23 @@ async def test_no_path_reaches_a_key(app: App, path: str) -> None:
                 body = await response.read()
                 assert b"PRIVATE KEY" not in body
                 assert response.status in (301, 403, 404)
+
+
+@pytest.mark.case("S-ICN-01")
+@pytest.mark.asyncio
+async def test_touch_icon_at_both_root_paths(app: App,
+                                             tmp_path: Path) -> None:
+    https, _ = app.ports
+    async with aiohttp.ClientSession() as session:
+        for path in TOUCH_ICON_PATHS:
+            async with session.get(f"https://127.0.0.1:{https}{path}",
+                                   ssl=trusting()) as response:
+                assert response.status == 404
+        (tmp_path / "static" / TOUCH_ICON).write_bytes(ICON)
+        for path in TOUCH_ICON_PATHS:
+            async with session.get(f"https://127.0.0.1:{https}{path}",
+                                   ssl=trusting()) as response:
+                assert response.status == 200
+                assert response.headers["Content-Type"] == "image/png"
+                assert response.headers["Cache-Control"] == "no-cache"
+                assert await response.read() == ICON
