@@ -134,7 +134,7 @@ async def test_touch_icon_at_both_root_paths(app: App,
                                    ssl=trusting()) as response:
                 assert response.status == 404
         (tmp_path / "static" / TOUCH_ICON).write_bytes(ICON)
-        for path in TOUCH_ICON_PATHS:
+        for path in (*TOUCH_ICON_PATHS, f"{TOUCH_ICON_PATHS[0]}?v=2"):
             async with session.get(f"https://127.0.0.1:{https}{path}",
                                    ssl=trusting()) as response:
                 assert response.status == 200
