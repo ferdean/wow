@@ -281,6 +281,7 @@ describe("S-DSP-06 SL-07 to SL-09 screens", () => {
 
   it("greets with a Start button unless a ride runs", async () => {
     render(App, { props: { link: fakeLink(golden("home")), greet: true } });
+    expect(document.querySelector(".start svg[aria-hidden='true'] path")).toBeTruthy();
     await fireEvent.click(dom.getByText("Start"));
     expect(dom.getByText("WitchesOnWheels")).toBeTruthy();
     expect(dom.getByText("Free ride")).toBeTruthy();
