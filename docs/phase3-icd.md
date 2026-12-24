@@ -1,6 +1,6 @@
 # Phase 3B — Interface Control Document (ICD)
 
-**Status:** draft; revision 6, 25 Nov 2026. Revision 6 sets every built-in workout's targets in percent of FTP and adds eight built-ins (IF-13, 4.13), at Ferran's request of 25 Nov 2026; a draft until he approves it. Revision 5, approved on 18 Nov 2026, applies the changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): the trainer session's retry and release rules and its spin-down events, the simulator's server methods, the ride state machine's events and actions as built, the journal's and `meta.json`'s fields, the display messages as built (among them the route message, `set_route`, `viewport` and `rtt_ms`), the HTTP details, header-based authentication and the upload fields, `settings.json` with the rider's weight and the route, the `routes` folder, `[web] listen` and `[system] led`, and the FIT fields of a ride along a route. Approved by Ferran, 11 Nov 2026, as part of Phase 3; revision 4, 11 Nov 2026, applied the changes Ferran approved with the Phase 4 findings: the idle finish of a paused ride, how a free ride starts, the `Clock` port with `sleep_until`, the timing messages of the display and the ride's `timing.jsonl`, `due_mono_ms` in the journal, rounding with halves up, the simulator's adapter fault, and display qualification by inspection. Revision 3 restructured Part 3B as an Interface Control Document at Ferran's request and applied his comments of 11 Nov: the unit-naming rule (AD-20), GATT client and server names (AD-21), recording that starts at the first pedal stroke (APP-301), and his ramp-test protocol (IF-13). Builds on the Phase 3A architecture (revision 6), the Phase 1 requirements (revision 9) and the Phase 2 record (revision 14).
+**Status:** draft; revision 7, 24 Dec 2026. Revision 7 adds the interfaces of version 0.8.2 (Phase 5, section 53): Garmin Connect (new IF-14), the riders in IF-06, IF-09 and IF-10, and the Home Screen icon in IF-07. A draft, together with revision 6, until Ferran approves it. Revision 6 (25 Nov 2026) sets every built-in workout's targets in percent of FTP and adds eight built-ins (IF-13, 4.13), at Ferran's request of 25 Nov 2026. Revision 5, approved on 18 Nov 2026, applies the changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): the trainer session's retry and release rules and its spin-down events, the simulator's server methods, the ride state machine's events and actions as built, the journal's and `meta.json`'s fields, the display messages as built (among them the route message, `set_route`, `viewport` and `rtt_ms`), the HTTP details, header-based authentication and the upload fields, `settings.json` with the rider's weight and the route, the `routes` folder, `[web] listen` and `[system] led`, and the FIT fields of a ride along a route. Approved by Ferran, 11 Nov 2026, as part of Phase 3; revision 4, 11 Nov 2026, applied the changes Ferran approved with the Phase 4 findings: the idle finish of a paused ride, how a free ride starts, the `Clock` port with `sleep_until`, the timing messages of the display and the ride's `timing.jsonl`, `due_mono_ms` in the journal, rounding with halves up, the simulator's adapter fault, and display qualification by inspection. Revision 3 restructured Part 3B as an Interface Control Document at Ferran's request and applied his comments of 11 Nov: the unit-naming rule (AD-20), GATT client and server names (AD-21), recording that starts at the first pedal stroke (APP-301), and his ramp-test protocol (IF-13). Builds on the Phase 3A architecture (revision 7), the Phase 1 requirements (revision 10) and the Phase 2 record (revision 14).
 
 ## 1 Scope
 
@@ -17,7 +17,7 @@
 
 ### 1.2 System overview
 
-WitchesOnWheels runs structured workouts on a Van Rysel D100 smart trainer, reads a Garmin HRM 200 heart-rate strap, records each ride and uploads it to intervals.icu. The `wow` app on the Pi does all of this; the iPhone shows a page served by the Pi. The architecture is in Phase 3A.
+WitchesOnWheels runs structured workouts on a Van Rysel D100 smart trainer, reads a Garmin HRM 200 heart-rate strap, records each ride and uploads it to intervals.icu and, if the rider wants, to Garmin Connect. The `wow` app on the Pi does all of this; the iPhone shows a page served by the Pi. The architecture is in Phase 3A.
 
 ### 1.3 Document overview
 
@@ -58,19 +58,20 @@ WitchesOnWheels runs structured workouts on a Van Rysel D100 smart trainer, read
 | RD-06 | intervals.icu API: forum thread "API access to Intervals.icu" and the API Integration Cookbook | as read 10 Nov 2026 | forum.intervals.icu |
 | RD-07 | Garmin, FIT Activity File; Encoding FIT Activity Files | as read 10 Nov 2026 | developer.garmin.com/fit |
 | RD-08 | Garmin FIT Python SDK, with its profile as installed | 21.221.0 | pypi.org/project/garmin-fit-sdk |
-| RD-09 | Phase 0 record | revision 2 | `docs/phase0-discovery.md` |
-| RD-10 | Phase 1 requirements | revision 9 | `docs/phase1-requirements.md` |
+| RD-09 | Phase 0 record | revision 3 | `docs/phase0-discovery.md` |
+| RD-10 | Phase 1 requirements | revision 10 | `docs/phase1-requirements.md` |
 | RD-11 | Phase 2 record (findings F-1 to F-50) | revision 14 | `docs/phase2-spikes.md` |
-| RD-12 | Phase 3A architecture | revision 6 | `docs/phase3-arch.md` |
-| RD-13 | Phase 3C display design | revision 3 | `docs/phase3-display.md` |
+| RD-12 | Phase 3A architecture | revision 7 | `docs/phase3-arch.md` |
+| RD-13 | Phase 3C display design | revision 4 | `docs/phase3-display.md` |
 | RD-14 | Zwift Insider, Zwift's ramp test (20 W per minute; FTP as 75 % of the best minute) | — | zwiftinsider.com |
-| RD-15 | Phase 4 test plan | revision 5 | `docs/phase4-test-plan.md` |
-| RD-16 | Phase 5 implementation (decisions IM-01 to IM-151, findings SF-1 to SF-44) | revision 15 | `docs/phase5-implementation.md` |
+| RD-15 | Phase 4 test plan | revision 6 | `docs/phase4-test-plan.md` |
+| RD-16 | Phase 5 implementation (decisions IM-01 to IM-165, findings SF-1 to SF-54) | revision 16 | `docs/phase5-implementation.md` |
 | RD-17 | GPX 1.1 schema (`trk`, `trkseg`, `trkpt`, `rte`, `rtept`, `lat` and `lon` in WGS84 decimal degrees, `ele` in metres, `name`) | 1.1 | topografix.com/GPX/1/1 |
 | RD-18 | Allen and Coggan's 20-minute FTP test (20 min at 65 %, 3 × 1 min fast pedaling with 1 min between, 5 min at 65 %, 5 min all out, 10 min at 65 %, 20 min all out, 10–15 min at 65 %; FTP = 95 % of the 20-minute average), as replicated in Table 1 of a study on PubMed Central | as read 25 Nov 2026 | pmc.ncbi.nlm.nih.gov/articles/PMC6886609 |
 | RD-19 | Coggan's power levels in % of FTP (1 below 55, 2 56–75, 3 76–90, 4 91–105, 5 106–120, 6 121–150); sweet spot at 88–94 % | as read 25 Nov 2026 | trainingpeaks.com |
 | RD-20 | Rønnestad, Hansen, Nygaard and Lundby, Scand J Med Sci Sports 30(5):849–857: short intervals of 3 series of 13 × (30 s on, 15 s off) with 3 min between series | 2020 | pubmed.gov/31977120 |
 | RD-21 | Helgerud et al., Med Sci Sports Exerc 39(4):665–671: 4 × 4 min at 90–95 % of HRmax with 3 min active recovery at 70 % of HRmax | 2007 | pubmed.ncbi.nlm.nih.gov/17414804 |
+| RD-22 | python-garminconnect (`garminconnect`), unofficial Garmin Connect client; its source as installed | 0.3.20 | github.com/cyberjunky/python-garminconnect |
 
 ## 3 Interface identification
 
@@ -88,6 +89,7 @@ flowchart TB
         ports["GattConnector<br/>GattClient"]
         store["store_files<br/>fit_garmin"]
         icu["intervals_icu"]
+        gcu["garmin_connect"]
     end
     subgraph radio["Bluetooth LE: GATT servers"]
         d100["Van Rysel D100<br/>FTMS"]
@@ -95,6 +97,7 @@ flowchart TB
     end
     disk[("microSD<br/>/var/lib/wow")]
     cloud(["intervals.icu"])
+    garmin(["Garmin Connect"])
     laptop["Laptop<br/>build and release"]
 
     page <-->|"IF-06 WebSocket<br/>IF-07 HTTPS"| web
@@ -107,6 +110,8 @@ flowchart TB
     store -->|"IF-09 ride files<br/>IF-10 settings, routes<br/>IF-11 Bluetooth log<br/>IF-12 FIT"| disk
     shell <--> icu
     icu <-->|"IF-08 REST"| cloud
+    shell --> gcu
+    gcu -->|"IF-14 upload"| garmin
     laptop -->|"release: wheel and built display"| pi
     core -.->|"IF-13 built-in workouts"| store
 ```
@@ -120,14 +125,15 @@ flowchart TB
 | IF-03 | Bluetooth ports | Internal software | Connectors (developed) | App shell | Python calls | App shell | must | APP-819, APP-820, APP-822 |
 | IF-04 | Core state-machine contract | Internal software | Core (developed) | App shell | Python calls | App shell | must | APP-804, APP-812, APP-821 |
 | IF-05 | Device ports | Internal software | `device_manager` (developed) | Controllers | Python calls | Controllers | must | APP-102, APP-318, APP-319 |
-| IF-06 | Display WebSocket | Human-machine | `web/hub` (developed) | Display (developed) | WebSocket over TLS, Wi-Fi | Display | must | APP-401 to APP-416, APP-802, APP-803, APP-807, APP-902, APP-906, APP-909, APP-910 |
-| IF-07 | HTTP endpoints | Human-machine | `web/server` (developed) | Safari (fixed) | HTTPS, HTTP | Safari | must | APP-410, APP-610, APP-816 |
+| IF-06 | Display WebSocket | Human-machine | `web/hub` (developed) | Display (developed) | WebSocket over TLS, Wi-Fi | Display | must | APP-401 to APP-416, APP-802, APP-803, APP-807, APP-902, APP-906, APP-909, APP-910, APP-922, APP-923 |
+| IF-07 | HTTP endpoints | Human-machine | `web/server` (developed) | Safari (fixed) | HTTPS, HTTP | Safari | must | APP-410, APP-417, APP-610, APP-816 |
 | IF-08 | intervals.icu REST | External service | intervals.icu (fixed) | `intervals_icu` | HTTPS, internet | App | must | APP-201, APP-202, APP-210, APP-607 to APP-609, APP-613, APP-817, APP-818 |
-| IF-09 | Ride files | Storage | `recorder` (developed) | `recovery`, history, tests | Files on microSD | App | must | APP-208, APP-601 to APP-612, APP-808, APP-809, APP-814, APP-903, APP-908 |
-| IF-10 | Settings, configuration and routes | Storage | `store_files`, installer, rider (developed; GPX files from third parties) | `main`, settings, `route_catalog` | Files on microSD | App, installer, rider | must | APP-701 to APP-709, APP-817, APP-901, APP-902, APP-907 |
+| IF-09 | Ride files | Storage | `recorder` (developed) | `recovery`, history, tests | Files on microSD | App | must | APP-208, APP-601 to APP-612, APP-808, APP-809, APP-814, APP-903, APP-908, APP-925, APP-926 |
+| IF-10 | Settings, configuration and routes | Storage | `store_files`, installer, rider (developed; GPX files from third parties) | `main`, settings, `route_catalog` | Files on microSD | App, installer, rider | must | APP-701 to APP-710, APP-817, APP-831, APP-901, APP-902, APP-907, APP-921, APP-924, APP-928, APP-929 |
 | IF-11 | Bluetooth log and replay | Storage | `ble_log` (developed) | `ble_replay`, tests | Files | App | must | APP-813, APP-820 |
 | IF-12 | FIT activity file | Storage, external format | `fit_garmin` (developed) | intervals.icu, Garmin Connect (fixed) | File | App | must | APP-601, APP-604, APP-605, APP-815, APP-904 |
 | IF-13 | Built-in workout files | Storage | Repository (developed) | `workout_catalog`, `intervals_doc` | Files in the package | App | should | APP-211 |
+| IF-14 | Garmin Connect upload | External service | Garmin Connect (fixed) | `garmin_connect`, `garmin_cli` | HTTPS, internet | App; rider for the sign-in | should | APP-614 to APP-617, APP-710, APP-818, APP-831 |
 
 ## 4 Interface definitions
 
@@ -822,7 +828,7 @@ sequenceDiagram
 
 #### 4.6.3 Messages, Pi to page (`display/src/types/protocol.ts`)
 
-As built for app version 0.8.0.
+As built for app version 0.8.2.
 
 ```typescript
 export type LinkState = "not_configured" | "searching" | "connected" | "not_found" | "dropout";
@@ -869,6 +875,9 @@ export type Warning =
   | { kind: "spindown_requested" }
   | { kind: "workouts_offline"; downloaded_utc: string };
 
+// Only with a [riders] table in wow.toml: who rides now, at which FTP (APP-922).
+export interface Riders { active: string; ftp: number; list: { id: string; name: string }[] }
+
 export interface View {
   type: "view"; seq: number; sent_mono_ms: number;
   data_mono_ms: number | null;      // arrival of the newest trainer or strap value shown (APP-803)
@@ -876,6 +885,7 @@ export interface View {
   hrm_battery_pct: number | null;
   warnings: Warning[];
   screen: Screen;
+  riders?: Riders;
 }
 
 export type Screen =
@@ -929,6 +939,7 @@ export interface Metrics {
 export interface RiddenRoute { name: string; distance_m: number | null; ascent_m: number | null }
 export interface SummaryScreen {
   name: "summary"; ride_id: string; title: string; start_utc: string; metrics: Metrics; upload: UploadState;
+  garmin_upload: UploadState | null; // null while Garmin isn't signed in and the ride never went there
   past: boolean;                    // opened from Past rides: download, upload and delete offered (IM-98)
   route: RiddenRoute | null;        // APP-906
 }
@@ -936,7 +947,7 @@ export interface SummaryScreen {
 export interface HistoryScreen {
   name: "history";
   rides: { ride_id: string; start_utc: string | null; title: string; duration: number | null; tss: number | null;
-           upload: UploadState }[];
+           upload: UploadState; garmin_upload: UploadState | null }[];
   free_mb: number;
 }
 
@@ -953,7 +964,8 @@ export interface FoundDevice { address: string; name: string | null; rssi_dbm: n
 export interface SettingsScreen {
   name: "settings";
   ftp: number; zones_pct: number[]; lead_time: number; battery_warn_pct: number; rider_kg: number;
-  upload_on: boolean; intervals_account_set: boolean; cert_valid_until: string | null;
+  upload_on: boolean; intervals_account_set: boolean; garmin_upload_on: boolean; garmin_signed_in: boolean;
+  cert_valid_until: string | null;
   trainer: { address: string; name: string | null } | null;
   hrm: { address: string; name: string | null } | null;
   scan: { kind: "trainer" | "hrm"; running: boolean; found: FoundDevice[] } | null;
@@ -992,8 +1004,10 @@ export type Down = Hello | Plan | RouteMap | View | Ack | Pong;
 | `days_left` | days | ≥ 0 | APP-830 |
 | `rssi_dbm` | dBm | −100 to 0 | Scan list |
 | `*_utc` | ISO 8601 | — | Display only |
+| `riders.active`, `riders.list[].id` | — | 1 to 32 of a–z, 0–9 and - | A rider's ID (4.10) |
+| `riders.list[].name` | — | 1 to 24 characters | The name the display shows |
 
-The API key never appears in any message; Settings only says whether one is stored (APP-817).
+The API key never appears in any message; Settings only says whether one is stored (APP-817). The same holds for the Garmin Connect tokens (APP-831).
 
 #### 4.6.5 Messages, page to Pi
 
@@ -1029,14 +1043,16 @@ export type Up = Command | Ping | Painted | Viewport;
 | `back` | — | any but ride | — | — |
 | `open_history`, `open_ride` | `ride_id` for `open_ride` | home, history | — | APP-611 |
 | `upload_retry` | `ride_id` | summary (also a past ride's), history | — | APP-608, APP-609 |
+| `garmin_upload_retry` | `ride_id` | summary (also a past ride's), history | — | APP-615 to APP-617 |
 | `delete_ride` | `ride_id` | history, a past ride's summary | yes | APP-612 |
 | `open_calibration`, `calibration_start`, `calibration_cancel` | — | home, calibration | — | APP-501 to APP-505 |
 | `open_settings`, `settings_set` | `key`, `value` | settings | — | APP-701 to APP-705, APP-709 |
 | `intervals_account_set` | `athlete_id`, `api_key` | settings | — | APP-706 |
 | `device_scan`, `device_choose` | `kind`; `address` for choose | settings | — | APP-114 |
 | `recovery_continue`, `recovery_finish` | — | home | — | APP-809 |
+| `rider_choose` | `rider`: an ID of `riders.list` | home, pre_ride, summary, history, settings; not during a ride or calibration | — | APP-922, APP-923 |
 
-The page's Start screen (3C) sends nothing: it only opens the page's view of Home. `set_route` can't be sent through `settings_set` (IM-133).
+The page's Start screen (3C) sends nothing with one rider: it only opens the page's view of Home. With several it sends `rider_choose` when the rider tapped isn't the one riding now. After `rider_choose` the Pi shows Home; an ID that isn't listed, or no riders at all, answers `bad_request`. `set_route` can't be sent through `settings_set` (IM-133).
 
 #### 4.6.6 Error handling
 
@@ -1091,6 +1107,7 @@ sequenceDiagram
 | 443 | `GET /assets/*` | Built files with hashed names, cached for a year (`immutable`) | AD-17, AD-19 |
 | 443 | `GET /ws` | WebSocket upgrade (IF-06) | APP-807 |
 | 443 | `GET /rides/{ride_id}/ride.fit` | FIT file, `Content-Disposition: attachment`, name `wow-<yyyy-mm-dd>-<title>.fit`, the title reduced to letters, digits and dashes; the ride ID is checked against its pattern, so no path leaves `rides/` (IM-98) | APP-610 |
+| 443 | `GET /apple-touch-icon.png`, `GET /apple-touch-icon-precomposed.png` | The app's icon, 180 × 180 PNG, `Cache-Control: no-cache`; `404` when the built display has none. iOS asks for these at the site's root (A-79) | APP-417 |
 | 80 | `GET /setup/root.crt` | The private root certificate only, never a key | APP-816 |
 | 80 | anything else | `301` to `https://wow.local` + same path; the HTTPS port is kept in `Location` when it isn't 443 (IM-30) | APP-816 |
 
@@ -1103,7 +1120,7 @@ Unknown paths on 443 answer `404`; a missing ride file answers `404` with a shor
 | Item | Value |
 |------|-------|
 | Provider | intervals.icu, fixed |
-| Consumer | `adapters/intervals_icu`, the only module that talks to the internet (APP-818) |
+| Consumer | `adapters/intervals_icu`, the only module that talks to intervals.icu (APP-818) |
 | Base URL | `https://intervals.icu/api/v1` |
 | Authentication | HTTP basic, user `API_KEY`, password the rider's key, sent as an `Authorization` header built with `aiohttp.encode_basic_auth`: aiohttp 3.14.5 marks `BasicAuth` and `ClientSession(auth=...)` deprecated, to go in aiohttp 4 (RD-05, RD-06; IM-54) |
 | Timeout | `HTTP_TIMEOUT = 20` s per call (**design**) |
@@ -1164,7 +1181,7 @@ stateDiagram-v2
 | `UPLOAD_RETRY_INTERVAL` | 900 | s | APP-608 |
 | `UPLOAD_GIVE_UP_AFTER` | 604800 | s (7 days) | APP-608 |
 
-The state lives in the ride's `meta.json`, so retries survive restarts (APP-608): `upload` (the state), `upload_first_utc`, `upload_last_utc` and `upload_attempts` (IM-97). One worker uploads; it waits until the ride's final `meta.json` is written. An upload found in `uploading` at start is retried. A manual retry starts the count over, also after `done`. Without an intervals.icu account nothing is sent and rides stay `pending`; an account entered in Settings starts them at once (IM-106). Rides on simulated devices start in `off`, whatever the setting says; "Upload now" on their Summary still sends one (IM-137).
+The state lives in the ride's `meta.json`, so retries survive restarts (APP-608): `upload` (the state), `upload_first_utc`, `upload_last_utc` and `upload_attempts` (IM-97). One worker uploads; it waits until the ride's final `meta.json` is written. An upload found in `uploading` at start is retried. A manual retry starts the count over, also after `done`. Without an intervals.icu account nothing is sent and rides stay `pending`; an account entered in Settings starts them at once (IM-106). Rides on simulated devices start in `off`, whatever the setting says; "Upload now" on their Summary still sends one (IM-137). With several riders, each ride is sent through the account of the rider in its `meta.json`; the rides of a rider without an account wait, and don't hold up the others' (APP-925).
 
 ### 4.9 IF-09 Ride files
 
@@ -1185,6 +1202,8 @@ classDiagram
         start_utc, boot_id
         metrics
         upload, upload_first_utc, upload_last_utc, upload_attempts
+        garmin_upload and its three fields
+        rider (with several riders)
         finished_mono_ms, files_mono_ms
         route, rider_kg (on a route)
     }
@@ -1229,6 +1248,8 @@ classDiagram
 | `finished_mono_ms` | ms, Pi monotonic | When the ride finished |
 | `files_mono_ms` | ms, Pi monotonic | When `ride.fit` was on disk; RR-12 takes the difference |
 | `upload_first_utc`, `upload_last_utc`, `upload_attempts` | ISO 8601, count | 4.8.3 |
+| `garmin_upload`, `garmin_upload_first_utc`, `garmin_upload_last_utc`, `garmin_upload_attempts` | state, ISO 8601, count | The same for Garmin Connect (4.14.3); absent on rides from before the Garmin upload, which counts as `off` |
+| `rider` | — | The ID of the rider the ride belongs to; absent without a `[riders]` table and on rides from before it, which are the first rider's (APP-925, APP-926) |
 | `route` | — | On a ride along a route: `file`, `name`; at Finish also `distance_m`, `ascent_m`, `descent_m` (m) and `max_speed_mps` (m/s) of the ride along it |
 | `rider_kg` | kg | The weight the route model used (APP-709) |
 
@@ -1343,6 +1364,7 @@ A check adds half of `rtt_ms` to each measured delay before comparing it with th
 | `battery_warn_pct` | % | 5 to 50, 5 | 20 |
 | `free_ride_level_pct` | % of range | 0 to 100, 5 | 0 |
 | `upload_on` | — | true, false | true |
+| `garmin_upload_on` | — | true, false | false (APP-614) |
 | `trainer`, `hrm` | — | address and name | none |
 | `rider_kg` | kg | 40 to 150, 1 | 75 (APP-709) |
 | `route` | — | the name of a `.gpx` file in `routes/`, or null | null (APP-902) |
@@ -1356,6 +1378,7 @@ A check adds half of `rtt_ms` to each measured delay before comparing it with th
   "battery_warn_pct": 20,
   "free_ride_level_pct": 0,
   "upload_on": true,
+  "garmin_upload_on": false,
   "trainer": {"address": "94:05:BB:03:5D:9D", "name": "VANRYSEL-HT-9d5d"},
   "hrm": {"address": "E0:E2:EF:63:14:BC", "name": "HRM200:739158"},
   "rider_kg": 75,
@@ -1370,6 +1393,8 @@ A value out of its range or step sent from Settings is refused with the field na
 ```json
 {"schema": 1, "intervals_athlete_id": "i123456", "intervals_api_key": "…"}
 ```
+
+`/var/lib/wow/garmin/garmin_tokens.json`, directory mode `0700`, file `0600`, owner `wow` (APP-831): the Garmin Connect tokens, in the client's own format. Written by `wow-garmin login`, rewritten by the client when it refreshes them, never read by any other module. That the file exists is what Settings shows as "Signed in on the Pi".
 
 `/etc/wow/wow.toml`, set at installation from `deploy/wow.pi.toml`:
 
@@ -1393,7 +1418,20 @@ data = "/var/lib/wow"
 
 [system]
 led = "/sys/class/leds/ACT" # the green ACT LED (APP-826); leave out to keep the LED to the system (IM-96)
+
+# [riders]                  # optional: riders who share the trainer, ID = name (APP-921)
+# ferran = "Ferran"         # the first is the rider who rode before
+# anna = "Anna"
 ```
+
+**Riders** (APP-921, APP-924, APP-928, APP-929; 3A, AD-24). An ID has 1 to 32 of a–z, 0–9 and -, starting with a letter or digit; a name 1 to 24 characters, no two alike; a table that breaks this stops the app at start with the reason. With the table:
+
+| Path under `/var/lib/wow` | Content |
+|------|---------|
+| `rider.json` | `{"schema": 1, "rider": "<id>"}`, the rider riding now, replaced atomically; missing, damaged or not listed: the first rider |
+| `riders/<id>/settings.json`, `secrets.json`, `garmin/`, `cache/intervals.json` | That rider's own, in the formats of this section and 4.8, with the same modes |
+
+At the first start with the table the first rider's directory is made aside, as `riders/.<id>.new`, from the top-level `settings.json`, `secrets.json`, `garmin/` and `cache/intervals.json`, and renamed into place, so a stop half-way leaves nothing that looks finished. The top-level files stay but are no longer read. A rider without `settings.json` starts from table S with the first rider's trainer and lead time and no strap.
 
 **Routes folder** (APP-901, APP-907; IM-128, IM-132): `/var/lib/wow/routes`, made by `deploy/install.sh`, 0750, owner `wow`. The rider copies GPX files there; they come from third parties, so the app treats them as untrusted. A file is listed when its name ends in `.gpx` in any case, isn't hidden, has no path and has at most 120 characters. It is read with the standard library's ElementTree: GPX 1.1, 1.0 or no namespace (RD-17); the track points of every track and segment in order, else the route points; the name from `metadata`, then the track, then the route, then the file name. A file is left out, with the reason in the log, when it is over 10 MB, declares a `<!DOCTYPE` or `<!ENTITY`, isn't XML, has a root other than `gpx`, has fewer than two points, has a latitude or longitude outside WGS84's ranges or a number that isn't finite, or is a route under 100 m. The folder is read in a thread whenever Pre-ride opens.
 
@@ -1535,6 +1573,62 @@ Real sessions for a rider without intervals.icu at hand, at Ferran's request of 
 
 Each series, set or repeat is one block, so "Ride by resistance" during it lasts to the end of that block only (APP-307): the way out when ERG can't follow the short steps of the 30/15 and the 30/30. The 30/15's 15-second off steps last about ten times the D100's ERG step response (T90 about 1.5 s, Phase 2 F-25). The 20-minute test's fast pedaling is judged by the rider: the D100 reports no cadence (Phase 0, D-05).
 
+### 4.14 IF-14 Garmin Connect
+
+#### 4.14.1 Identification
+
+| Item | Value |
+|------|-------|
+| Provider | Garmin Connect, fixed. Garmin publishes no upload interface for persons (Phase 1, A-11) |
+| Consumer | `adapters/garmin_connect`, the only module that talks to Garmin, through python-garminconnect (RD-22) |
+| Authentication | Tokens the client gets from a sign-in as Garmin's own app does it; the client refreshes them itself |
+| Timeout | `UPLOAD_TIMEOUT = 60` s per upload (**design**); the client's own retries are off (`retry_attempts=0`), so only the worker's 15 minutes apply |
+
+What travels between the client and Garmin is the client's affair and not specified here: it can change without notice (3A, AD-23).
+
+#### 4.14.2 Sign-in: `wow-garmin`
+
+Run on the Pi as the service's user, `sudo -u wow /opt/wow/venv/bin/wow-garmin [--config <wow.toml>] [--rider <id>] <action>`. With a `[riders]` table `--rider` is required; exit code 2 when it is missing, unknown or given without a table.
+
+| Action | Effect |
+|--------|--------|
+| `login` | Deletes old tokens, asks for the email, the password and, when Garmin wants it, the one-time code, and stores the tokens. The password isn't kept |
+| `check` | Signs in from the stored tokens and prints the account's name |
+| `upload <fit> [--import]` | Sends one file by hand and prints the outcome; nothing is written to `meta.json` |
+| `logout` | Deletes the stored tokens |
+
+#### 4.14.3 Upload protocol
+
+The states, the constants and the rules are those of 4.8.3, run by a second worker with its own fields in `meta.json` (4.9.1). Differences: the setting is `garmin_upload_on`, the account is the token file, and the activity has no title, because Garmin names it itself (A-76).
+
+| Garmin's answer | Outcome | State |
+|-----------------|---------|-------|
+| Accepted, no failure in the import report | created | `done` |
+| `409`, or a failure in the report that says "Duplicate" (A-73) | known | `done` |
+| `401` or `403` after the client's own refresh; tokens missing or unreadable | sign-in refused | `auth_error`, until the rider asks again |
+| `429`, `5xx`, no answer, 60 s passed | try again | `retrying` |
+| Any other refusal; a file the client doesn't accept | refused | `failed` |
+
+```mermaid
+sequenceDiagram
+    participant W as upload_worker (Garmin)
+    participant A as garmin_connect
+    participant T as token file
+    participant G as Garmin Connect
+    W->>A: upload(ride.fit), the ride's rider
+    A->>T: load tokens
+    alt tokens missing or unreadable
+        A-->>W: sign-in refused
+    else
+        A->>G: post the file
+        G-->>A: answer
+        A-->>W: outcome (table above)
+    end
+    W->>W: write garmin_upload to meta.json
+```
+
+Garmin Connect passes an activity on to a linked intervals.icu account (F-35 for the web import, A-74 for this upload), so a rider with that link keeps one of the two uploads off.
+
 ## 5 Qualification provisions
 
 The Phase 4 test plan (RD-15) maps every requirement to the tests, ride checks, demonstrations and inspections behind these methods.
@@ -1554,6 +1648,7 @@ The Phase 4 test plan (RD-15) maps every requirement to the tests, ride checks, 
 | IF-11 | Test | Round trip: log a simulated ride, replay it, no differences |
 | IF-12 | Test, demonstration | Decode our file with the SDK's `Decoder`; import into intervals.icu and Garmin Connect (F-35), on a route as a virtual ride with its map |
 | IF-13 | Test | Parse every built-in file; the ramp test's plan matches its expected timeline at FTP 250 and follows the FTP at 200; every shipped target is in percent of FTP and every total is that of 4.13.3 (S-WKO-02) |
+| IF-14 | Test, demonstration | The client replaced by a fake, and the real one against a local server; sign-in, uploads and refusals with the real Garmin Connect in session DS-9 |
 
 ## 6 Requirements traceability
 
@@ -1562,18 +1657,19 @@ The Phase 4 test plan (RD-15) maps every requirement to the tests, ride checks, 
 | 1 Devices and connection (APP-101 to APP-117) | IF-01, IF-02, IF-03, IF-05 |
 | 2 Workouts (APP-201 to APP-211) | IF-08, IF-13 |
 | 3 Running a ride (APP-301 to APP-320) | IF-01, IF-04, IF-05 |
-| 4 Display and controls (APP-401 to APP-416) | IF-06, IF-07 |
+| 4 Display and controls (APP-401 to APP-417) | IF-06, IF-07 |
 | 5 Calibration (APP-501 to APP-506) | IF-01 (S-5), IF-06 |
-| 6 Recording, metrics and upload (APP-601 to APP-613) | IF-08, IF-09, IF-12 |
-| 7 Settings (APP-701 to APP-709) | IF-06, IF-10 |
-| 8 Timing, reliability, logging, security (APP-801 to APP-830) | IF-01, IF-04, IF-06, IF-09, IF-10, IF-11 |
+| 6 Recording, metrics and upload (APP-601 to APP-617) | IF-08, IF-09, IF-12, IF-14 |
+| 7 Settings (APP-701 to APP-710) | IF-06, IF-10, IF-14 |
+| 8 Timing, reliability, logging, security (APP-801 to APP-831) | IF-01, IF-04, IF-06, IF-09, IF-10, IF-11 |
 | 9 Routes (APP-901 to APP-910) | IF-06, IF-09, IF-10, IF-12 |
+| 10 Riders who share the trainer (APP-921 to APP-929) | IF-06, IF-09, IF-10 |
 
 ## 7 Notes
 
 ### 7.1 Assumptions used in this ICD
 
-Statuses as of revision 4. Phase 5 confirmed A-55 (16.3), A-60 (13.1) and A-61 (5.3), and added A-64 to A-72 (RD-16); Phase 6 brings every status up to date.
+Statuses as of revision 4. Phase 5 confirmed A-55 (16.3), A-60 (13.1) and A-61 (5.3), and added A-64 to A-80 (RD-16), of which A-73 to A-76 and A-79 concern this document; Phase 6 brings every status up to date.
 
 | ID | Assumption | Status | Source | How it gets checked |
 |------|-----------|--------|--------|---------------------|
@@ -1610,6 +1706,7 @@ Statuses as of revision 4. Phase 5 confirmed A-55 (16.3), A-60 (13.1) and A-61 (
 | 4 | 11 Nov 2026 | Phase 4 findings, approved by Ferran: idle finish from Paused (4.4.3); free ride defined, with `power` in `SwitchMode` (4.4.2); `Clock` port with `sleep_until` (4.4.1); timing messages `ping`, `pong`, `painted`, with `data_mono_ms` and `tap_mono_ms` (4.6.3, 4.6.5, new 4.6.7); `due_mono_ms` in `trainer_command` and new `timing.jsonl` (4.9.2, new 4.9.5); rounding with halves up (1.4); simulator fault "adapter failing" (4.3.4); IF-06 qualified by Pi-side tests and by inspection on the iPhone (5); A-61 and A-63; RD-15. |
 | 5 | 18 Nov 2026 | Phase 5 changes, approved by Ferran with the slices (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): Request Control every 2 s from the previous request, results 03 and 04, release clears the command (4.1.5, 4.1.6); `SpinDown` and `SpinDownAnswered` (4.1.5); simulator server methods (4.3); ride events and actions as built, `Recovered`, `ABANDON_AFTER` checked by readings (4.4.2); the plan and route messages, the display types as built with `set_route`, `viewport`, `rtt_ms`, `invalid_value` and the route fields (4.6); redirect port, 503 and caching (4.7); header-based authentication, the upload fields and the waiting rule, simulated rides with upload off (4.8); journal and `meta.json` fields, `route.gpx`, logs outside rides (4.9); `settings.json` with `rider_kg` and `route`, `secrets.json` written 0600 first, `[web] listen`, `[system] led`, the `routes` folder (4.10); `outcome` and `dev` values (4.11); FIT fields of a ride along a route and the target power field (4.12); RD-16, RD-17; routes in the traceability table. Moved from the project into the repository as `docs/phase3-icd.md`. |
 | 6 | 25 Nov 2026 | At Ferran's request: every built-in workout in percent of FTP (4.13.1); the ramp test in percent of FTP, the same watts at FTP 250 (4.13.2); eight new built-ins, and the S2 session "30/30 and a surge" moved to the tests (new 4.13.3); IF-13's qualification (5); RD-18 to RD-21; Phase 1 revision 9. Draft until Ferran approves it. |
+| 7 | 24 Dec 2026 | Version 0.8.2 (Phase 5, section 53): new IF-14 Garmin Connect (4.14); `riders`, `garmin_upload`, `garmin_upload_on`, `garmin_signed_in`, `garmin_upload_retry` and `rider_choose` (4.6); the icon's paths (4.7); uploads by the ride's rider (4.8.3); `meta.json`'s Garmin fields and `rider` (4.9.1); the token file, `[riders]`, `rider.json` and `riders/<id>/` (4.10); RD-22. Draft, with revision 6, until Ferran approves it. |
 
 ## Sources
 
@@ -1635,10 +1732,11 @@ Statuses as of revision 4. Phase 5 confirmed A-55 (16.3), A-60 (13.1) and A-61 (
 - TrainingPeaks, how to get started training with power (sweet spot at 88–94 % of FTP): https://www.trainingpeaks.com/blog/how-to-get-started-training-with-power/
 - Rønnestad et al. 2020, short intervals in elite cyclists (abstract): https://www.pubmed.gov/31977120/
 - Helgerud et al. 2007, aerobic high-intensity intervals (abstract): https://pubmed.ncbi.nlm.nih.gov/17414804/
-- Phase 5 implementation, revision 15: `docs/phase5-implementation.md`
-- Phase 4 test plan, revision 5: `docs/phase4-test-plan.md`
-- Phase 3A architecture, revision 6: `docs/phase3-arch.md`
-- Phase 3C display design, revision 3: `docs/phase3-display.md`
+- python-garminconnect 0.3.20: https://github.com/cyberjunky/python-garminconnect
+- Phase 5 implementation, revision 16: `docs/phase5-implementation.md`
+- Phase 4 test plan, revision 6: `docs/phase4-test-plan.md`
+- Phase 3A architecture, revision 7: `docs/phase3-arch.md`
+- Phase 3C display design, revision 4: `docs/phase3-display.md`
 - Phase 2 record, revision 14: `docs/phase2-spikes.md`
-- Phase 1 requirements, revision 9: `docs/phase1-requirements.md`
-- Phase 0 record, revision 2: `docs/phase0-discovery.md`
+- Phase 1 requirements, revision 10: `docs/phase1-requirements.md`
+- Phase 0 record, revision 3: `docs/phase0-discovery.md`

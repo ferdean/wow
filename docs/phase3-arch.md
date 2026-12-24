@@ -1,14 +1,14 @@
 # Phase 3A — Architecture
 
-**Status:** approved; revision 6, 18 Nov 2026. Revision 6 applies the changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): the modules as built, among them `app/console`, the route modules and the live ride along a route; the `ports` folder; the tool versions as pinned; deployment as built; the gallery. No architecture decision changes. Closed and approved by Ferran, 11 Nov 2026; revision 5, 11 Nov 2026, applied the changes Ferran approved with the Phase 4 findings: every wait goes through the `Clock` port (new AD-22), the overview state diagram follows the ICD, the simulator can fail the Bluetooth adapter, rides keep a `timing.jsonl`, and the display is verified by looking at it (AD-17, AD-18). Phase 3 consists of this document, the Interface Control Document (`phase3-icd.md`, revision 5) and the display design (`phase3-display.md`, revision 3). Revision 4 applied Ferran's comments of 11 Nov: the other options considered for every decision, AD-08 reworded, GATT client and server names (AD-21), the unit-naming rule (AD-20), and recording that starts at the first pedal stroke. Builds on the Phase 0 record (revision 2), the Phase 1 requirements (revision 8) and the Phase 2 record (revision 14).
+**Status:** draft; revision 7, 24 Dec 2026. Revision 7 adds version 0.8.2 (Phase 5, section 53): the upload to Garmin Connect through an unofficial client (AD-23) and riders who share the trainer (AD-24), with their modules, files and risks. A draft until Ferran approves it. Revision 6, approved on 18 Nov 2026, applies the changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): the modules as built, among them `app/console`, the route modules and the live ride along a route; the `ports` folder; the tool versions as pinned; deployment as built; the gallery. No architecture decision changes. Closed and approved by Ferran, 11 Nov 2026; revision 5, 11 Nov 2026, applied the changes Ferran approved with the Phase 4 findings: every wait goes through the `Clock` port (new AD-22), the overview state diagram follows the ICD, the simulator can fail the Bluetooth adapter, rides keep a `timing.jsonl`, and the display is verified by looking at it (AD-17, AD-18). Phase 3 consists of this document, the Interface Control Document (`phase3-icd.md`, revision 7) and the display design (`phase3-display.md`, revision 4). Revision 4 applied Ferran's comments of 11 Nov: the other options considered for every decision, AD-08 reworded, GATT client and server names (AD-21), the unit-naming rule (AD-20), and recording that starts at the first pedal stroke. Builds on the Phase 0 record (revision 3), the Phase 1 requirements (revision 10) and the Phase 2 record (revision 14).
 
 ## How Phase 3 is split
 
 | Part | Content | File | State |
 |------|---------|------|-------|
-| 3A | Components, interface shapes, data flow, tech choices, deployment, requirement allocation | this file | Approved, revision 6 |
-| 3B | Interface Control Document (ICD): every interface's data elements, messages, protocols, timing and error handling | `phase3-icd.md` | Approved, revision 5 |
-| 3C | Display design: look, layouts of the screens, wake-lock prompt, spin-down guidance | `phase3-display.md` | Approved, revision 3 |
+| 3A | Components, interface shapes, data flow, tech choices, deployment, requirement allocation | this file | Draft, revision 7 |
+| 3B | Interface Control Document (ICD): every interface's data elements, messages, protocols, timing and error handling | `phase3-icd.md` | Draft, revision 7 |
+| 3C | Display design: look, layouts of the screens, wake-lock prompt, spin-down guidance | `phase3-display.md` | Draft, revision 4 |
 | 3D | Built-in workouts (ramp test) | IF-13 in the ICD | Approved with the ICD |
 
 **Diagrams** are Mermaid blocks: they render in GitHub, GitLab and VS Code's Markdown preview, and the PDF of this document shows them rendered.
@@ -23,7 +23,7 @@ IDs: architecture decisions are AD-xx. New assumptions start at A-48. A-45 to A-
 | A due target starts being written within 100 ms; a tap within 250 ms | APP-801, APP-802 | Nothing blocks the event loop; one process, no hops between processes on the control path |
 | Every function runs without hardware, and real rides become regression tests | APP-819, APP-820, APP-812 | One seam under the whole Bluetooth stack; time is injected, never read directly |
 | Test data is language-neutral for a JavaScript v2 | APP-821, D-17 | Core logic as state machines with data in, data out; fixtures as JSON and JSON Lines |
-| One rider, one Pi, one trainer, one strap | D-16 | No database server, no accounts, no multi-ride concurrency |
+| One household: one Pi, one trainer, one rider riding at a time | D-16 | No database server, no login, no multi-ride concurrency; what differs between riders is a directory of files (AD-24) |
 | A display that looks good and is used every week | Ferran, 10 Nov 2026 | A component framework with transitions; a design pass in 3C |
 
 ## System context
@@ -46,6 +46,7 @@ flowchart LR
     pi <-->|"Bluetooth LE, FTMS"| d100
     pi <-->|"Bluetooth LE"| hrm
     pi <-->|"workouts in,<br/>FIT upload out"| icu
+    pi -->|"FIT upload, optional"| gc
     phone -.->|"FIT download,<br/>manual import"| gc
     laptop -->|"release: wheel and<br/>built display"| pi
 ```
@@ -64,12 +65,12 @@ flowchart TB
     D["<b>Display</b> on the iPhone (Svelte, TypeScript)<br/>link · screens · ui · device (wake lock, sound)"]
     subgraph wow["Process wow on the Pi: one asyncio loop"]
         W["<b>web</b><br/>server · hub"]
-        S["<b>app shell</b> (asyncio, owns every await)<br/>console · ride_controller · calibration_controller · device_manager<br/>ftms_trainer · hrm_link · recorder · recovery · timing_log<br/>workout_catalog · route_catalog · upload_worker · history<br/>housekeeping · status_led · settings_panel"]
-        C["<b>core</b> (pure: no I/O, no clock)<br/>workout · intervals_doc · plan · target_policy · ride · replay<br/>ftms_session · ftms_codec · hr_codec · spindown<br/>sampler · metrics · activity · upload · view · settings · certificate<br/>route · virtual_ride"]
+        S["<b>app shell</b> (asyncio, owns every await)<br/>console · ride_controller · calibration_controller · device_manager<br/>ftms_trainer · hrm_link · recorder · recovery · timing_log<br/>workout_catalog · route_catalog · upload_worker · history · riders<br/>housekeeping · status_led · settings_panel"]
+        C["<b>core</b> (pure: no I/O, no clock)<br/>workout · intervals_doc · plan · target_policy · ride · replay<br/>ftms_session · ftms_codec · hr_codec · spindown<br/>sampler · metrics · activity · upload · view · settings · certificate<br/>route · virtual_ride · riders"]
         P["<b>ports</b> (src/wow/ports)<br/>GattConnector · Clock · WorkoutProvider · ActivityUploader<br/>RideStore · SettingsStore · FitWriter · StatusLed"]
     end
     A1["<b>Bluetooth</b><br/>ble_bleak · ble_sim · ble_replay<br/>wrapped by ble_log"]
-    A2["<b>Internet</b><br/>intervals_icu"]
+    A2["<b>Internet</b><br/>intervals_icu · garmin_connect"]
     A3["<b>Files</b><br/>store_files · fit_garmin"]
     A4["<b>System</b><br/>clock_system · led_sysfs"]
     D <-->|"WebSocket: views down, commands up"| W
@@ -101,7 +102,7 @@ flowchart TB
         venv["/opt/wow/venv, Python 3.13<br/>app + built display"]
         svc["wow.service (systemd)<br/>user wow · Restart=always · RestartSec=2<br/>CAP_NET_BIND_SERVICE · NoNewPrivileges"]
         cfg["/etc/wow/wow.toml<br/>from deploy/wow.pi.toml, once"]
-        data[("/var/lib/wow, 0750 wow<br/>rides · routes · settings · secrets · tls · logs")]
+        data[("/var/lib/wow, 0750 wow<br/>rides · routes · settings · secrets · garmin · riders · tls · logs")]
     end
     repo --> build
     repo --> dev
@@ -114,11 +115,11 @@ flowchart TB
     venv --> data
 ```
 
-As built (Phase 5, IM-95, IM-112): `deploy/install.sh` builds the wheel with the display inside and installs it with the dependencies of `uv export --frozen --no-dev --no-emit-project` into `/opt/wow/venv`. It creates the system user `wow` (group `bluetooth`), `/var/lib/wow` (0750) with `routes/` and `tls/` (0750), sets `secrets.json` and `tls/server.key` to 0600, and writes `/etc/wow/wow.toml` from `deploy/wow.pi.toml` once (ports 443 and 80, data in `/var/lib/wow`). The unit adds `StartLimitIntervalSec=0`, gives the group `wow` write access to the LED's sysfs files before the start (`ExecStartPre=+`) and switches the LED off after any stop (`ExecStopPost=+`). The Pi needs no Node.js: the display is built on the laptop and copied into the Pi's checkout before the install.
+As built (Phase 5, IM-95, IM-112): `deploy/install.sh` builds the wheel with the display inside and installs it with the dependencies of `uv export --frozen --no-dev --no-emit-project` into `/opt/wow/venv`. It creates the system user `wow` (group `bluetooth`), `/var/lib/wow` (0750) with `routes/` and `tls/` (0750), sets `secrets.json` and `tls/server.key` to 0600 and `garmin/` to 0700, in the data directory and in each rider's own (AD-24), and writes `/etc/wow/wow.toml` from `deploy/wow.pi.toml` once (ports 443 and 80, data in `/var/lib/wow`). The unit adds `StartLimitIntervalSec=0`, gives the group `wow` write access to the LED's sysfs files before the start (`ExecStartPre=+`) and switches the LED off after any stop (`ExecStopPost=+`). The Pi needs no Node.js: the display is built on the laptop and copied into the Pi's checkout before the install.
 
 ## Architecture decisions
 
-AD-01 to AD-21 were approved on 10 and 11 Nov 2026; AD-22 with the Phase 4 findings on 11 Nov 2026. Each decision lists the other options that were considered and why each was discarded.
+AD-01 to AD-21 were approved on 10 and 11 Nov 2026; AD-22 with the Phase 4 findings on 11 Nov 2026; AD-23 and AD-24 are proposed with revision 7. Each decision lists the other options that were considered and why each was discarded.
 
 | ID | Decision | Why | Other options considered, and why discarded |
 |-------|----------|-----|---------------------------------------------|
@@ -144,6 +145,8 @@ AD-01 to AD-21 were approved on 10 and 11 Nov 2026; AD-22 with the Phase 4 findi
 | AD-20 | Names carry a unit suffix only when the value is not in the coherent SI unit: `duration` (s), `power` (W), `timeout` (s), but `mono_ms`, `speed_kmh`, `heart_rate_bpm`, `cadence_rpm`, `battery_pct`, `work_kj`, `free_mb`, `level_raw`. Constants follow the same rule (`CONNECT_TIMEOUT = 10.0`, in s). Every data element's unit is stated in the ICD. | Ferran's rule (11 Nov): SI values need no suffix; anything else does, so a minute or a km/h can't be mistaken for an SI value. Prefixed units (`_ms`, `_kj`) count as "not the SI unit" here, because they differ from it by a factor. | **A suffix on every quantity** (`_s`, `_w`, as in revision 3): noise on the most common names. **No suffixes at all**: minutes, km/h and percent would be indistinguishable from SI values in code. **Unit-aware types** (such as the pint library): runtime cost and complexity in hot code paths. |
 | AD-21 | Bluetooth ports follow the GATT roles. The app is the GATT client; the trainer and the strap are GATT servers. `GattConnector` finds servers and connects to them; each connection is a `GattClient` (read, write, subscribe, close). The simulator implements `GattServer` objects (`SimD100Server`, `SimHrm200Server`) that a `SimConnector` connects to in-process. | Ferran asked (11 Nov) for client and server names. GATT defines exactly these roles: the server holds the characteristics, the client reads, writes and subscribes. The names then say what each side does, and the simulator really is a server. | **Central and peripheral** (revision 3's `GattCentral`): those are link-layer roles, independent of who holds the data. **Device-level names only** (`TrainerLink`): would hide that the same port serves the trainer, the strap and the simulator. |
 | AD-22 | Every wait in the app shell goes through the `Clock` port: `sleep_until(mono)`. The real clock sleeps on the event loop; the stepped clock of the tests wakes sleepers in deadline order when the test moves time on. | Phase 4 (P-4): AD-07 gave stepped time to the core only. With the shell sleeping on asyncio directly, shell tests run in real time and the simulated 4-hour ride (APP-812) takes 4 hours. New: A-61. | **`asyncio.sleep` called directly, with the loop's clock patched in tests**: depends on asyncio internals. **A virtual-time event loop from a test library**: one more dependency, and the app's own clock readings would still need the port. **Shell tests in real time only**: slow, and timing assertions turn flaky; kept as the fallback of A-61. |
+| AD-23 | Rides go to Garmin Connect through python-garminconnect, an unofficial client that signs in as Garmin's own app does, behind the `ActivityUploader` port. The same `UploadWorker` runs twice, once per service, each with its own fields in `meta.json`. The rider signs in once with `wow-garmin login`; only tokens are kept. Off by default. | Garmin's interface for persons only reads (A-11), and the import by hand after every ride is what this replaces. The port keeps the client in one module: if Garmin breaks it, that upload fails and nothing else changes. | **Import by hand only**: safe, but a step after every ride; it stays as the way back (APP-610). **Garmin's business programme**: its interfaces push workouts and courses, not rides. **Steering Garmin's website with a browser**: heavier, and as breakable. **One worker that sends to both services**: a failure of one would hold up the other. **Signing in on the page**: password and one-time code would pass through the display. |
+| AD-24 | Riders are listed in `wow.toml` (`[riders]`, ID = name). Each has a directory `riders/<id>/` with their own settings, secrets, Garmin tokens and workout cache; a ride carries its rider's ID in `meta.json`, and an upload looks up that rider's account. One rider rides at a time. Without the table, everything stays in the data directory. | The files of one rider keep their format; a rider is a directory. The ID in the ride keeps late uploads and recovery with the right person. The table can be taken out again, because the old files stay in place. | **Changing the settings by hand before each ride**: accounts would have to be typed again, a waiting upload would go to whoever is set, and nothing on screen says whose settings apply. **A second service or a second Pi**: only one can hold the trainer. **Riders added on the page, with a login**: more screens and passwords for two people in one home. |
 
 ## Component responsibilities
 
@@ -172,12 +175,13 @@ Single responsibility each. "Req." lists the requirements the component carries;
 | `core/certificate` | The end of validity of the display's certificate, read from its DER encoding (RFC 5280; IM-110) | APP-830 |
 | `core/route` | A GPX file to a route resampled every 10 m: positions, smoothed elevation, grades; the reasons a file is refused (IM-128, IM-129) | APP-901, APP-907 |
 | `core/virtual_ride` | The road-cycling power model (Martin et al. 1998) ridden one second at a time (`VirtualRider`): speed, distance, position, altitude and climb from power; the route starts again when the ride is longer (IM-130, IM-131, IM-146) | APP-903, APP-905, APP-910 |
+| `core/riders` | The `[riders]` table checked: IDs, names, order | APP-921 |
 
 ### App shell (asyncio)
 
 | Module | Responsibility | Req. |
 |--------|----------------|------|
-| `app/console` | Which screen is open; display commands routed by screen to the controllers; the view assembled from `core/view`; the route message while a ride on a route runs; rides on simulated devices start with upload off (Phase 5, IM-22, IM-137) | APP-102, APP-613, APP-902 |
+| `app/console` | Which screen is open; display commands routed by screen to the controllers; the view assembled from `core/view`; the route message while a ride on a route runs; rides on simulated devices start with every upload off (Phase 5, IM-22, IM-137); the rider changes only outside a ride and Calibration | APP-102, APP-613, APP-902, APP-923 |
 | `app/device_manager` | Own the trainer and strap connections: connect when the Pre-ride screen opens, one device at a time, reconnect for the whole ride, scan for device choice. Release both devices, the trainer at its lowest level first, 600 s after the last of Pre-ride, a ride or Calibration closes; nothing reconnects until Pre-ride or Calibration opens again (IM-64, IM-108). Grants the trainer to one user at a time (ride or calibration). | APP-102, APP-110, APP-111, APP-114, APP-115, APP-318, APP-319, APP-505, APP-805, APP-806 |
 | `app/ftms_trainer` | Run `ftms_session` over a `GattClient`: carry out its writes, feed it indications, notifications and timer expiries | APP-101, APP-801 |
 | `app/ride_controller` | Run `core/ride`: schedule its deadlines on the clock, pass rider commands and device events in, send commands to the trainer, hand events and samples to the recorder. On a ride along a route, the live ride: one `VirtualRider` second per power sample on the event loop, stopped before a pause is journalled; at Finish its track goes into the FIT file, `meta.json` and the Summary (IM-146, in place of SL-13's ride at Finish in the recorder's thread, IM-134) | APP-301, APP-802, APP-804, APP-903, APP-904, APP-908, APP-910 |
@@ -186,7 +190,9 @@ Single responsibility each. "Req." lists the requirements the component carries;
 | `app/recovery` | At start, find an unfinished ride, rebuild it from its journal and offer continue or finish | APP-809 |
 | `app/workout_catalog` | Today's plan, library and built-in workouts; cache of the last download with its time. Begun in SL-02 with the built-ins (IM-23) | APP-201, APP-202, APP-208, APP-210, APP-211 |
 | `app/route_catalog` | The usable routes of the `routes` folder with their parsed routes, read in a thread whenever Pre-ride opens; of reads that overlap, the latest started is kept (IM-132) | APP-901, APP-907 |
-| `app/upload_worker` | Upload once, retry every 15 minutes for 7 days, manual retry, upload state | APP-607 to APP-609 |
+| `app/upload_worker` | Upload once, retry every 15 minutes for 7 days, manual retry, upload state; one worker for intervals.icu and one for Garmin Connect, each ride through its own rider's account | APP-607 to APP-609, APP-614 to APP-617, APP-925 |
+| `app/riders` | The riders and the one riding now: each rider's directory, the first one's copy of the old files, whose ride a `meta.json` is (AD-24) | APP-921, APP-926 to APP-929 |
+| `app/garmin_cli` | `wow-garmin`: login, check, upload one file, logout, for one rider; run by hand on the Pi | APP-710 |
 | `app/history` | Past rides: the list, a past ride's Summary, deletion, the FIT file's download name (IM-98) | APP-610 to APP-612 |
 | `app/housekeeping` | Free-space warning, certificate expiry warning (IM-99, IM-110) | APP-612, APP-830 |
 | `app/status_led` | The ACT LED: blinking without a trainer, steady with one, off when the app stops (IM-96) | APP-826 |
@@ -198,7 +204,7 @@ Single responsibility each. "Req." lists the requirements the component carries;
 
 | Module | Responsibility | Req. |
 |--------|----------------|------|
-| `web/server` | HTTPS site serving the built display files, plain-HTTP site that redirects and serves the root certificate for set-up, FIT download | APP-410, APP-610, APP-816 |
+| `web/server` | HTTPS site serving the built display files, plain-HTTP site that redirects and serves the root certificate for set-up, FIT download, the Home Screen icon | APP-410, APP-417, APP-610, APP-816 |
 | `web/hub` | Display connections: push the view state on every change (coalesced to at most 10 a second, at least 1 a second), accept commands, answer pings, and log tap and paint times for the latency checks | APP-802, APP-803, APP-807 |
 
 ### Display (Svelte, in `display/`)
@@ -220,7 +226,8 @@ Single responsibility each. "Req." lists the requirements the component carries;
 | `adapters/ble_log` | wraps any `GattConnector` | Log every read, write, notification and indication | APP-813 |
 | `adapters/ble_sim` | `GattConnector` | Simulated D100 and HRM 200 as in-process GATT servers; faults scripted as time windows per device in `ble_sim/faults` (IM-81) | APP-819 |
 | `adapters/ble_replay` | `GattConnector` | Replay a Bluetooth log: reads and notifications at their recorded times, each write compared with the logged one in bytes and within 100 ms, differences listed (IM-82) | APP-820 |
-| `adapters/intervals_icu` | `WorkoutProvider`, `ActivityUploader` | The only module that talks to the internet | APP-201, APP-210, APP-607, APP-818 |
+| `adapters/intervals_icu` | `WorkoutProvider`, `ActivityUploader` | The only module that talks to intervals.icu | APP-201, APP-210, APP-607, APP-818 |
+| `adapters/garmin_connect` | `ActivityUploader` | The only module that talks to Garmin Connect: loads the tokens, posts the file in a thread with a 60 s limit, turns Garmin's answers into the worker's outcomes (AD-23) | APP-614, APP-617, APP-710, APP-818, APP-831 |
 | `adapters/store_files` | `RideStore`, `SettingsStore` | Directory layout, atomic writes with the file mode set before the content (IM-106), file modes | APP-611, APP-612, APP-706, APP-707, APP-817 |
 | `adapters/fit_garmin` | `FitWriter` | FIT activity with the Garmin SDK's encoder | APP-601, APP-604, APP-605 |
 | `adapters/clock_system` | `Clock` | Monotonic time, UTC, whether the clock is synchronised, waiting until a monotonic time (AD-22) | APP-824 |
@@ -232,7 +239,7 @@ Tools in `tools/` support verification and are not part of the app: `gate.py` (t
 
 ## Interface shapes
 
-The ICD fixes every signature, message and file format (IF-01 to IF-13). The shapes in one picture:
+The ICD fixes every signature, message and file format (IF-01 to IF-14). The shapes in one picture:
 
 ```mermaid
 classDiagram
@@ -436,11 +443,14 @@ flowchart LR
 /etc/wow/wow.toml              adapter, ports, paths, TLS files, simulation switch
 /var/lib/wow/settings.json     table S and chosen devices
 /var/lib/wow/secrets.json      intervals.icu athlete ID and API key, mode 0600
+/var/lib/wow/garmin/           Garmin Connect tokens, mode 0700 (AD-23)
+/var/lib/wow/rider.json        the rider riding now, with several riders (AD-24)
+/var/lib/wow/riders/<id>/      each rider's settings.json, secrets.json, garmin/, cache/
 /var/lib/wow/cache/            last intervals.icu download
 /var/lib/wow/tls/              server certificate and key, mode 0600; root certificate (no key)
 /var/lib/wow/routes/           GPX files for routes (APP-901)
 /var/lib/wow/rides/<UTC start>/
-    meta.json                  version, FTP, state, summary metrics, upload state, route
+    meta.json                  version, FTP, state, summary metrics, upload states, route, rider
     workout.json               as downloaded (APP-208)
     route.gpx                  the route's file, on a ride along a route (APP-908)
     events.jsonl               ride journal: rider actions, state changes, laps, pauses, dropouts
@@ -453,7 +463,7 @@ flowchart LR
 /var/lib/wow/logs/calibration.jsonl spin-down results
 ```
 
-The API key sits in its own file so that settings can be shown, logged and attached to a bug report without it (APP-817). Formats: ICD, IF-09 to IF-12.
+The API key sits in its own file so that settings can be shown, logged and attached to a bug report without it (APP-817). With riders listed, the top-level `settings.json`, `secrets.json`, `garmin/` and `cache/` are the ones from before and are no longer read (AD-24). Formats: ICD, IF-09 to IF-12.
 
 ## Tech choices
 
@@ -464,6 +474,7 @@ The API key sits in its own file so that settings can be shown, logged and attac
 | D-Bus (stale-link release) | dbus-fast, through bleak | 5.2.0, as locked by uv | 11 Nov |
 | Web server, WebSocket, HTTP client | aiohttp | 3.14.5 (11 Oct 2026), needs Python 3.10 or later | 10 Nov, PyPI mirror |
 | FIT | garmin-fit-sdk | 21.221.0 | 13 Nov, PyPI |
+| Garmin Connect upload | python-garminconnect (`garminconnect`), unofficial | 0.3.20 | 18 Nov, PyPI |
 | Python tests and lint | pytest, pytest-asyncio, pytest-cov, hypothesis, flake8 with flake8-docstrings, mypy strict | pytest 9.2.0, pytest-asyncio 1.4.1.post1, pytest-cov 7.1.0, hypothesis 6.170.15, flake8 7.5.0, flake8-docstrings 1.7.0, mypy 2.4.1 (Phase 5, IM-02, IM-47) | 11 Nov, PyPI |
 | Display framework | Svelte | 5.57.3, with @sveltejs/vite-plugin-svelte 7.3.1 (IM-21) | 12 Nov, npm registry |
 | Display build | Vite | 8.3.8, needs Node.js 20.19+ or 22.12+ (IM-21) | 12 Nov, npm registry |
@@ -519,6 +530,18 @@ Approved by Ferran with the slices of Phase 5 (IM-xx, SF-xx and the section numb
 | Core, app shell, display, storage | `core/route`, `core/virtual_ride`, `app/route_catalog`, the `routes` folder and `route.gpx`; the gallery as a display-only tool. | 41.5 |
 | App shell, data flows | The live ride along a route on the event loop, in place of the ride at Finish in the recorder's thread; the `route` message. | 47.5 (IM-146) |
 
+## Changes for version 0.8.2 (revision 7)
+
+Built on `feature/garmin-upload` (Phase 5, section 53). Proposed; they apply when Ferran approves this revision.
+
+| Where | Change |
+|-------|--------|
+| Decisions | New AD-23 and AD-24. No earlier decision changes. |
+| Design drivers, risks | One household instead of one rider; the unofficial Garmin client as a risk. |
+| Core, app shell, adapters | `core/riders`, `app/riders`, `app/garmin_cli`, `adapters/garmin_connect`; `app/upload_worker` runs once per service. |
+| Storage layout, deployment | `garmin/`, `rider.json`, `riders/<id>/`; `install.sh` keeps their owner and modes. |
+| Web | The Home Screen icon at the site's root. |
+
 ## Open points after Phase 3
 
 Everything Phase 3 leaves open, where it closes, and what happens if it goes wrong. None blocks Phase 4.
@@ -545,7 +568,8 @@ Everything Phase 3 leaves open, where it closes, and what happens if it goes wro
 |------|--------|------------|
 | The shared event loop stalls (a slow handler, garbage collection, FIT encoding) | Late targets, late display | No blocking call on the loop; worker thread; loop-lag monitor with a 50 ms warning (A-51, A-52) |
 | The simulator drifts from the real D100 | Tests pass, rides fail | Replay of real logs (APP-820) runs beside the simulator tests; every new real-ride surprise becomes a simulator behaviour and a fixture |
-| Anyone on the home Wi-Fi can open the page and control a ride | A housemate skips your interval | Accepted for v1: one rider, home network only (Phase 1, not planned). No login. |
+| Anyone on the home Wi-Fi can open the page and control a ride | A housemate skips your interval | Accepted: one household, home network only (Phase 1, not planned). No login, so anyone there can also pick a rider's name. |
+| Garmin changes its sign-in and breaks the unofficial client, or ends the stored sign-in | Rides stop reaching Garmin Connect | Off by default; the ride stays on the Pi and in intervals.icu; the state on the Summary says so; the FIT download and import by hand still work (AD-23; A-75) |
 | microSD wear or corruption from fsync every 2 s | Lost history | About 7,200 small syncs in a 4-hour ride; JSON Lines survive a torn last line (the reader drops it). Ride files can be copied off through the FIT download. |
 | The page and the Pi disagree on message format after an update | Blank screen | `hello` carries the app version; the page reloads itself when it differs; golden snapshots test both sides (AD-18) |
 | npm dependencies: a second ecosystem to pin and keep safe | A compromised or broken package in the display build | `npm ci` from the lockfile only, no automatic updates, updates reviewed by hand; the display runs in the browser with no access to the Pi beyond the WebSocket commands |
@@ -563,6 +587,7 @@ quadrantChart
     Shared loop stalls: [0.35, 0.8]
     Simulator drift: [0.55, 0.6]
     Open home network: [0.15, 0.25]
+    Garmin client breaks: [0.7, 0.3]
     microSD wear: [0.2, 0.55]
     Version mismatch: [0.25, 0.3]
     npm supply chain: [0.15, 0.45]
@@ -615,6 +640,11 @@ Applied in revision 6, from Phase 5, approved by Ferran with the slices:
 16. The modules, ports, deployment and tool versions as built for app version 0.8.0, among them `app/console`, the route modules and the gallery; no architecture decision changes.
 17. A ride along a route is ridden live on the event loop, one second per power sample; the same track goes into the FIT file, `meta.json` and the Summary.
 
+Proposed with revision 7, for version 0.8.2:
+
+18. Rides reach Garmin Connect through an unofficial client in one module, off by default (AD-23).
+19. Riders of one household share the app, each with a directory of their own; there is no login (AD-24).
+
 ## Change log
 
 | Rev. | Date | Change |
@@ -625,6 +655,7 @@ Applied in revision 6, from Phase 5, approved by Ferran with the slices:
 | 4 | 11 Nov 2026 | Ferran's comments: other options considered for every decision; AD-08 reworded (relative time internally, UTC only in outputs); new AD-20 (unit suffixes) and AD-21 (GATT client and server names; ports renamed to `GattConnector` and `GattClient`); armed state and start on first power; 3B renamed to ICD; open points after Phase 3; decisions of the whole phase. Phase 3 closed and approved. |
 | 5 | 11 Nov 2026 | Phase 4 findings, approved by Ferran: new AD-22 (`Clock.sleep_until`) with A-61 and OP-19; overview state diagram aligned with the ICD (idle finish from Paused, Discard from Paused and WorkoutDone); simulator fault "adapter failing"; `timing.jsonl` in the storage layout, with the hub, link and recorder responsibilities; AD-17 and AD-18 reworded for display verification by inspection; `tools/` in the repository layout. |
 | 6 | 18 Nov 2026 | Phase 5 changes, approved by Ferran with the slices (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): modules as built (`app/console`, `core/activity`, `core/replay`, `core/upload`, `core/certificate`, `core/route`, `core/virtual_ride`, `app/history`, `app/status_led`, `app/settings_panel`, `app/timing_log`, `app/route_catalog`, the gallery), `target_policy` and `ride` as split in SL-05, the idle release and the abandoned ride, the live ride along a route; the `ports` folder; deployment as built; tool versions as pinned; storage layout with routes and logs; tools in `tools/`; new section "Changes from Phase 5". No decision changes. |
+| 7 | 24 Dec 2026 | Version 0.8.2 (Phase 5, section 53): AD-23 (Garmin Connect) and AD-24 (riders); modules, storage layout, deployment, tech choices and risks to match. Draft until Ferran approves it. |
 
 ## Sources
 
@@ -649,12 +680,13 @@ Applied in revision 6, from Phase 5, approved by Ferran with the slices:
 - Nordic DevZone, ATT transaction timeout of 30 s, quoting Bluetooth Core Vol 3 Part F 3.3.3 (secondary): https://devzone.nordicsemi.com/f/nordic-q-a/4608/gatt-characteristic-read-timeout
 - systemd.service(5), Debian manual pages: https://manpages.debian.org/systemd.service.5
 - Binding privileged ports with `AmbientCapabilities=CAP_NET_BIND_SERVICE` (secondary): https://stbuehler.de/blog/article/2017/06/23/systemd_allow_normal_process_to_bind_to_privileged_port.html
-- Phase 0 record, revision 2: `docs/phase0-discovery.md`
+- python-garminconnect 0.3.20 (unofficial Garmin Connect client): https://github.com/cyberjunky/python-garminconnect
+- Phase 0 record, revision 3: `docs/phase0-discovery.md`
 - GATT client and server roles, independent of central and peripheral: Texas Instruments BLE5-Stack user's guide, GATT: https://software-dl.ti.com/lprf/ble5stack-docs-latest/docs/ble5stack/ble_user_guide/html/ble-stack-5.x/gatt.html, and Nordic Developer Academy, Bluetooth LE fundamentals: https://academy.nordicsemi.com/?p=14290
-- Phase 1 requirements, revision 8: `docs/phase1-requirements.md`
-- Phase 3B Interface Control Document, revision 5: `docs/phase3-icd.md`
-- Phase 3C display design, revision 3: `docs/phase3-display.md`
+- Phase 1 requirements, revision 10: `docs/phase1-requirements.md`
+- Phase 3B Interface Control Document, revision 7: `docs/phase3-icd.md`
+- Phase 3C display design, revision 4: `docs/phase3-display.md`
 - Phase 2 record, revision 14: `docs/phase2-spikes.md`
-- Phase 4 test plan, revision 5: `docs/phase4-test-plan.md`
-- Phase 5 implementation, revision 15 (the decisions IM-xx cited above, and their sources): `docs/phase5-implementation.md`
+- Phase 4 test plan, revision 6: `docs/phase4-test-plan.md`
+- Phase 5 implementation, revision 16 (the decisions IM-xx cited above, and their sources): `docs/phase5-implementation.md`
 - Martin, J. C. et al. (1998), Validation of a mathematical model for road cycling power, Journal of Applied Biomechanics 14(3), 276–291: https://doi.org/10.1123/jab.14.3.276
