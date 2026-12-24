@@ -1401,7 +1401,7 @@ The modules of 39.2. `wow --sim` lists the routes of its data directory on Pre-r
 |----|--------|----------|
 | A-67 (new) CdA 0.32 m² and Crr 0.004 give speeds close to Ferran's on the road at the same power | Open | D-33: compare with an outdoor ride of similar power |
 | A-68 (new) The D100 reports power at the hub, so no drivetrain loss applies to the model | Open | Manufacturer data, if any; otherwise accepted as a simulation choice |
-| A-69 (new) intervals.icu and Garmin Connect show a FIT with sub-sport `virtual_activity` and positions as a virtual ride with its map | Open | D-33 |
+| A-69 (new) intervals.icu and Garmin Connect show a FIT with sub-sport `virtual_activity` and positions as a virtual ride with its map | Confirmed, 24 Dec 2026 | D-33, passed |
 | A-70 (new) The Pi's Python uses Expat 2.7.2 or later; the DOCTYPE refusal covers older ones | Open | On the Pi: `python3 -c "import pyexpat; print(pyexpat.EXPAT_VERSION)"` |
 
 ### 41.4 Findings and deviations
@@ -1710,7 +1710,7 @@ SF-45 stays reserved for the npm audit proposal (handover 4.2).
 |----|-----------|--------|---------------------|
 | A-73 | Garmin answers a second upload of the same file with `409` or a "Duplicate" failure (was G-1). | Open | D-37 |
 | A-74 | An uploaded ride reaches a linked intervals.icu account by itself, as the web import did (F-35; was G-2). | Confirmed, 24 Dec 2026: one copy in each with the direct upload off (Ferran) | D-38, passed |
-| A-75 | The stored sign-in keeps working for weeks (was G-4). | Open | D-41 |
+| A-75 | The stored sign-in keeps working for weeks (was G-4). | Confirmed for four weeks, 24 Dec 2026 | D-41, passed |
 | A-76 | Garmin names the activity itself (was G-5). | Open | D-36 |
 | A-77 | The second rider's iPhone trusts the Pi's root certificate as the first one's does (was R-A1). | Open | D-50 |
 | A-78 | Two Garmin accounts' tokens work side by side, each in its own directory (was R-A2). | Open | D-46 |
@@ -1733,6 +1733,8 @@ Before SL-15's 16 steps it was 49 of 68 (72 %). D-32 is among the open ones and 
 Done again on the merged version, because 0.8.2 changed what they look at: I-14, I-20, the Home states of D-31, S-PW-01. The ride checks passed on 0.2.0 and 0.3.0 come again with the interval ride of the closing checks.
 
 Later the same day the inspections that need only the code were done at `7791e98`, after a gate that passed through SL-15 (704 pytest and 131 Vitest tests, trace without problems): I-01, I-09, I-10, I-11 and I-13. That makes 28 passed and **56 open (67 %)**. I-12's repository half: every dependency is pinned and locked; the build tool `uv_build` alone has a range (`>=0.11.32,<0.12.0`). Its Pi half is open. These results hold for the release commit as long as no code changes before it.
+
+D-33 and D-41, checked by Ferran in intervals.icu and Garmin Connect the same evening, make it 30 passed and **54 open (64 %)**.
 
 ### 53.7 Before the merge
 
@@ -1768,7 +1770,7 @@ Do you approve SL-15 as built, version 0.8.2 in place of 0.8.0 as the version fo
 | 15 | 18 Nov 2026 | Documentation revision (section 52): approved document changes applied in Phase 1 revision 8, 3A revision 6, ICD revision 5, 3C revision 3 and test plan revision 5; every phase document in `docs/`; the PDF tool `tools/make_pdf.py`; decisions IM-152 to IM-158; findings SF-46 to SF-51. |
 | 15 | 18 Nov 2026 | Documentation revision approved by Ferran and closed. |
 | 16 | 24 Dec 2026 | SL-15, version 0.8.2 (section 53): Garmin Connect upload, riders, built-ins in percent of FTP, logo and icon; decisions IM-159 to IM-165; findings SF-52 to SF-54; A-73 to A-80. Approved by Ferran on 24 Dec 2026; the merge waits for 53.7. |
-| 16 | 24 Dec 2026 | Added after the approval: I-01, I-09, I-10, I-11 and I-13 passed (53.6); findings SF-55 and SF-56. |
+| 16 | 24 Dec 2026 | Added after the approval: I-01, I-09, I-10, I-11 and I-13 passed, then D-33 and D-41 (53.6); findings SF-55 and SF-56; A-69 and A-75 confirmed. |
 
 ## Sources
 

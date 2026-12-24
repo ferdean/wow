@@ -88,7 +88,7 @@
 | APP-614 | T-GAR-02 passed, T-GAR-03 passed, T-GAR-08 passed, T-GAR-09 passed, T-GAR-10 passed, T-GAR-13 passed, T-GAR-14 passed | D-36 pending, D-38 pass, D-42 pending | passed |
 | APP-615 | T-GAR-01 passed, T-GAR-05 passed, T-GAR-06 passed, T-GAR-09 passed, T-GAR-12 passed | D-39 pending, I-20 pass | passed |
 | APP-616 | T-GAR-01 passed, T-GAR-02 passed, T-GAR-09 passed, T-GAR-12 passed | D-37 pending | passed |
-| APP-617 | T-GAR-01 passed, T-GAR-04 passed, T-GAR-05 passed, T-GAR-08 passed, T-GAR-12 passed | D-40 pending, D-41 pending, I-20 pass | passed |
+| APP-617 | T-GAR-01 passed, T-GAR-04 passed, T-GAR-05 passed, T-GAR-08 passed, T-GAR-12 passed | D-40 pending, D-41 pass, I-20 pass | passed |
 | APP-701 | T-MET-08 passed, T-SET-02 passed | — | passed |
 | APP-702 | T-MET-05 passed, T-SET-03 passed | — | passed |
 | APP-703 | T-SET-04 passed | — | passed |
@@ -130,9 +130,9 @@
 | APP-901 | T-RTE-01 passed, T-RTE-04 passed | — | passed |
 | APP-902 | T-RTE-05 passed, T-SET-09 passed | — | passed |
 | APP-903 | T-RTE-03 passed, T-RTE-06 passed, T-VRD-01 passed, T-VRD-02 passed | — | passed |
-| APP-904 | T-FIT-07 passed, T-RTE-06 passed | D-33 pending | passed |
+| APP-904 | T-FIT-07 passed, T-RTE-06 passed | D-33 pass | passed |
 | APP-905 | T-VRD-03 passed | — | passed |
-| APP-906 | T-RTE-06 passed | D-33 pending | passed |
+| APP-906 | T-RTE-06 passed | D-33 pass | passed |
 | APP-907 | T-RTE-02 passed, T-RTE-04 passed | — | passed |
 | APP-908 | T-RCV-06 passed | — | passed |
 | APP-909 | T-RTE-07 passed | D-34 pending | passed |
