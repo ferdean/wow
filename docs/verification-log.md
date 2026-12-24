@@ -8,7 +8,8 @@ One line per ride check run, demonstration step and inspection (test plan, secti
 | 2026-11-12 | 0.2.0 | 2026-11-12T162426Z | RR-02 | pass | `check_ride.py` | 7 commands written, worst 0.8 ms; 0 replaced before writing; 1 equal to the one before |
 | 2026-11-12 | 0.2.0 | 2026-11-12T162426Z | RR-03 | pass | `check_ride.py` | 6 steps, worst +1.0 ms |
 | 2026-11-12 | 0.2.0 | 2026-11-12T162426Z | RR-04 | pass | `check_ride.py` | 5 target changes, worst +1.0 ms from one lead time (1.5 s) before the boundary; 0 boundaries without a change |
-| 2026-11-13 | 0.2.0 | - | T-SYS-01 | pass | `pytest -m "pi and slow" tests/system`, 60 min | RR-02 pass: 121 commands written, worst 2.8 ms; loop lag worst 40.4 ms || 2026-11-13 | 0.3.0 | — | S-FIT-01 | pass | `pytest -m "pi and slow" tests/adapters/test_fit.py` | 14400 records encoded in 0.5 s on the Pi |
+| 2026-11-13 | 0.2.0 | - | T-SYS-01 | pass | `pytest -m "pi and slow" tests/system`, 60 min | RR-02 pass: 121 commands written, worst 2.8 ms; loop lag worst 40.4 ms |
+| 2026-11-13 | 0.3.0 | — | S-FIT-01 | pass | `pytest -m "pi and slow" tests/adapters/test_fit.py` | 14400 records encoded in 0.5 s on the Pi |
 | 2026-11-13 | 0.3.0 | — | T-REC-03 | pass | `pytest -m "pi and slow" tests/system/test_kill.py` | 20 kills in 387 s; every sample older than 5 s on disk |
 | 2026-11-13 | 0.3.0 | 2026-11-13T170154Z | RR-01 | fail | `check_ride.py` | `00 07 00`: an earlier run's writes with the same generation mixed in (SF-12); to run again with the fixed check |
 | 2026-11-13 | 0.3.0 | 2026-11-13T170154Z | RR-02 | pass | `check_ride.py` | 61 commands written, worst 0.9 ms; 461 replaced before writing, 382 equal to the one before (ramp updates every second) |
@@ -20,3 +21,14 @@ One line per ride check run, demonstration step and inspection (test plan, secti
 | 2026-11-13 | 0.3.0 | 2026-11-13T170154Z | RR-14 | pass | `check_ride.py` | 6313 records, 6 laps, 0 pauses |
 | 2026-11-13 | 0.3.0 | 2026-11-13T170154Z | D-13 | pass | screenshot 19:47, journal | trainer to its lowest level (`04 00`) at the end; Summary with every metric and the upload state 0.3 s after Finish |
 | 2026-11-14 | 0.3.0 | 2026-11-13T170154Z | RR-01 | pass | `check_ride.py` after IM-66 | 1 connection began 00, 07, then targets |
+| 2026-12-24 | 0.8.0 | — | D-30 | pass | gallery on the iPhone | battery low on Pre-ride and ride screen, then ? |
+| 2026-12-24 | 0.8.0 | — | D-31 | pass | gallery on the iPhone | all six states readable, in 3C's words |
+| 2026-12-24 | 0.8.0 | — | D-25 | pass | intervals.icu | uploaded by itself; power, heart rate and laps there; load correct (A-19); target power shown: yes (A-28) |
+| 2026-12-24 | 0.8.0 | — | I-04 | pass | iPhone screenshots, 19:22 and 19:23 | digits: power 81.0, target 49.7, heart rate 49.3, step left 49.3 pt |
+| 2026-12-24 | 0.8.0 | — | I-03 | pass | gallery on the iPhone; sizes measured in the built display | ERG controls at least 62 × 62 pt, resistance ± 181 × 120 pt; every control tapped with a thumb, none missed |
+| 2026-12-24 | 0.8.0 | — | I-14 | pass | gallery on the iPhone | every Home state against 3C revision 3 |
+| 2026-12-24 | 0.8.0 | — | I-15 | pass | gallery on the iPhone | every Pre-ride state against 3C revision 3 |
+| 2026-12-24 | 0.8.0 | — | I-16 | pass | gallery on the iPhone | ERG ride screen states against 3C revision 3 |
+| 2026-12-24 | 0.8.0 | — | I-17 | pass | gallery on the iPhone | resistance, workout done and free ride against 3C revision 3 |
+| 2026-12-24 | 0.8.0 | — | I-20 | pass | gallery on the iPhone | Summary, past rides, calibration and Settings states against 3C revision 3 |
+| 2026-12-24 | 0.8.0 | — | S-PW-01 | pass | `npm run test:e2e`, WebKit, iPhone 17 profile | 1 passed; ride screen back within 5 s of a reload mid-ride; viewport 402 × 681 |
