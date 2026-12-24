@@ -2,7 +2,7 @@
 
 Runs structured workouts on the Van Rysel D100 from a Raspberry Pi 5; the iPhone shows the ride. Requirements, architecture, interfaces and the test plan are the phase documents in `docs/`.
 
-**State:** Phase 5 closed on 18 Nov 2026: slices SL-01 to SL-14 built and approved, from the Bluetooth foundation to routes and the route screen. SL-15, version 0.8.2 (upload to Garmin Connect, riders who share the trainer), is built and waits for its checks on the Pi and its approval (Phase 5, section 53). Then Phase 6, verification and validation, starts with the closing checks on the Pi. The phase documents in `docs/` have the details.
+**State:** Phase 5 closed on 18 Nov 2026: slices SL-01 to SL-14 built and approved, from the Bluetooth foundation to routes and the route screen. SL-15, version 0.8.2 (upload to Garmin Connect, riders who share the trainer), is approved and waits on `feature/garmin-upload` for its checks on the Pi before the merge (Phase 5, section 53.7). Then Phase 6, verification and validation, starts with the closing checks on the Pi. The phase documents in `docs/` have the details.
 
 ## Set-up
 
@@ -182,14 +182,14 @@ One source each, in `docs/`; the Claude project holds copies of them.
 
 | Document | File | Revision |
 |----------|------|----------|
-| Phase 0 discovery | `docs/phase0-discovery.md` | 3, draft |
-| Phase 1 requirements | `docs/phase1-requirements.md` | 10, draft |
+| Phase 0 discovery | `docs/phase0-discovery.md` | 3 |
+| Phase 1 requirements | `docs/phase1-requirements.md` | 10 |
 | Phase 2 risk spikes | `docs/phase2-spikes.md` | 14 |
-| Phase 3A architecture | `docs/phase3-arch.md` | 7, draft |
-| Phase 3B interface control document | `docs/phase3-icd.md` | 7, draft |
-| Phase 3C display design | `docs/phase3-display.md` (figures in `docs/img/phase3-display/`) | 4, draft |
-| Phase 4 test plan | `docs/phase4-test-plan.md` | 6, draft |
-| Phase 5 implementation | `docs/phase5-implementation.md` | 16, draft |
+| Phase 3A architecture | `docs/phase3-arch.md` | 7 |
+| Phase 3B interface control document | `docs/phase3-icd.md` | 7 |
+| Phase 3C display design | `docs/phase3-display.md` (figures in `docs/img/phase3-display/`) | 4 |
+| Phase 4 test plan | `docs/phase4-test-plan.md` | 6 |
+| Phase 5 implementation | `docs/phase5-implementation.md` | 16 |
 
 ### PDFs
 

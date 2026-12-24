@@ -1,6 +1,6 @@
 # Phase 5 — Implementation
 
-**Status:** draft, revision 16, 24 Dec 2026. Revision 16 records version 0.8.2 as slice SL-15 (section 53): the upload to Garmin Connect, riders who share the trainer, the built-in workouts in percent of FTP, the logo and the Home Screen icon, built on `feature/garmin-upload` after Phase 5 closed; a draft until Ferran approves section 53. **Phase 5 is closed** for SL-01 to SL-14 (Ferran, 18 Nov 2026; section 51). Revision 15 records the documentation revision of the same day (section 52): the approved document changes applied, every phase document moved into `docs/`, and the PDF tool; **approved by Ferran on 18 Nov 2026** and closed. The slice plan; SL-01 (Bluetooth foundation) and SL-02 (first ride on screen) built, tested on the Pi and **approved by Ferran on 13 Nov 2026** (section 13). SL-03 (recording, FIT) and SL-04 (workouts) planned, built, ridden on the Pi on 13 Nov and **approved by Ferran on 14 Nov 2026** (sections 14 to 19). SL-05 (ride controls) and SL-06 (dropouts, reconnect) planned, built and gated on the laptop, first ridden on the simulator and **approved by Ferran on 15 Nov 2026** (sections 20 to 26); their rides move to the next Pi session. SL-07 (crash recovery, service), SL-08 (upload, history) and SL-09 (calibration) (sections 27 to 32), and SL-10 (settings, housekeeping), SL-11 (display finish) and SL-12 (endurance, close-out) (sections 33 to 38) planned, built and gated, and **approved by Ferran on 16 Nov 2026**; their Pi steps are the closing checks. SL-13 (route simulation) planned, built and gated on 17 Nov 2026 with the closing checks waived for it (sections 39 to 44); SL-14 (route screen), added by Ferran the same day, planned, built and gated (sections 45 to 50); app version 0.8.0, the version that goes to V&V. SL-13 and SL-14 **approved by Ferran on 18 Nov 2026**, with Phase 5 closed; their Pi steps join the closing checks. Builds on the Phase 1 requirements (revision 7), the Phase 3A architecture (revision 5), the ICD (revision 4) and the Phase 4 test plan (revision 2).
+**Status:** approved, revision 16, 24 Dec 2026. Revision 16 records version 0.8.2 as slice SL-15 (section 53): the upload to Garmin Connect, riders who share the trainer, the built-in workouts in percent of FTP, the logo and the Home Screen icon, built on `feature/garmin-upload` after Phase 5 closed; **approved by Ferran on 24 Dec 2026**, the merge into `main` still waiting for the points of 53.7. **Phase 5 is closed** for SL-01 to SL-14 (Ferran, 18 Nov 2026; section 51). Revision 15 records the documentation revision of the same day (section 52): the approved document changes applied, every phase document moved into `docs/`, and the PDF tool; **approved by Ferran on 18 Nov 2026** and closed. The slice plan; SL-01 (Bluetooth foundation) and SL-02 (first ride on screen) built, tested on the Pi and **approved by Ferran on 13 Nov 2026** (section 13). SL-03 (recording, FIT) and SL-04 (workouts) planned, built, ridden on the Pi on 13 Nov and **approved by Ferran on 14 Nov 2026** (sections 14 to 19). SL-05 (ride controls) and SL-06 (dropouts, reconnect) planned, built and gated on the laptop, first ridden on the simulator and **approved by Ferran on 15 Nov 2026** (sections 20 to 26); their rides move to the next Pi session. SL-07 (crash recovery, service), SL-08 (upload, history) and SL-09 (calibration) (sections 27 to 32), and SL-10 (settings, housekeeping), SL-11 (display finish) and SL-12 (endurance, close-out) (sections 33 to 38) planned, built and gated, and **approved by Ferran on 16 Nov 2026**; their Pi steps are the closing checks. SL-13 (route simulation) planned, built and gated on 17 Nov 2026 with the closing checks waived for it (sections 39 to 44); SL-14 (route screen), added by Ferran the same day, planned, built and gated (sections 45 to 50); app version 0.8.0, the version that goes to V&V. SL-13 and SL-14 **approved by Ferran on 18 Nov 2026**, with Phase 5 closed; their Pi steps join the closing checks. Builds on the Phase 1 requirements (revision 7), the Phase 3A architecture (revision 5), the ICD (revision 4) and the Phase 4 test plan (revision 2).
 
 ## 1 How Phase 5 works
 
@@ -1671,9 +1671,9 @@ Ferran asked for these as side projects outside the phase documents: the upload 
 | Document | Revision | Change |
 |----------|----------|--------|
 | Phase 0 discovery | 3 | D-10, D-16 |
-| Phase 1 requirements | 10 (with the draft revision 9) | 16 new requirements, 144 in all; APP-613 and APP-818 reworded; UC-10; table S |
+| Phase 1 requirements | 10 (with revision 9) | 16 new requirements, 144 in all; APP-613 and APP-818 reworded; UC-10; table S |
 | Phase 3A architecture | 7 | AD-23, AD-24; modules, storage, deployment, risks |
-| Phase 3B ICD | 7 (with the draft revision 6) | IF-14; riders in IF-06, IF-09 and IF-10; the icon in IF-07 |
+| Phase 3B ICD | 7 (with revision 6) | IF-14; riders in IF-06, IF-09 and IF-10; the icon in IF-07 |
 | Phase 3C display | 4 | Start, Home, Settings, Summary, Past rides; Figures 8, 10 and 14 |
 | Phase 4 test plan | 6 | T-GAR, T-RDR, T-WEB-09; DS-9 with D-35 to D-50; I-08, I-09, I-14, I-20; matrix |
 | Phase 2 spikes | 14, unchanged | — |
@@ -1707,7 +1707,7 @@ SF-45 stays reserved for the npm audit proposal (handover 4.2).
 | ID | Assumption | Status | How it gets checked |
 |----|-----------|--------|---------------------|
 | A-73 | Garmin answers a second upload of the same file with `409` or a "Duplicate" failure (was G-1). | Open | D-37 |
-| A-74 | An uploaded ride reaches a linked intervals.icu account by itself, as the web import did (F-35; was G-2). | Open: one copy in each was seen, but not noted whether the direct upload was off | D-38 |
+| A-74 | An uploaded ride reaches a linked intervals.icu account by itself, as the web import did (F-35; was G-2). | Confirmed, 24 Dec 2026: one copy in each with the direct upload off (Ferran) | D-38, passed |
 | A-75 | The stored sign-in keeps working for weeks (was G-4). | Open | D-41 |
 | A-76 | Garmin names the activity itself (was G-5). | Open | D-36 |
 | A-77 | The second rider's iPhone trusts the Pi's root certificate as the first one's does (was R-A1). | Open | D-50 |
@@ -1732,7 +1732,7 @@ Done again on the merged version, because 0.8.2 changed what they look at: I-14,
 
 ### 53.7 Before the merge
 
-1. Ferran approves this section and the revisions of 53.2.
+1. Ferran approves this section and the revisions of 53.2. **Done**, 24 Dec 2026.
 2. On the Pi: D-36, D-37, D-39 to D-43 and D-46 to D-50, logged.
 3. The gate passes through SL-15 on the branch.
 4. `git merge --ff-only`, so `main` is the commit that was gated. Then the closing checks of the handover's section 8 run once, on 0.8.2.
@@ -1740,6 +1740,8 @@ Done again on the merged version, because 0.8.2 changed what they look at: I-14,
 ### 53.8 Approval question
 
 Do you approve SL-15 as built, version 0.8.2 in place of 0.8.0 as the version for Phase 6, and the document revisions of 53.2, with decisions IM-159 to IM-165, AD-23 and AD-24, and the merge into `main` once the points of 53.7 are done?
+
+**Approved by Ferran on 24 Dec 2026**, SL-15 as built. The merge is not ready: points 2 to 4 of 53.7 are open.
 
 ## Change log
 
@@ -1761,7 +1763,7 @@ Do you approve SL-15 as built, version 0.8.2 in place of 0.8.0 as the version fo
 | 14 | 18 Nov 2026 | SL-13 and SL-14 approved by Ferran; Phase 5 closed (section 51). |
 | 15 | 18 Nov 2026 | Documentation revision (section 52): approved document changes applied in Phase 1 revision 8, 3A revision 6, ICD revision 5, 3C revision 3 and test plan revision 5; every phase document in `docs/`; the PDF tool `tools/make_pdf.py`; decisions IM-152 to IM-158; findings SF-46 to SF-51. |
 | 15 | 18 Nov 2026 | Documentation revision approved by Ferran and closed. |
-| 16 | 24 Dec 2026 | SL-15, version 0.8.2 (section 53): Garmin Connect upload, riders, built-ins in percent of FTP, logo and icon; decisions IM-159 to IM-165; findings SF-52 to SF-54; A-73 to A-80. Draft until Ferran approves it. |
+| 16 | 24 Dec 2026 | SL-15, version 0.8.2 (section 53): Garmin Connect upload, riders, built-ins in percent of FTP, logo and icon; decisions IM-159 to IM-165; findings SF-52 to SF-54; A-73 to A-80. Approved by Ferran on 24 Dec 2026; the merge waits for 53.7. |
 
 ## Sources
 

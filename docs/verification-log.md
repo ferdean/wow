@@ -33,6 +33,6 @@ One line per ride check run, demonstration step and inspection (test plan, secti
 | 2026-12-24 | 0.8.0 | — | I-20 | pass | gallery on the iPhone | Summary, past rides, calibration and Settings states against 3C revision 3 |
 | 2026-12-24 | 0.8.0 | — | S-PW-01 | pass | `npm run test:e2e`, WebKit, iPhone 17 profile | 1 passed; ride screen back within 5 s of a reload mid-ride; viewport 402 × 681 |
 | 2026-12-24 | 0.8.2 | — | D-35 | pass | Ferran's report | seen on the Pi before this date: signed in, sign-in accepted; the token file's mode is due with I-08 |
-| 2026-12-24 | 0.8.2 | — | D-38 | pass | Ferran's report | seen on the Pi before this date: uploaded by itself, one activity in Garmin Connect and one in intervals.icu; whether the intervals.icu upload was off isn't noted (A-74) |
+| 2026-12-24 | 0.8.2 | — | D-38 | pass | Ferran's report | seen on the Pi before this date: uploaded by itself, one activity in Garmin Connect and one in intervals.icu; the intervals.icu upload was off, so Garmin passed it on (A-74 confirmed) |
 | 2026-12-24 | 0.8.2 | — | D-44 | pass | Ferran's report | seen on the Pi before this date: the page asks who is riding and Home names the rider |
 | 2026-12-24 | 0.8.2 | — | D-45 | pass | Ferran's report | seen on the Pi before this date: each rider's own settings after a switch |

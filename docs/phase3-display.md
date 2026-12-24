@@ -1,6 +1,6 @@
 # Phase 3C — Display design
 
-**Status:** draft; revision 4, 24 Dec 2026. Revision 4 records the display of app 0.8.2 (Phase 5, section 53), marked P6: the logo on the Start screen and the Home Screen icon, "Who's riding?" and Switch rider, and Garmin Connect in Settings, on the Summary and in Past rides (Figure 14; Figures 8 and 10 drawn again). A draft until Ferran approves it. Revision 3, approved on 18 Nov 2026, records the display as built in Phase 5 (app 0.8.0) with the changes Ferran approved there (Phase 5 sections 13.6, 29.5, 35.5, 41.5 and 47.5): the heart symbol and the fixed header and footer, the Start screen, Home's recovery card and buttons, Past rides, the Summary's actions, Calibration as built, Settings, the 64 pt wake-lock prompt, the sizes of IM-116, the resistance line on the profile, the warning banners, the route row and sheet on Pre-ride, the Summary's route panel, the route view of the ride screen and the gallery. Its figures are now screenshots of the built display. Revision 2 was approved by Ferran on 11 Nov 2026 with Phase 3. Builds on the Phase 3A architecture (revision 7) and the Interface Control Document (`phase3-icd.md`, revision 7).
+**Status:** approved; revision 4, 24 Dec 2026. Revision 4 records the display of app 0.8.2 (Phase 5, section 53), marked P6: the logo on the Start screen and the Home Screen icon, "Who's riding?" and Switch rider, and Garmin Connect in Settings, on the Summary and in Past rides (Figure 14; Figures 8 and 10 drawn again). Approved by Ferran on 24 Dec 2026. Revision 3, approved on 18 Nov 2026, records the display as built in Phase 5 (app 0.8.0) with the changes Ferran approved there (Phase 5 sections 13.6, 29.5, 35.5, 41.5 and 47.5): the heart symbol and the fixed header and footer, the Start screen, Home's recovery card and buttons, Past rides, the Summary's actions, Calibration as built, Settings, the 64 pt wake-lock prompt, the sizes of IM-116, the resistance line on the profile, the warning banners, the route row and sheet on Pre-ride, the Summary's route panel, the route view of the ride screen and the gallery. Its figures are now screenshots of the built display. Revision 2 was approved by Ferran on 11 Nov 2026 with Phase 3. Builds on the Phase 3A architecture (revision 7) and the Interface Control Document (`phase3-icd.md`, revision 7).
 
 ## How to read this
 
@@ -623,7 +623,7 @@ Status on 24 Dec 2026. Ferran went through the gallery of 0.8.0 on his iPhone th
 16. The logo shows on the Start screen only; the ride screens keep the band as the single loud element (IM-164, P6).
 17. Who rides is asked on the Start screen, so it costs no extra tap, and is named on Home and in Settings (IM-162, P6).
 
-**Approved by Ferran on 11 Nov 2026** with Phase 3 (revision 2). Revision 3 applies the changes he approved in Phase 5 on 13, 16 and 18 Nov 2026.
+**Approved by Ferran on 11 Nov 2026** with Phase 3 (revision 2). Revision 3 applies the changes he approved in Phase 5 on 13, 16 and 18 Nov 2026, revision 4 those of version 0.8.2, approved on 24 Dec 2026.
 
 ## Change log
 
@@ -632,7 +632,7 @@ Status on 24 Dec 2026. Ferran went through the gallery of 0.8.0 on his iPhone th
 | 1 | 10 Nov 2026 | First draft of 3C. |
 | 2 | 11 Nov 2026 | Ferran's answers (iPhone 17, portrait, default look and sound); landscape recorded as a later version; new screen after Start (Figure 8) and Cancel; Home lists the ramp test at up to 45 min; field names follow the ICD (AD-20). Approved by Ferran with Phase 3. |
 | 3 | 18 Nov 2026 | The display as built in Phase 5 (0.8.0), with the approved changes of Phase 5 sections 13.6 (heart symbol, fixed header and footer), 29.5 (Start screen, Home's recovery card and 2 × 2 buttons, Past rides, Summary actions, Calibration), 35.5 (Settings, 64 pt prompt, sizes of IM-116, resistance line, banners), 41.5 (Pre-ride route row and sheet, Summary route panel, Settings weight, gallery) and 47.5 (route view, IM-142 to IM-144). Figures replaced by screenshots of the built display; variants and the step timeline as Mermaid; components as built; assumptions' status; open points. Moved into the repository as `docs/phase3-display.md`. |
-| 4 | 24 Dec 2026 | The display of app 0.8.2 (Phase 5, section 53): logo and Home Screen icon; Start, Home and Settings with several riders (new Figure 14); Garmin Connect in Settings, on the Summary and in Past rides; Figures 8 and 10 drawn again; A-66 confirmed on the iPhone. Draft until Ferran approves it. |
+| 4 | 24 Dec 2026 | The display of app 0.8.2 (Phase 5, section 53): logo and Home Screen icon; Start, Home and Settings with several riders (new Figure 14); Garmin Connect in Settings, on the Summary and in Past rides; Figures 8 and 10 drawn again; A-66 confirmed on the iPhone. Approved by Ferran on 24 Dec 2026. |
 
 ## Sources
 

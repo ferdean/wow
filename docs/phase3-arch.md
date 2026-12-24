@@ -1,14 +1,14 @@
 # Phase 3A — Architecture
 
-**Status:** draft; revision 7, 24 Dec 2026. Revision 7 adds version 0.8.2 (Phase 5, section 53): the upload to Garmin Connect through an unofficial client (AD-23) and riders who share the trainer (AD-24), with their modules, files and risks. A draft until Ferran approves it. Revision 6, approved on 18 Nov 2026, applies the changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): the modules as built, among them `app/console`, the route modules and the live ride along a route; the `ports` folder; the tool versions as pinned; deployment as built; the gallery. No architecture decision changes. Closed and approved by Ferran, 11 Nov 2026; revision 5, 11 Nov 2026, applied the changes Ferran approved with the Phase 4 findings: every wait goes through the `Clock` port (new AD-22), the overview state diagram follows the ICD, the simulator can fail the Bluetooth adapter, rides keep a `timing.jsonl`, and the display is verified by looking at it (AD-17, AD-18). Phase 3 consists of this document, the Interface Control Document (`phase3-icd.md`, revision 7) and the display design (`phase3-display.md`, revision 4). Revision 4 applied Ferran's comments of 11 Nov: the other options considered for every decision, AD-08 reworded, GATT client and server names (AD-21), the unit-naming rule (AD-20), and recording that starts at the first pedal stroke. Builds on the Phase 0 record (revision 3), the Phase 1 requirements (revision 10) and the Phase 2 record (revision 14).
+**Status:** approved; revision 7, 24 Dec 2026. Revision 7 adds version 0.8.2 (Phase 5, section 53): the upload to Garmin Connect through an unofficial client (AD-23) and riders who share the trainer (AD-24), with their modules, files and risks. Approved by Ferran on 24 Dec 2026. Revision 6, approved on 18 Nov 2026, applies the changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): the modules as built, among them `app/console`, the route modules and the live ride along a route; the `ports` folder; the tool versions as pinned; deployment as built; the gallery. No architecture decision changes. Closed and approved by Ferran, 11 Nov 2026; revision 5, 11 Nov 2026, applied the changes Ferran approved with the Phase 4 findings: every wait goes through the `Clock` port (new AD-22), the overview state diagram follows the ICD, the simulator can fail the Bluetooth adapter, rides keep a `timing.jsonl`, and the display is verified by looking at it (AD-17, AD-18). Phase 3 consists of this document, the Interface Control Document (`phase3-icd.md`, revision 7) and the display design (`phase3-display.md`, revision 4). Revision 4 applied Ferran's comments of 11 Nov: the other options considered for every decision, AD-08 reworded, GATT client and server names (AD-21), the unit-naming rule (AD-20), and recording that starts at the first pedal stroke. Builds on the Phase 0 record (revision 3), the Phase 1 requirements (revision 10) and the Phase 2 record (revision 14).
 
 ## How Phase 3 is split
 
 | Part | Content | File | State |
 |------|---------|------|-------|
-| 3A | Components, interface shapes, data flow, tech choices, deployment, requirement allocation | this file | Draft, revision 7 |
-| 3B | Interface Control Document (ICD): every interface's data elements, messages, protocols, timing and error handling | `phase3-icd.md` | Draft, revision 7 |
-| 3C | Display design: look, layouts of the screens, wake-lock prompt, spin-down guidance | `phase3-display.md` | Draft, revision 4 |
+| 3A | Components, interface shapes, data flow, tech choices, deployment, requirement allocation | this file | Approved, revision 7 |
+| 3B | Interface Control Document (ICD): every interface's data elements, messages, protocols, timing and error handling | `phase3-icd.md` | Approved, revision 7 |
+| 3C | Display design: look, layouts of the screens, wake-lock prompt, spin-down guidance | `phase3-display.md` | Approved, revision 4 |
 | 3D | Built-in workouts (ramp test) | IF-13 in the ICD | Approved with the ICD |
 
 **Diagrams** are Mermaid blocks: they render in GitHub, GitLab and VS Code's Markdown preview, and the PDF of this document shows them rendered.
@@ -119,7 +119,7 @@ As built (Phase 5, IM-95, IM-112): `deploy/install.sh` builds the wheel with the
 
 ## Architecture decisions
 
-AD-01 to AD-21 were approved on 10 and 11 Nov 2026; AD-22 with the Phase 4 findings on 11 Nov 2026; AD-23 and AD-24 are proposed with revision 7. Each decision lists the other options that were considered and why each was discarded.
+AD-01 to AD-21 were approved on 10 and 11 Nov 2026; AD-22 with the Phase 4 findings on 11 Nov 2026; AD-23 and AD-24 with revision 7 on 24 Dec 2026. Each decision lists the other options that were considered and why each was discarded.
 
 | ID | Decision | Why | Other options considered, and why discarded |
 |-------|----------|-----|---------------------------------------------|
@@ -532,7 +532,7 @@ Approved by Ferran with the slices of Phase 5 (IM-xx, SF-xx and the section numb
 
 ## Changes for version 0.8.2 (revision 7)
 
-Built on `feature/garmin-upload` (Phase 5, section 53). Proposed; they apply when Ferran approves this revision.
+Built on `feature/garmin-upload` (Phase 5, section 53). Approved by Ferran on 24 Dec 2026.
 
 | Where | Change |
 |-------|--------|
@@ -640,7 +640,7 @@ Applied in revision 6, from Phase 5, approved by Ferran with the slices:
 16. The modules, ports, deployment and tool versions as built for app version 0.8.0, among them `app/console`, the route modules and the gallery; no architecture decision changes.
 17. A ride along a route is ridden live on the event loop, one second per power sample; the same track goes into the FIT file, `meta.json` and the Summary.
 
-Proposed with revision 7, for version 0.8.2:
+Added with revision 7, for version 0.8.2, approved by Ferran on 24 Dec 2026:
 
 18. Rides reach Garmin Connect through an unofficial client in one module, off by default (AD-23).
 19. Riders of one household share the app, each with a directory of their own; there is no login (AD-24).
@@ -655,7 +655,7 @@ Proposed with revision 7, for version 0.8.2:
 | 4 | 11 Nov 2026 | Ferran's comments: other options considered for every decision; AD-08 reworded (relative time internally, UTC only in outputs); new AD-20 (unit suffixes) and AD-21 (GATT client and server names; ports renamed to `GattConnector` and `GattClient`); armed state and start on first power; 3B renamed to ICD; open points after Phase 3; decisions of the whole phase. Phase 3 closed and approved. |
 | 5 | 11 Nov 2026 | Phase 4 findings, approved by Ferran: new AD-22 (`Clock.sleep_until`) with A-61 and OP-19; overview state diagram aligned with the ICD (idle finish from Paused, Discard from Paused and WorkoutDone); simulator fault "adapter failing"; `timing.jsonl` in the storage layout, with the hub, link and recorder responsibilities; AD-17 and AD-18 reworded for display verification by inspection; `tools/` in the repository layout. |
 | 6 | 18 Nov 2026 | Phase 5 changes, approved by Ferran with the slices (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): modules as built (`app/console`, `core/activity`, `core/replay`, `core/upload`, `core/certificate`, `core/route`, `core/virtual_ride`, `app/history`, `app/status_led`, `app/settings_panel`, `app/timing_log`, `app/route_catalog`, the gallery), `target_policy` and `ride` as split in SL-05, the idle release and the abandoned ride, the live ride along a route; the `ports` folder; deployment as built; tool versions as pinned; storage layout with routes and logs; tools in `tools/`; new section "Changes from Phase 5". No decision changes. |
-| 7 | 24 Dec 2026 | Version 0.8.2 (Phase 5, section 53): AD-23 (Garmin Connect) and AD-24 (riders); modules, storage layout, deployment, tech choices and risks to match. Draft until Ferran approves it. |
+| 7 | 24 Dec 2026 | Version 0.8.2 (Phase 5, section 53): AD-23 (Garmin Connect) and AD-24 (riders); modules, storage layout, deployment, tech choices and risks to match. Approved by Ferran on 24 Dec 2026. |
 
 ## Sources
 

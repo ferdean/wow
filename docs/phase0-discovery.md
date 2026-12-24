@@ -1,6 +1,6 @@
 # Phase 0 — Discovery record
 
-**Status:** draft, revision 3, 24 Dec 2026. Revision 3 changes D-10 and D-16 for version 0.8.2: rides can also go to Garmin Connect by themselves, and riders of one household can share the trainer; a draft until Ferran approves it. Revision 2 was approved by Ferran on 3 Nov 2026. Probe results are in. Revision 2 added the HRM battery warning (D-19), spin-down calibration in v1 (D-20), the Zwift Cog and the Pi hardware received. Items still open don't block Phase 1 and are listed at the end.
+**Status:** approved, revision 3, 24 Dec 2026. Revision 3 changes D-10 and D-16 for version 0.8.2: rides can also go to Garmin Connect by themselves, and riders of one household can share the trainer; approved by Ferran on 24 Dec 2026. Revision 2 was approved by Ferran on 3 Nov 2026. Probe results are in. Revision 2 added the HRM battery warning (D-19), spin-down calibration in v1 (D-20), the Zwift Cog and the Pi hardware received. Items still open don't block Phase 1 and are listed at the end.
 
 ## Context
 
