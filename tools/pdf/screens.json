@@ -75,6 +75,11 @@
       {"state": "ride_battery_low", "caption": "Strap battery low", "lock": true},
       {"state": "ride_clock_unsynced", "caption": "Clock not synchronised", "lock": true},
       {"state": "home_cert_expiring", "caption": "Certificate expiring"}
+    ],
+    "fig14-riders": [
+      {"state": "start_riders", "caption": "Start"},
+      {"state": "home_riders", "caption": "Home"},
+      {"state": "settings_riders", "caption": "Settings"}
     ]
   }
 }

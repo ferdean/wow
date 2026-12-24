@@ -1,6 +1,6 @@
 # Phase 3C — Display design
 
-**Status:** approved; revision 3, 18 Nov 2026. Revision 3 records the display as built in Phase 5 (app 0.8.0) with the changes Ferran approved there (Phase 5 sections 13.6, 29.5, 35.5, 41.5 and 47.5): the heart symbol and the fixed header and footer, the Start screen, Home's recovery card and buttons, Past rides, the Summary's actions, Calibration as built, Settings, the 64 pt wake-lock prompt, the sizes of IM-116, the resistance line on the profile, the warning banners, the route row and sheet on Pre-ride, the Summary's route panel, the route view of the ride screen and the gallery. Its figures are now screenshots of the built display. Revision 2 was approved by Ferran on 11 Nov 2026 with Phase 3. Builds on the Phase 3A architecture (revision 6) and the Interface Control Document (`phase3-icd.md`, revision 5).
+**Status:** draft; revision 4, 24 Dec 2026. Revision 4 records the display of app 0.8.2 (Phase 5, section 53), marked P6: the logo on the Start screen and the Home Screen icon, "Who's riding?" and Switch rider, and Garmin Connect in Settings, on the Summary and in Past rides (Figure 14; Figures 8 and 10 drawn again). A draft until Ferran approves it. Revision 3, approved on 18 Nov 2026, records the display as built in Phase 5 (app 0.8.0) with the changes Ferran approved there (Phase 5 sections 13.6, 29.5, 35.5, 41.5 and 47.5): the heart symbol and the fixed header and footer, the Start screen, Home's recovery card and buttons, Past rides, the Summary's actions, Calibration as built, Settings, the 64 pt wake-lock prompt, the sizes of IM-116, the resistance line on the profile, the warning banners, the route row and sheet on Pre-ride, the Summary's route panel, the route view of the ride screen and the gallery. Its figures are now screenshots of the built display. Revision 2 was approved by Ferran on 11 Nov 2026 with Phase 3. Builds on the Phase 3A architecture (revision 7) and the Interface Control Document (`phase3-icd.md`, revision 7).
 
 ## How to read this
 
@@ -9,7 +9,7 @@
 - **Sizes are in points (pt)**, which equal CSS pixels on the iPhone.
 - **Who decides what:** the Pi decides which screen shows and every value on it (AD-10, AD-18). This document specifies what the page draws for each state the Pi sends (ICD, IF-06), and the few things the page owns: layout, formatting, motion, the wake lock, confirmations, sound, the Start screen and the choice between the workout and the route view.
 - **Diagrams** are Mermaid blocks, as in 3A and the ICD.
-- **P5** marks what Phase 5 added or changed.
+- **P5** marks what Phase 5 added or changed, **P6** what version 0.8.2 did.
 
 ## Design brief
 
@@ -287,20 +287,23 @@ stateDiagram-v2
 
 ![Figure 8. The Start screen, Home, and Home with an unfinished ride.](img/phase3-display/fig08-home.png)
 
-### Start (P5, IM-102)
+### Start (P5, IM-102; P6)
 
-When the page loads it shows the app's name, the link state ("Connecting to the Pi…", then "Connected to the Pi.") and one Start button. The tap that leaves it is the user action Safari needs for sound and the wake lock later (A-49, A-57). It is skipped when the Pi is in a ride or a running calibration.
+When the page loads it shows the logo in one colour above the app's name (P6, IM-164), the app's name, the link state ("Connecting to the Pi…", then "Connected to the Pi.") and one Start button. The tap that leaves it is the user action Safari needs for sound and the wake lock later (A-49, A-57). It is skipped when the Pi is in a ride or a running calibration.
+
+**Several riders (P6, IM-162).** With two or more riders listed, once the Pi answers "Who's riding?" shows in place of "Connected to the Pi.", and one button per rider, 96 pt high, replaces Start (Figure 14, left). The rider who rode last has the primary button. Tapping a name opens Home as that rider. The ride screens don't show the logo or the rider: nothing there is louder than the band.
 
 ### Home
 
 | Element | Behaviour | Requirements |
 |---------|-----------|--------------|
 | Title | The app's name stays at the top; the four buttons stay at the bottom; only the lists between them scroll (IM-43, P5). | — |
+| Rider | Only with several riders: the name, "FTP … W" and Switch rider, which goes back to "Who's riding?" (Figure 14, middle; P6). | APP-922 |
 | Banners | Amber, at the top, only when there is something to say: intervals.icu out of reach with the download time of the workouts shown, storage low, the trainer asks for a calibration, the certificate ending within 30 days, the Pi's clock not set (Figure 13). | APP-202, APP-612, APP-506, APP-830, APP-824 |
 | Unfinished ride | A card "A ride stopped unexpectedly" with its start, how long the app was gone, and "Continue ride" (primary) and "Finish ride". When the gap is unknown (no synchronised clock) only Finish is offered, and the card says why (P5). | APP-809 |
 | Today | A card per planned ride with name, duration and a sketch of its profile. "Nothing planned for today." when empty. | APP-201 |
 | Library | The intervals.icu library, name and duration. A workout the app can't ride is disabled with "Can't be ridden here". | APP-210 |
-| Built in | Ramp test. | APP-211 |
+| Built in | The ramp test and the other built-in workouts (ICD, 4.13), each with its sketch (P6). | APP-211 |
 | Free ride, Past rides, Calibrate, Settings | Four buttons in two rows of two (P5). Calibrate becomes the primary button while the trainer asks for a calibration. | APP-317, APP-611, APP-501, APP-701 |
 
 ### Pre-ride and the wait for the first pedal stroke
@@ -342,9 +345,10 @@ Back and the title stay at the top; the rows scroll. Each row is at least 44 pt 
 | Rider | Upload rides to intervals.icu | A switch, On or Off. | APP-707 |
 | Devices | Trainer, Heart-rate strap | The device in use, and Choose: a 5 s scan lists trainers, then straps, then cadence sensors, each with its kind and signal; only a device of the role being chosen can be picked; the one in use says "In use". | APP-114 |
 | intervals.icu | Account | Two fields, athlete ID and API key. The key never comes back to the page: the row says "Key saved" (APP-817). | APP-706, APP-817 |
+| Garmin Connect | Upload rides to Garmin Connect; Garmin account | A switch, off by default; "Signed in on the Pi" or "Not signed in". Signed out, a line gives the command to run on the Pi. With both uploads on, a line warns that intervals.icu may get each ride twice (P6). | APP-614, APP-710 |
 | The Pi | Certificate valid until | Date and time the display's certificate ends. | APP-830 |
 
-The screen opens from Home only, so a running ride never sees a change; the ride keeps the FTP and zones of its Start.
+With several riders the title names whose settings these are, "Settings for Anna" (Figure 14, right; P6). The screen opens from Home only, so a running ride never sees a change; the ride keeps the FTP and zones of its Start.
 
 ## Calibration
 
@@ -387,9 +391,17 @@ Texts as built (P5): before a run, "Warm up for 10 minutes first. Then the train
 |--------|---------|--------------|
 | Summary | Title, date and time; on a route, a panel with the route's name, the distance and the climb (P5); ride time, average, normalized and highest power, intensity factor, TSS, work, average and highest heart rate; time in each zone as one bar; the upload state in words with "Try again" or "Upload now" where it applies; Download FIT file; Done. Only Done stays fixed at the bottom; the rest scrolls. | APP-411, APP-606, APP-610, APP-609, APP-906 |
 | Past rides | The free space on the Pi, then per ride: title, date and time, ride time, TSS and upload state ("Upload failed" in amber), newest first. A tap opens its Summary. | APP-611, APP-612 |
-| A past ride | The same Summary with Delete ride, which asks first ("Delete this ride?", "Its FIT file and logs go; intervals.icu keeps what it already has."), and Back instead of Done (P5). | APP-608, APP-609, APP-611 |
+| A past ride | The same Summary with Delete ride, which asks first ("Delete this ride?", "Its FIT file and logs go; intervals.icu and Garmin Connect keep what they already have."), and Back instead of Done (P5). | APP-608, APP-609, APP-611, APP-615 to APP-617 |
 
 Upload states in words: "Not uploaded" (upload off, or a simulated ride: APP-613), "Waiting to upload", "Uploading…", "Uploaded to intervals.icu", "Retrying", "Upload failed", "intervals.icu refused the key".
+
+Garmin Connect has its own line under the intervals.icu one, on the Summary and in Past rides, once an account is signed in or the ride has gone there (P6): "Not on Garmin Connect", "Waiting to upload to Garmin", "Uploading to Garmin…", "Uploaded to Garmin Connect", "Retrying Garmin", "Garmin upload failed", "Garmin sign-in needed", with "Try again" or "Upload now" on the Summary. Past rides lists the rides of the rider riding now (APP-926).
+
+## Riders who share the trainer (P6)
+
+![Figure 14. "Who's riding?", Home and Settings with two riders.](img/phase3-display/fig14-riders.png)
+
+The names are examples. With one rider none of this shows, and every screen looks as it did.
 
 ### The page's connection to the Pi
 
@@ -463,7 +475,7 @@ Language: English, sentence case. A button says what it does and keeps that name
 | Safe-area insets pad the edges; `viewport-fit=cover`. | Notch and home indicator. |
 | Double-tap zoom, text selection and pull-to-refresh are switched off on the page. | Sweaty double taps on + must not zoom or reload (A-58). |
 | Portrait only in v1. A landscape layout is in Phase 1's later-versions list. | Ferran, 11 Nov. |
-| v1 is used as a Safari tab, as in Phase 2. Add to Home Screen is not required. | Phase 2 tested the tab only. Home Screen mode would hide the toolbars and give about 85 pt more height; the wake lock works there from iOS 18.4 (A-59). |
+| The page is used as a Safari tab, as in Phase 2. Add to Home Screen is not required, but works and has an icon, 180 × 180 px, opaque, served at the site's root (P6, IM-164). | Phase 2 tested the tab only. From iOS 26 a page added to the Home Screen opens as a web app by default, without Safari's bars, about 85 pt higher; the wake lock works there from iOS 18.4 (A-59). |
 
 ## Components
 
@@ -475,7 +487,7 @@ flowchart TB
     Main --> Gal["gallery<br/>(#gallery only, own chunk)"]
     App --> Link["link<br/>(socket, last view, plan, route, clock offset)"]
     App --> Dev["device<br/>(wake lock, sound)"]
-    App --> Start["StartScreen"]
+    App --> Start["StartScreen<br/>(Logo)"]
     App --> Home["HomeScreen"]
     App --> Pre["PreRideScreen"]
     App --> Ride["RideScreen<br/>(ERG, resistance, waiting, route view)"]
@@ -484,7 +496,7 @@ flowchart TB
     App --> Cal["CalibrationScreen"]
     App --> Set["SettingsScreen"]
     App --> Over["Wake prompt and<br/>Pi-lost banner"]
-    Gal --> Home & Pre & Ride & Sum & Hist & Cal & Set
+    Gal --> Start & Home & Pre & Ride & Sum & Hist & Cal & Set
     subgraph ui["ui: shared parts"]
         direction LR
         Status["StatusLine"]
@@ -523,17 +535,19 @@ Each screen component takes its part of the view (and the plan or route the link
 | APP-413 | Motion and sound |
 | APP-414 | Figure 2 right |
 | APP-415 | Screen map; Figure 3 |
+| APP-417 | Safari rules |
 | APP-102, APP-116, APP-117, APP-203, APP-206, APP-207 | Pre-ride, Figure 9 left |
 | APP-301 | Figure 9 right: waiting for the first pedal stroke |
 | APP-201, APP-202, APP-210, APP-211, APP-809 | Home, Figure 8 |
 | APP-501 to APP-506 | Calibration, Figure 11 |
-| APP-606, APP-608 to APP-613 | After the ride, Figure 12 |
-| APP-701 to APP-709, APP-114, APP-817 | Settings, Figure 10 |
+| APP-606, APP-608 to APP-617, APP-926 | After the ride, Figure 12 |
+| APP-701 to APP-710, APP-114, APP-817 | Settings, Figure 10 |
 | APP-807 | Pi lost; connection state machine |
 | APP-824, APP-830 | Warnings, Figure 13 |
 | APP-901, APP-902 | Pre-ride pin 2 and the route sheet, Figure 9 |
 | APP-906 | Summary route panel, Figure 12 |
 | APP-909, APP-910 | The route view, Figure 6 |
+| APP-921, APP-922, APP-924 | Start, Home and Settings with several riders, Figure 14 |
 
 ## Display fields in the ICD (IF-06)
 
@@ -555,10 +569,13 @@ Each screen component takes its part of the view (and the plan or route the link
 | `route` message | `route_id`, `name`, `length_m`, `width`, `height`, `ele_min`, `ele_max`, `points` | The drawing and the elevation profile | P5, IM-145 |
 | `RideScreen` | `route` (`speed_kmh`, `grade_pct`, `altitude_m`, `distance_m`, `at_m`) | The route view's live values | P5, IM-145 |
 | up: `viewport`; `rtt_ms` on `command` and `painted` | width, height; round trip | A-56; latency logging | P5, IM-118, IM-119 |
+| `View` | `riders` (who rides now, their FTP, the list) | "Who's riding?", Home's rider line, the title of Settings | P6, IM-162 |
+| `SummaryScreen`, `HistoryScreen` | `garmin_upload` | The Garmin Connect line | P6, IM-161 |
+| `SettingsScreen` | `garmin_upload_on`, `garmin_signed_in` | The Garmin Connect group | P6, IM-161 |
 
 ## Assumptions
 
-Status on 18 Nov 2026. None has been checked on the iPhone since SL-11: `docs/verification-log.md` has no entries for DS-8 yet.
+Status on 24 Dec 2026. Ferran went through the gallery of 0.8.0 on his iPhone that day (I-03, I-04, I-14 to I-17, I-20, D-30, D-31 in `docs/verification-log.md`).
 
 | ID | Assumption | Status | Source | How it gets checked |
 |------|-----------|--------|--------|---------------------|
@@ -567,13 +584,14 @@ Status on 18 Nov 2026. None has been checked on the iPhone since SL-11: `docs/ve
 | A-58 | CSS can switch off double-tap zoom, selection and pull-to-refresh in Safari 26. | Built, open | — | I-03, D-19 |
 | A-59 | Opened from the Home Screen, the page keeps the wake lock as it does in a Safari tab. | Open, optional | WebKit bug 254545: fixed in iOS 18.4 | Only if the extra height is wanted |
 | A-49 | Safari plays the step tone once a tap has unlocked audio. | Built, open | Phase 3A; IM-115 | D-08 in DS-2 |
-| A-66 | Safari on the iPhone 17 sizes the ride screens' numbers with the container query units `cqi` and `cqb` as Chrome does. | Open | Phase 5, 35.3 | I-03, I-04 in DS-8 |
+| A-66 | Safari on the iPhone 17 sizes the ride screens' numbers with the container query units `cqi` and `cqb` as Chrome does. | Confirmed, 24 Dec 2026 | Phase 5, 35.3; the digits measure 81.0, 49.7, 49.3 and 49.3 pt on the iPhone (I-04) | I-03, I-04 in DS-8 |
+| A-79, A-80 | iOS takes the icon from the site's root, and asks again when its address changes. | Phase 5, 53.5 | `docs/brand/README.md` | Add to Home Screen on both iPhones |
 
 ## Open points
 
 1. The route sheet's sentence ends "…come from your power along it, after the ride." Since SL-14 the ride along the route is worked out live (IM-146), so "after the ride" is wrong. A one-line text change in `PreRideScreen.svelte` with its Vitest snapshot, for the next code change; this revision is documentation only.
 2. APP-906 asks for the route's name, distance and climb on "the Summary and Past rides". As built they are on the Summary, which Past rides opens; the list's row itself has no route. Whether that is enough is checked in D-33.
-3. The figures are drawn by Chromium. If Safari sets type or the container units differently (A-66), DS-8 will show it, and the figures stay as they are.
+3. The figures are drawn by Chromium. On the iPhone the sizes agree (A-66, 24 Dec 2026).
 
 ## Answers (11 Nov 2026)
 
@@ -602,6 +620,9 @@ Status on 18 Nov 2026. None has been checked on the iPhone since SL-11: `docs/ve
 14. Scrolling screens keep their title and Back at the top and their main button at the bottom (IM-43, P5).
 15. The route view is a second face of the ride screen, chosen on the page, one tap each way; the drawing is the route's own shape in the app's colours, not a map (IM-142 to IM-144, P5).
 
+16. The logo shows on the Start screen only; the ride screens keep the band as the single loud element (IM-164, P6).
+17. Who rides is asked on the Start screen, so it costs no extra tap, and is named on Home and in Settings (IM-162, P6).
+
 **Approved by Ferran on 11 Nov 2026** with Phase 3 (revision 2). Revision 3 applies the changes he approved in Phase 5 on 13, 16 and 18 Nov 2026.
 
 ## Change log
@@ -611,6 +632,7 @@ Status on 18 Nov 2026. None has been checked on the iPhone since SL-11: `docs/ve
 | 1 | 10 Nov 2026 | First draft of 3C. |
 | 2 | 11 Nov 2026 | Ferran's answers (iPhone 17, portrait, default look and sound); landscape recorded as a later version; new screen after Start (Figure 8) and Cancel; Home lists the ramp test at up to 45 min; field names follow the ICD (AD-20). Approved by Ferran with Phase 3. |
 | 3 | 18 Nov 2026 | The display as built in Phase 5 (0.8.0), with the approved changes of Phase 5 sections 13.6 (heart symbol, fixed header and footer), 29.5 (Start screen, Home's recovery card and 2 × 2 buttons, Past rides, Summary actions, Calibration), 35.5 (Settings, 64 pt prompt, sizes of IM-116, resistance line, banners), 41.5 (Pre-ride route row and sheet, Summary route panel, Settings weight, gallery) and 47.5 (route view, IM-142 to IM-144). Figures replaced by screenshots of the built display; variants and the step timeline as Mermaid; components as built; assumptions' status; open points. Moved into the repository as `docs/phase3-display.md`. |
+| 4 | 24 Dec 2026 | The display of app 0.8.2 (Phase 5, section 53): logo and Home Screen icon; Start, Home and Settings with several riders (new Figure 14); Garmin Connect in Settings, on the Summary and in Past rides; Figures 8 and 10 drawn again; A-66 confirmed on the iPhone. Draft until Ferran approves it. |
 
 ## Sources
 
@@ -624,9 +646,10 @@ Status on 18 Nov 2026. None has been checked on the iPhone since SL-11: `docs/ve
 - Apple Human Interface Guidelines, Buttons (44 pt minimum; cited in Phase 1): https://developer.apple.com/design/human-interface-guidelines/buttons
 - Use Your Loaf, iPhone 17 screen sizes (402 × 874 pt): https://useyourloaf.com/blog/iphone-17-screen-sizes/
 - yesviz, iPhone 17 viewport (402 × 874): https://yesviz.com/devices/iphone-17/
-- The built display, app 0.8.0: `display/src` (screens, `ui`, `theme.css`, `types/protocol.ts`) and the golden views of `testdata/display`
-- Phase 5 implementation record, revision 15 (IM-42, IM-43, IM-102 to IM-117, IM-133 to IM-146): `docs/phase5-implementation.md`
-- Phase 3B Interface Control Document, revision 5: `docs/phase3-icd.md`
-- Phase 3A architecture, revision 6: `docs/phase3-arch.md`
+- WebKit, features in Safari 26.0, every site can be a web app on iOS and iPadOS: https://webkit.org/blog/17333/webkit-features-in-safari-26-0/#every-site-can-be-a-web-app-on-ios-and-ipados
+- The built display, app 0.8.2: `display/src` (screens, `ui`, `theme.css`, `types/protocol.ts`) and the golden views of `testdata/display`
+- Phase 5 implementation record, revision 16 (IM-42, IM-43, IM-102 to IM-117, IM-133 to IM-146, IM-159 to IM-164): `docs/phase5-implementation.md`
+- Phase 3B Interface Control Document, revision 7: `docs/phase3-icd.md`
+- Phase 3A architecture, revision 7: `docs/phase3-arch.md`
 - Phase 2 record, revision 14 (F-25, F-30, F-37, F-39 to F-45): `docs/phase2-spikes.md`
-- Phase 1 requirements, revision 8: `docs/phase1-requirements.md`
+- Phase 1 requirements, revision 10: `docs/phase1-requirements.md`
