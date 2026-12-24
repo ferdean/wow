@@ -590,7 +590,7 @@ Status on 24 Dec 2026. Ferran went through the gallery of 0.8.0 on his iPhone th
 ## Open points
 
 1. The route sheet's sentence ends "…come from your power along it, after the ride." Since SL-14 the ride along the route is worked out live (IM-146), so "after the ride" is wrong. A one-line text change in `PreRideScreen.svelte` with its Vitest snapshot, for the next code change; this revision is documentation only.
-2. APP-906 asks for the route's name, distance and climb on "the Summary and Past rides". As built they are on the Summary, which Past rides opens; the list's row itself has no route. Whether that is enough is checked in D-33.
+2. APP-906 asks for the route's name, distance and climb on "the Summary and Past rides". As built they are on the Summary, which Past rides opens; the list's row itself has no route. Closed: that is enough (Ferran, 24 Dec 2026, with D-33).
 3. The figures are drawn by Chromium. On the iPhone the sizes agree (A-66, 24 Dec 2026).
 
 ## Answers (11 Nov 2026)

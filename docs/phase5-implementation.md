@@ -1399,7 +1399,7 @@ The modules of 39.2. `wow --sim` lists the routes of its data directory on Pre-r
 
 | ID | Status | Evidence |
 |----|--------|----------|
-| A-67 (new) CdA 0.32 m² and Crr 0.004 give speeds close to Ferran's on the road at the same power | Open | D-33: compare with an outdoor ride of similar power |
+| A-67 (new) CdA 0.32 m² and Crr 0.004 give speeds close to Ferran's on the road at the same power | Confirmed, 24 Dec 2026: realistic next to an outdoor ride (Ferran) | D-33, passed |
 | A-68 (new) The D100 reports power at the hub, so no drivetrain loss applies to the model | Open | Manufacturer data, if any; otherwise accepted as a simulation choice |
 | A-69 (new) intervals.icu and Garmin Connect show a FIT with sub-sport `virtual_activity` and positions as a virtual ride with its map | Confirmed, 24 Dec 2026 | D-33, passed |
 | A-70 (new) The Pi's Python uses Expat 2.7.2 or later; the DOCTYPE refusal covers older ones | Open | On the Pi: `python3 -c "import pyexpat; print(pyexpat.EXPAT_VERSION)"` |
@@ -1642,7 +1642,7 @@ SF-45 stays reserved for the npm audit proposal (handover 4.2).
 |----|---------|--------------|
 | SF-46 | The Pre-ride route sheet still says speed, distance, height and position come from the rider's power "after the ride"; since SL-14 the ride along the route is worked out live (IM-146). | Recorded in 3C revision 3's open points: a one-line text change with its Vitest snapshot in the next code change. |
 | SF-47 | 3C revision 2 drew things the build left out or changed: the speed gauge on Calibration, a 200 ms cross-fade between the ride layouts and after the wait, the seconds in the Pi-lost banner, heart rate in the resistance layout's status line, and the mockup file `display/mockups/screens.html`. | 3C revision 3 records the display as built, as 29.5 and 35.5 approved. |
-| SF-48 | APP-906 asks for the route's name, distance and climb on "the Summary and Past rides"; the Past rides list row has none of them, the Summary it opens has all three. | 3C revision 3, open point 2; D-33 decides whether that is enough. |
+| SF-48 | APP-906 asks for the route's name, distance and climb on "the Summary and Past rides"; the Past rides list row has none of them, the Summary it opens has all three. | Closed, 24 Dec 2026: enough for Ferran. APP-906 is met by the Summary that Past rides opens. |
 | SF-49 | The project's copies had drifted from the repository: the test plan in the project was revision 2, the repository's revision 4. | IM-152; all copies synced on 18 Nov 2026. |
 | SF-50 | The ICD placed the system log in `logs/system.jsonl`; the app writes it to the systemd journal, and `logs/` holds `ble-system.jsonl` and `calibration.jsonl`. | Corrected in ICD revision 5, 4.9.6. |
 | SF-51 | The sequence diagram of 7.2 didn't render: Mermaid ends a sequence message at a semicolon, and "journal finished; files closed 3 s later" had one. Found by the PDF tool. | A comma in its place, in this revision; no other phase document has one. |
@@ -1770,7 +1770,7 @@ Do you approve SL-15 as built, version 0.8.2 in place of 0.8.0 as the version fo
 | 15 | 18 Nov 2026 | Documentation revision (section 52): approved document changes applied in Phase 1 revision 8, 3A revision 6, ICD revision 5, 3C revision 3 and test plan revision 5; every phase document in `docs/`; the PDF tool `tools/make_pdf.py`; decisions IM-152 to IM-158; findings SF-46 to SF-51. |
 | 15 | 18 Nov 2026 | Documentation revision approved by Ferran and closed. |
 | 16 | 24 Dec 2026 | SL-15, version 0.8.2 (section 53): Garmin Connect upload, riders, built-ins in percent of FTP, logo and icon; decisions IM-159 to IM-165; findings SF-52 to SF-54; A-73 to A-80. Approved by Ferran on 24 Dec 2026; the merge waits for 53.7. |
-| 16 | 24 Dec 2026 | Added after the approval: I-01, I-09, I-10, I-11 and I-13 passed, then D-33 and D-41 (53.6); findings SF-55 and SF-56; A-69 and A-75 confirmed. |
+| 16 | 24 Dec 2026 | Added after the approval: I-01, I-09, I-10, I-11 and I-13 passed, then D-33 and D-41 (53.6); findings SF-55 and SF-56; A-67, A-69 and A-75 confirmed; SF-48 closed. |
 
 ## Sources
 
