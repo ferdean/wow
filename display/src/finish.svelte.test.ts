@@ -226,7 +226,7 @@ describe("S-DSP-06 the step tone and the Settings screen", () => {
   });
 });
 
-describe("S-GAR-16 Garmin Connect on the display", () => {
+describe("S-DSP-10 Garmin Connect on the display", () => {
   afterEach(() => cleanup());
 
   it("switches the Garmin upload and says how to sign in", async () => {

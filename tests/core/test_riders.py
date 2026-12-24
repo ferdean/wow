@@ -1,4 +1,4 @@
-"""The riders of wow.toml and their view (supporting S-RDR-01, S-RDR-02)."""
+"""The riders of wow.toml and their view (T-RDR-01, T-RDR-02)."""
 
 import pytest
 
@@ -10,14 +10,16 @@ FERRAN = Rider("ferran", "Ferran")
 ANNA = Rider("anna", "Anna")
 
 
-@pytest.mark.case("S-RDR-01")
+@pytest.mark.case("T-RDR-01")
+@pytest.mark.req("APP-921")
 def test_the_table_gives_the_riders_in_its_order() -> None:
     assert riders_of({"ferran": "Ferran", "anna": " Anna "}) == (FERRAN,
                                                                  ANNA)
     assert riders_of({"a-1": "A"}) == (Rider("a-1", "A"),)
 
 
-@pytest.mark.case("S-RDR-01")
+@pytest.mark.case("T-RDR-01")
+@pytest.mark.req("APP-921")
 @pytest.mark.parametrize("table, problem", [
     ("ferran", "not a table"),
     ({}, "no rider"),
@@ -35,7 +37,8 @@ def test_a_table_that_cant_be_used_says_why(table: object,
         riders_of(table)
 
 
-@pytest.mark.case("S-RDR-02")
+@pytest.mark.case("T-RDR-02")
+@pytest.mark.req("APP-922")
 def test_the_view_names_the_riders_only_when_there_are_some() -> None:
     screen = home_screen([])
     alone = view_state(screen, LinkState.CONNECTED, LinkState.CONNECTED,

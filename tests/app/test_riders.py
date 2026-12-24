@@ -1,4 +1,4 @@
-"""Riders who share the trainer (supporting S-RDR-03 to S-RDR-11)."""
+"""Riders who share the trainer (T-RDR-03 to T-RDR-11)."""
 
 import asyncio
 import dataclasses
@@ -101,7 +101,8 @@ class GatedProvider(RecordedProvider):
         return self.events
 
 
-@pytest.mark.case("S-RDR-03")
+@pytest.mark.case("T-RDR-03")
+@pytest.mark.req("APP-921")
 def test_wow_toml_names_the_riders(tmp_path: Path) -> None:
     path = tmp_path / "wow.toml"
     path.write_text(CONFIG.format(data=tmp_path) + RIDERS_TOML)
@@ -113,7 +114,8 @@ def test_wow_toml_names_the_riders(tmp_path: Path) -> None:
         load_config(path)
 
 
-@pytest.mark.case("S-RDR-04")
+@pytest.mark.case("T-RDR-04")
+@pytest.mark.req("APP-831", "APP-921", "APP-926", "APP-928", "APP-929")
 def test_one_rider_keeps_the_data_directory(tmp_path: Path) -> None:
     riders = Riders(tmp_path, (), run_now)
     riders.prepare()
@@ -123,7 +125,8 @@ def test_one_rider_keeps_the_data_directory(tmp_path: Path) -> None:
     assert not (tmp_path / "riders").exists()
 
 
-@pytest.mark.case("S-RDR-04")
+@pytest.mark.case("T-RDR-04")
+@pytest.mark.req("APP-831", "APP-921", "APP-926", "APP-928", "APP-929")
 @pytest.mark.posix
 def test_the_first_rider_gets_a_copy_of_the_old_files_once(
         tmp_path: Path) -> None:
@@ -146,7 +149,8 @@ def test_the_first_rider_gets_a_copy_of_the_old_files_once(
     assert load_settings(ferran).ftp == 262
 
 
-@pytest.mark.case("S-RDR-04")
+@pytest.mark.case("T-RDR-04")
+@pytest.mark.req("APP-831", "APP-921", "APP-926", "APP-928", "APP-929")
 def test_the_rider_riding_now_and_the_owner_of_a_ride(tmp_path: Path) -> None:
     riders = Riders(tmp_path, RIDERS, run_now)
     assert riders.active == FERRAN and riders.stamp() == "ferran"
@@ -163,7 +167,8 @@ def test_the_rider_riding_now_and_the_owner_of_a_ride(tmp_path: Path) -> None:
     assert riders.find("bob") is None and riders.find("anna") == ANNA
 
 
-@pytest.mark.case("S-RDR-05")
+@pytest.mark.case("T-RDR-05")
+@pytest.mark.req("APP-922", "APP-924", "APP-929")
 @pytest.mark.asyncio
 async def test_each_rider_has_their_own_settings(tmp_path: Path) -> None:
     old_files(tmp_path / "data")
@@ -201,7 +206,8 @@ async def test_each_rider_has_their_own_settings(tmp_path: Path) -> None:
     await again.close()
 
 
-@pytest.mark.case("S-RDR-05")
+@pytest.mark.case("T-RDR-05")
+@pytest.mark.req("APP-922", "APP-924", "APP-929")
 @pytest.mark.asyncio
 async def test_the_devices_follow_the_rider(tmp_path: Path) -> None:
     save_settings(tmp_path / "data" / "riders" / "anna",
@@ -216,7 +222,8 @@ async def test_the_devices_follow_the_rider(tmp_path: Path) -> None:
     await session.close()
 
 
-@pytest.mark.case("S-RDR-06")
+@pytest.mark.case("T-RDR-06")
+@pytest.mark.req("APP-925")
 @pytest.mark.asyncio
 async def test_a_ride_goes_to_its_own_riders_accounts(
         tmp_path: Path) -> None:
@@ -276,7 +283,8 @@ async def test_a_ride_goes_to_its_own_riders_accounts(
     assert (data / "anna" / "secrets.json").is_file()
 
 
-@pytest.mark.case("S-RDR-07")
+@pytest.mark.case("T-RDR-07")
+@pytest.mark.req("APP-926")
 @pytest.mark.asyncio
 async def test_past_rides_are_the_rider_riding_now(tmp_path: Path) -> None:
     rides = tmp_path / "data" / "rides"
@@ -297,7 +305,8 @@ async def test_past_rides_are_the_rider_riding_now(tmp_path: Path) -> None:
     await session.close()
 
 
-@pytest.mark.case("S-RDR-08")
+@pytest.mark.case("T-RDR-08")
+@pytest.mark.req("APP-923")
 @pytest.mark.asyncio
 async def test_the_rider_changes_only_outside_a_ride(tmp_path: Path) -> None:
     alone = AppSession(tmp_path / "alone")
@@ -332,7 +341,8 @@ async def test_the_rider_changes_only_outside_a_ride(tmp_path: Path) -> None:
     await session.close()
 
 
-@pytest.mark.case("S-RDR-09")
+@pytest.mark.case("T-RDR-09")
+@pytest.mark.req("APP-924")
 @pytest.mark.asyncio
 @pytest.mark.parametrize("fail", [False, True])
 async def test_the_workouts_of_the_rider_before_are_dropped(
@@ -361,7 +371,8 @@ async def test_the_workouts_of_the_rider_before_are_dropped(
     assert not cache_of(tmp_path / "ferran").exists()
 
 
-@pytest.mark.case("S-RDR-10")
+@pytest.mark.case("T-RDR-10")
+@pytest.mark.req("APP-927")
 @pytest.mark.asyncio
 async def test_an_interrupted_ride_is_taken_up_by_its_rider(
         tmp_path: Path) -> None:
@@ -386,7 +397,8 @@ async def test_an_interrupted_ride_is_taken_up_by_its_rider(
     assert meta_of(ride_dir)["state"] == "finished"
 
 
-@pytest.mark.case("S-RDR-11")
+@pytest.mark.case("T-RDR-11")
+@pytest.mark.req("APP-710", "APP-924")
 def test_wow_garmin_signs_in_the_rider_named(
         tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     path = tmp_path / "wow.toml"

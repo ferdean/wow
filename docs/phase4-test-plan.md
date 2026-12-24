@@ -1,6 +1,6 @@
 # Phase 4 — Test plan
 
-**Status:** approved; revision 5, 18 Nov 2026. Revision 5 applies the test-plan changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): Vitest 5.1.0 and the pinned test tools, T-WKO-01's fixture, T-TGT-07 through the ride, the readings of T-RID-17 and T-E2E-04, S-PW-01's set-up, the rules of RR-02 and RR-05, L6 results in the verification log by test ID, the golden states of 3.1 as built, a matrix edited by hand, and the deviations accepted in Phase 5 (section 15). Revisions 3 and 4 (17 Nov 2026) added the tests of SL-13 and SL-14, route simulation and the route screen, and were approved by Ferran on 18 Nov 2026. Revision 2 was **approved by Ferran on 11 Nov 2026**; on that day he approved the findings of revision 1 and their changes to earlier documents, and answered the five questions: 1 to 4 as proposed, 5 with "the display is checked by inspection", so automated display tests left the verification and a walk-through of every screen on the iPhone took their place. The plan maps each of Phase 1's 128 requirements (revision 8) to automated tests, checks on real-ride files, demonstrations and inspections. It builds on the display design (revision 3) and the Phase 2 record (revision 14).
+**Status:** draft; revision 6, 24 Dec 2026. Revision 6 adds the verification of version 0.8.2 (Phase 5, section 53): the Garmin Connect upload (5.19), riders who share the trainer (5.20) and the Home Screen icon (T-WEB-09), the demonstration session DS-9 (D-35 to D-50), and the inspections I-08, I-09, I-14 and I-20 as they now read. A draft until Ferran approves it. Revision 5, approved on 18 Nov 2026, applies the test-plan changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): Vitest 5.1.0 and the pinned test tools, T-WKO-01's fixture, T-TGT-07 through the ride, the readings of T-RID-17 and T-E2E-04, S-PW-01's set-up, the rules of RR-02 and RR-05, L6 results in the verification log by test ID, the golden states of 3.1 as built, a matrix edited by hand, and the deviations accepted in Phase 5 (section 15). Revisions 3 and 4 (17 Nov 2026) added the tests of SL-13 and SL-14, route simulation and the route screen, and were approved by Ferran on 18 Nov 2026. Revision 2 was **approved by Ferran on 11 Nov 2026**; on that day he approved the findings of revision 1 and their changes to earlier documents, and answered the five questions: 1 to 4 as proposed, 5 with "the display is checked by inspection", so automated display tests left the verification and a walk-through of every screen on the iPhone took their place. The plan maps each of Phase 1's 144 requirements (revision 10) to automated tests, checks on real-ride files, demonstrations and inspections. It builds on the display design (revision 4) and the Phase 2 record (revision 14).
 
 ## How to read this
 
@@ -8,7 +8,7 @@
 - **IDs:** automated tests `T-<group>-nn`, ride checks `RR-nn`, demonstration steps `D-nn` inside sessions `DS-n`, inspections `I-nn`, supporting display tests `S-<group>-nn`. Provisional Phase 5 slices are `SL-nn`.
 - **The matrix** in section 9 follows the catalogues in sections 5 to 8. Revision 2 planned a generator, `tools/make_matrix.py`; it never went into the repository, so since revision 3 the matrix is edited by hand with each catalogue change (Phase 5, SF-40 and IM-140). `tools/trace.py` reads the catalogues, not the matrix, and fails the gate when a test and the catalogue disagree (section 4); T-SIM-04 counts the matrix's rows against Phase 1.
 - **Values marked design** are chosen in this plan. Tool facts carry their source; anything unverified is an assumption (section 12).
-- **Scope:** *must* and *should* requirements are verified for v1. *Could* requirements (APP-115, APP-209, APP-413, APP-506, APP-826) have their checks defined here and are verified only if they are built.
+- **Scope:** *must* and *should* requirements are verified for v1. *Could* requirements (APP-115, APP-209, APP-413, APP-417, APP-506, APP-826) have their checks defined here and are verified only if they are built.
 
 ## 1 Findings from writing the plan
 
@@ -165,13 +165,14 @@ Produced by scripted states in pytest (T-VIEW-09), and shown on the iPhone throu
 
 | Screen | States |
 |--------|--------|
-| Home | plan and library loaded; nothing planned; offline with download time; unfinished ride offered; certificate expiring; storage low; calibration requested |
+| Home | with several riders; plan and library loaded; nothing planned; offline with download time; unfinished ride offered; certificate expiring; storage low; calibration requested |
 | Pre-ride | both devices connected; trainer searching; trainer not found; strap not found; battery low; step with an unsupported target; block set to resistance; free ride; routes listed with one chosen |
 | Ride | waiting for power; ERG; ERG in the last 5 s; ERG with target limited; ERG with trainer dropout; ERG with strap dropout; trainer not responding; control refused; paused; resistance; workout done; free ride; clock not synchronised; on a route, riding and paused |
-| Summary | one per upload state: off, pending, uploading, done, retrying, failed, key refused; a ride on a route |
-| Ride history | three rides; empty |
+| Start | several riders (`start_riders`) |
+| Summary | one per upload state: off, pending, uploading, done, retrying, failed, key refused; Garmin Connect done, not sent, sign-in needed; a ride on a route |
+| Ride history | three rides; with Garmin Connect; empty |
 | Calibration | idle; blocked by a ride; starting; speed up; stop pedaling; success; error; timeout |
-| Settings | defaults; account saved; scan running; scan done with three devices (two states: the scan returns its list at its end) |
+| Settings | defaults; Garmin Connect signed out, and signed in with both uploads on; several riders; account saved; scan running; scan done with three devices (two states: the scan returns its list at its end) |
 
 ## 4 Traceability and the slice gate
 
@@ -221,6 +222,7 @@ Phase 5 plans each slice; this list only says in which slice a test first has to
 | SL-12 | Endurance and close-out: 4-hour runs, replay regression, full traceability | — |
 | SL-13 | Route simulation after the ride: routes from GPX files, choice on Pre-ride, speed, distance, altitude and position in the FIT file; no uploads of simulated rides; the gallery for DS-8 | A-67 to A-70 |
 | SL-14 | Route screen: the ride along the route worked out every second, a drawing of the route, the elevation profile, speed and grade during the ride; the same track in the FIT file | A-71, A-72 |
+| SL-15 | Version 0.8.2: upload to Garmin Connect, riders who share the trainer, built-in workouts in percent of FTP, logo and Home Screen icon | A-73 to A-80 |
 
 Requirements without an automated test are built in these slices:
 
@@ -473,6 +475,7 @@ One table per group. "Slice" is where the test first has to pass. Bytes are hexa
 | T-WEB-06 | A command not valid on the screen; malformed JSON; an unknown command | ack with `invalid_state` or `bad_request`; nothing changes; logged | SL-02 | IF-06 |
 | T-WEB-07 | Real-time simulated ride of 10 min: value received to view sent | 95 % within 120 ms, all within 250 ms (design: the Pi's share of APP-803) | SL-11 | APP-803 |
 | T-WEB-08 | 100 commands that change target, level, mode or intensity, real-time simulator: command received to write started | 95 % within 50 ms, or within 100 ms of a pending procedure completing; all within 1 s (design: the Pi's share of APP-802) | SL-11 | APP-802 |
+| T-WEB-09 | GET of the Home Screen icon at the two root paths iOS asks for; a display built without one | a PNG that is checked again each time; 404 | SL-15 | APP-417 |
 
 ### 5.16 Supporting display tests (outside the matrix)
 
@@ -489,6 +492,8 @@ Display-logic tests. They catch a regression between two looks at the phone and 
 | S-DSP-07 | Pre-ride route row and its sheet; Summary of a ride on a route; rider weight in Settings | the chosen route with its length and climb; choosing sends `set_route`; distance and climb on the Summary, or why there are none; the weight is sent once on Save | SL-13 |
 | S-DSP-08 | The gallery (`#gallery`): every golden view and the plans of the Pre-ride states | each state listed and shown through the real screens; no WebSocket opened, no command sent | SL-13 |
 | S-DSP-09 | The route screen: Route › on the profile, the map, Workout; a ride without a route; the route message before or after the view; paused | the toggle only with a route; speed, grade, distance, altitude, power, heart rate and step time shown; the map and the profile mark the place; back with the map or Workout; "Paused" and 0.0 while paused | SL-14 |
+| S-DSP-10 | Garmin Connect in Settings, on the Summary and in Past rides | the switch sends one `settings_set`; how to sign in, and the warning with both uploads on; each state in 3C's words; Try again and Upload now send `garmin_upload_retry` | SL-15 |
+| S-DSP-11 | Several riders: Start screen, Home, Settings; one rider | the choice is sent only when it changes; the rider and their FTP named; with one rider every page as before | SL-15 |
 | S-PW-01 | Playwright (`@playwright/test` 1.65.1), project `webkit` with Playwright's `iPhone 17` profile, against `wow --sim` that Playwright starts on ports 18443 and 18080 with the test certificate (`display/e2e/wow.toml`); `npm run test:e2e` builds the display and runs it. Tap Start, start a ride, reload | ride screen back within 5 s; no console error. Not in the gate: it needs WebKit and a running app (Phase 5 IM-85) | SL-06 |
 
 ### 5.17 System on the Pi (T-SYS, L6) and tooling (T-TOOL)
@@ -504,7 +509,7 @@ Tests marked `pi` don't run in the laptop gate. Their results, and those of ride
 | T-SYS-05 | File modes after installation | `secrets.json` and the TLS key are 0600 and owned by `wow` | SL-10 | APP-817 |
 | T-SYS-06 | `kill -9` during a simulated ride | Home offers the ride within 15 s; continue works | SL-07 | APP-809, APP-811 |
 | T-TOOL-01 | flake8, mypy strict, `svelte-check`, ESLint, the TypeScript compiler | zero findings | SL-01 | APP-823 |
-| T-TOOL-02 | Import check | the HTTP client only in `adapters/intervals_icu`; bleak only in `adapters/ble_bleak`; no asyncio, file or clock import in `core/` | SL-01 | APP-818, APP-819 |
+| T-TOOL-02 | Import check | an HTTP client only in `adapters/intervals_icu` and `adapters/garmin_connect`; bleak only in `adapters/ble_bleak`; no asyncio, file or clock import in `core/` | SL-01 | APP-818, APP-819 |
 | T-TOOL-03 | `tools/trace.py` | passes as section 4 describes | SL-01 | APP-819 |
 | T-TOOL-04 | `uv sync --frozen` and `npm ci` from a clean clone | both succeed and leave the lockfiles unchanged | SL-01 | APP-822 |
 
@@ -523,6 +528,46 @@ Tests marked `pi` don't run in the laptop gate. Their results, and those of ride
 | T-VRD-03 | 30 min on a 3 km loop; a ride longer than a point-to-point climb | the route starts again; distance keeps growing; climbing counted per lap and not for the jump back | SL-13 | APP-905 |
 | T-RTE-07 | The route message; a ride on a route through the hub with a pause; a page joining mid-ride; a kill and continue mid-ride | the route sent once per page before the first view that needs it, north up, at most 401 points; every ride view carries speed, grade, altitude, distance and place; speed 0 while paused; each second's values equal the FIT Record of the same second; after the restart the ride goes on from the crash's distance | SL-14 | APP-909, APP-910 |
 | T-VRD-04 | The live rider fed second by second, with stops, against the ride worked out at once | the same track point for point | SL-14 | APP-910 |
+
+### 5.19 Upload to Garmin Connect (T-GAR, L1 and L3)
+
+No test reaches Garmin: the library is a fake, or the real one against a local server. What Garmin does is checked in DS-9.
+
+| ID | Test | Pass criterion | Slice | Req. |
+|----|------|----------------|-------|------|
+| T-GAR-01 | Garmin's HTTP status, also behind a wrapped library error | none, 429 and 5xx: try again; 409: known; 401 and 403: sign-in refused; any other: refused | SL-15 | APP-615, APP-616, APP-617 |
+| T-GAR-02 | The import report of an accepted upload | no failures: created; a failure saying "Duplicate": known; any other failure: refused | SL-15 | APP-614, APP-616 |
+| T-GAR-03 | Send a FIT file, as an upload and as an import | the stored tokens are loaded first; exactly one upload | SL-15 | APP-614 |
+| T-GAR-04 | Tokens missing or unreadable | sign-in refused; nothing uploaded | SL-15 | APP-617 |
+| T-GAR-05 | Each error the library raises | the outcome of T-GAR-01's table; a file Garmin can't take: refused | SL-15 | APP-615, APP-617 |
+| T-GAR-06 | An upload that hangs | runs off the event loop; given up after the timeout: try again | SL-15 | APP-615 |
+| T-GAR-07 | Sign in, with old tokens present; sign out; the library's errors | old tokens deleted first, new ones stored; the password forgotten; every error comes out as one readable error | SL-15 | APP-710, APP-831 |
+| T-GAR-08 | The real library against a fake Garmin server | the file posted with the stored token; a refused token and missing tokens reported as sign-in refused; the token file's name is the library's | SL-15 | APP-614, APP-617 |
+| T-GAR-09 | The Garmin worker beside the intervals.icu one: a failed try, then success; a ride without Garmin fields | two tries, state done, its own `meta.json` fields, intervals.icu's untouched; the other ride left alone | SL-15 | APP-614, APP-615, APP-616 |
+| T-GAR-10 | Finish with each combination of the two uploads | sent once to each service whose upload is on, to no other; the other's state off | SL-15 | APP-607, APP-614 |
+| T-GAR-11 | A ride on the simulated devices with Garmin upload on | nothing sent; state off | SL-15 | APP-613 |
+| T-GAR-12 | Summary and Past rides: not signed in; signed in; sign-in refused; asked again; deleting a ride while it uploads | no Garmin state until signed in; each state shown; a retry by hand sends again; no deletion during an upload | SL-15 | APP-611, APP-615, APP-616, APP-617 |
+| T-GAR-13 | Finish an interrupted ride that had Garmin upload on | it is still uploaded to Garmin Connect | SL-15 | APP-614, APP-809 |
+| T-GAR-14 | The Garmin switch in Settings | off by default; on and off kept; anything else refused; the intervals.icu switch untouched | SL-15 | APP-614, APP-708 |
+| T-GAR-15 | `wow-garmin` login, check, upload, logout | asks once, stores the tokens in the data directory; the exit code and the words fit Garmin's answer | SL-15 | APP-710 |
+
+### 5.20 Riders who share the trainer (T-RDR, L1 and L3)
+
+Two riders, one of them with the files of a Pi that had one rider before.
+
+| ID | Test | Pass criterion | Slice | Req. |
+|----|------|----------------|-------|------|
+| T-RDR-01 | The `[riders]` table: valid; bad IDs, empty, too long and repeated names; no rider | the riders in the table's order; each fault refused with its reason | SL-15 | APP-921 |
+| T-RDR-02 | The view with and without riders | the riders, the one riding now and their FTP, only when riders are listed | SL-15 | APP-922 |
+| T-RDR-03 | `wow.toml` with, without and with a wrong table | riders; none; refused | SL-15 | APP-921 |
+| T-RDR-04 | The riders' directories: no table; the first start with one, after a copy stopped half-way; restarts; a damaged `rider.json`; the owner of old rides | one rider keeps the data directory; the first rider gets a copy of the old files once, modes 0600 and 0700 kept, originals in place; the choice survives; a ride without a rider is the first one's | SL-15 | APP-831, APP-921, APP-926, APP-928, APP-929 |
+| T-RDR-05 | Switch riders and change a setting; restart; each with their own strap | each rider's values, accounts and strap; nothing of one in the other's; the rider and their FTP named | SL-15 | APP-922, APP-924, APP-929 |
+| T-RDR-06 | One rider finishes, the other rides next and enters an account later | each ride in its own rider's accounts only; a ride without an account waits for it | SL-15 | APP-925 |
+| T-RDR-07 | Past rides as each rider, with an old ride and one of a rider no longer listed | only their own; the old ride under the first rider | SL-15 | APP-926 |
+| T-RDR-08 | Switch during Calibration, Start, a ride, from a past ride; an unknown rider; no riders | refused while a ride or calibration runs; otherwise Home; unknown refused | SL-15 | APP-923 |
+| T-RDR-09 | Switch while the workouts of the rider before are downloading, with success and failure | the answer is dropped; the new rider's own list and cache show | SL-15 | APP-924 |
+| T-RDR-10 | Kill during one rider's ride, choose the other, then finish the ride | taken up as its own rider's; `meta.json` names them | SL-15 | APP-927 |
+| T-RDR-11 | `wow-garmin --rider`: a listed rider, none, an unknown one | tokens in that rider's directory; the others refused with the list of riders | SL-15 | APP-710, APP-924 |
 
 ## 6 Ride checks
 
@@ -559,6 +604,7 @@ Eight sessions, ordered so that most ride on sessions Ferran would do anyway. A 
 | DS-6 | Files and upload | 15 min at the desk | after SL-08 |
 | DS-7 | Free ride and ramp test | a ride each | after SL-05 |
 | DS-8 | iPhone on the simulator: faults and the display walk-through | 45 min at the desk | after SL-11 |
+| DS-9 | Garmin Connect and two riders | 45 min, a ride each, and a check weeks later | after SL-15 |
 
 ### DS-1 Desk check
 
@@ -646,6 +692,29 @@ Pi with `simulate = true` and a fault script; the real iPhone. For states the re
 | D-31 | Scripted: control refused, no answer, target above the range, storage low, certificate expiring, intervals.icu unreachable | each banner or notice readable on the phone, in 3C's words | APP-105, APP-107, APP-303, APP-612, APP-830, APP-202 |
 | D-32 | A cadence sensor, once one exists (blocked, N-4) | cadence shown and recorded | APP-115 |
 
+### DS-9 Garmin Connect and two riders
+
+On the real Pi with 0.8.2 or later. `docs/garmin-upload.md` and `docs/riders.md` have the set-up. Until revision 6 these steps were called P-1 to P-9 and R-1 to R-8 there; P-4, an upload as an import, is left out because the app never uploads that way.
+
+| ID | Step | Expected | Req. |
+|----|------|----------|------|
+| D-35 | `wow-garmin login`, then `check` (was P-1) | "Tokens accepted for" the account; Settings says "Signed in on the Pi" | APP-710 |
+| D-36 | `wow-garmin upload` with the `ride.fit` of a real ride that isn't on Garmin yet (P-2) | `created`; in Garmin Connect as indoor cycling with laps, power and heart rate; note the name Garmin chose (A-76) | APP-614 |
+| D-37 | The same command again (P-3) | `known`; still one activity (A-73) | APP-616 |
+| D-38 | A real ride with Garmin upload on and intervals.icu upload off (P-5) | the Summary goes from waiting to "Uploaded to Garmin Connect"; one activity in Garmin Connect and one in intervals.icu (A-74) | APP-614 |
+| D-39 | Wi-Fi off on the Pi at Finish, on again after 5 min (P-6) | "Retrying Garmin", then uploaded within 15 min of the Wi-Fi coming back | APP-615 |
+| D-40 | `wow-garmin logout`, finish a ride, `login`, Try again (P-7) | "Garmin sign-in needed", then uploaded | APP-617 |
+| D-41 | `wow-garmin check` at least four weeks after the login (P-8) | still accepted (A-75) | APP-617 |
+| D-42 | One real ride with both uploads on (P-9) | one activity in Garmin Connect; note what intervals.icu does with the two copies | APP-614 |
+| D-43 | List two riders in `wow.toml`, the present rider first; restart (R-1) | `/var/lib/wow/riders` holds both; the first rider's Settings show the old FTP and accounts | APP-921, APP-928 |
+| D-44 | Open the page; tap a name (R-2) | "Who's riding?" with both names; Home names the rider and their FTP, with their workouts | APP-922 |
+| D-45 | Switch rider, change her Settings, switch back (R-3) | each rider's values only | APP-924 |
+| D-46 | `wow-garmin --rider` with the second rider's ID, `login` (R-4) | both riders signed in, each to their own account (A-78) | APP-924 |
+| D-47 | The second rider's real ride of at least 10 min, uploads on (R-5) | `meta.json` names her; the ride in her accounts, nothing new in the other rider's | APP-925 |
+| D-48 | Past rides as each rider (R-6) | each sees their own; the rides from before the riders were listed under the first | APP-926 |
+| D-49 | Reboot with the second rider chosen (R-7) | Home names her | APP-929 |
+| D-50 | The second rider's iPhone opens `https://wow.local` (R-8) | no certificate warning (A-77) | APP-816 |
+
 ## 8 Inspections
 
 Done once before Phase 6 on the release commit and the installed Pi, and recorded in the verification log.
@@ -659,8 +728,8 @@ Done once before Phase 6 on the release commit and the installed Pi, and recorde
 | I-05 | `ble.jsonl` and `events.jsonl` of a real ride read by hand: every field present, both time stamps, state changes, rider actions, warnings and errors | APP-813, APP-814 |
 | I-06 | App version in the FIT file, `meta.json` and the system log of the release | APP-815 |
 | I-07 | Pi: no root key under `/var/lib/wow/tls`; server certificate names `wow.local` and chains to the root; root installed and fully trusted on the iPhone; plain HTTP redirects | APP-816 |
-| I-08 | Pi: `secrets.json` is 0600 and owned by `wow`; a search for the key through logs and ride directories finds nothing | APP-817 |
-| I-09 | Code: one module talks to the internet; the built display contains no outside URL | APP-818 |
+| I-08 | Pi: every `secrets.json` and Garmin token file is 0600 and owned by `wow`, each rider's included; a search for the key and the tokens through logs and ride directories finds nothing | APP-817, APP-831 |
+| I-09 | Code: two modules talk to the internet, `adapters/intervals_icu` and `adapters/garmin_connect`, each to its own service; the built display contains no outside URL | APP-818 |
 | I-10 | Traceability report: every requirement verified by T has a test that runs without hardware; the simulator implements `GattConnector` | APP-819 |
 | I-11 | `testdata/`: JSON and JSON Lines only; README with formats and units; each input paired with its expected output | APP-821 |
 | I-12 | `pyproject.toml` with `uv.lock`, and `package-lock.json`, all pinned; Pi: Trixie, Python 3.13, no Node.js | APP-822 |
@@ -672,20 +741,20 @@ Qualitative, as Ferran decided (answer 5): he looks at each state on the iPhone 
 
 | ID | Walk-through | Req. |
 |----|--------------|------|
-| I-14 | Home in each state: plan and library, nothing planned, offline with the download time, unfinished ride, certificate expiring, storage low, calibration requested | APP-202, APP-210, APP-211, APP-506, APP-612, APP-830 |
+| I-14 | Start with one and several riders. Home in each state: several riders, plan and library, nothing planned, offline with the download time, unfinished ride, certificate expiring, storage low, calibration requested | APP-202, APP-210, APP-211, APP-506, APP-612, APP-830, APP-922 |
 | I-15 | Pre-ride in each state: devices, battery and its warning, profile, blocks with their modes, a step the app can't apply, Start disabled without the trainer | APP-102, APP-112, APP-117, APP-203, APP-206, APP-207, APP-406 |
 | I-16 | ERG ride screen: waiting for power, running, the last 5 s, target limited, paused, cue, profile with the marker, next step, ride times, intensity | APP-209, APP-301, APP-303, APP-401, APP-403, APP-404 |
 | I-17 | Resistance ride screen, workout done and free ride, and the change between the two layouts | APP-314, APP-317, APP-414, APP-415 |
 | I-18 | Dropouts and banners: trainer lost, strap lost, trainer not answering, control refused, Pi lost, battery low and unknown, clock not synchronised | APP-105, APP-107, APP-113, APP-405, APP-807, APP-824 |
 | I-19 | Overlays: wake-lock prompt, the Skip sheet closing by itself, the Finish and Discard sheets | APP-408, APP-416 |
-| I-20 | Summary in each upload state, past rides, calibration in each phase, Settings | APP-411, APP-502, APP-503, APP-504, APP-608, APP-611 |
+| I-20 | Summary in each upload state of both services, past rides, calibration in each phase, Settings | APP-411, APP-502, APP-503, APP-504, APP-608, APP-611, APP-615, APP-617, APP-710 |
 
 ## 9 Verification matrix
 
 Edited by hand from sections 5 to 8 since revision 3 (see How to read this). "Pri." and "Ver." are Phase 1's. "Slice" is the last slice in which one of the requirement's automated tests first has to pass, or the slice named in section 4.1 when it has none.
 
 <!-- matrix:start -->
-128 requirements; 184 automated tests, 14 ride checks, 34 demonstration steps, 20 inspections.
+144 requirements; 211 automated tests, 14 ride checks, 50 demonstration steps, 20 inspections.
 
 | Req. | Pri. | Ver. | Automated tests | Ride checks and demonstrations | Inspections | Slice |
 |---|---|---|---|---|---|---|
@@ -752,6 +821,7 @@ Edited by hand from sections 5 to 8 since revision 3 (see How to read this). "Pr
 | APP-414 | must | I, D | T-VIEW-09 | D-09 | I-03, I-17 | SL-11 |
 | APP-415 | must | T, D | T-RID-07, T-RID-08, T-VIEW-04 | D-09 | I-17 | SL-05 |
 | APP-416 | must | D | — | D-17 | I-19 | SL-11 |
+| APP-417 | could | T | T-WEB-09 | — | — | SL-15 |
 | APP-501 | must | T, D | T-CAL-01 | D-20 | — | SL-09 |
 | APP-502 | must | T, D | T-CAL-02, T-COD-08, T-SES-08 | D-20 | I-20 | SL-09 |
 | APP-503 | must | T, D | T-CAL-03, T-COD-08 | D-20 | I-20 | SL-09 |
@@ -764,13 +834,17 @@ Edited by hand from sections 5 to 8 since revision 3 (see How to read this). "Pr
 | APP-604 | must | T | T-FIT-02, T-RID-09, T-SMP-04 | RR-14 | — | SL-05 |
 | APP-605 | must | T | T-FIT-03, T-RID-06, T-RID-10 | RR-14 | — | SL-05 |
 | APP-606 | must | T | T-FIT-06, T-MET-01 to T-MET-07 | — | — | SL-03 |
-| APP-607 | must | T, D | T-UPL-01 | D-25 | — | SL-08 |
+| APP-607 | must | T, D | T-GAR-10, T-UPL-01 | D-25 | — | SL-15 |
 | APP-608 | must | T | T-UPL-02 to T-UPL-04 | — | I-20 | SL-08 |
 | APP-609 | should | T | T-UPL-05 | D-27 | — | SL-08 |
 | APP-610 | must | D | T-WEB-03 | D-26 | — | SL-08 |
-| APP-611 | should | D | T-VIEW-07 | D-26 | I-20 | SL-08 |
+| APP-611 | should | D | T-GAR-12, T-VIEW-07 | D-26 | I-20 | SL-15 |
 | APP-612 | should | T | T-HK-01, T-REC-06 | D-31 | I-14 | SL-08 |
-| APP-613 | must | T | T-UPL-06 | — | — | SL-13 |
+| APP-613 | must | T | T-GAR-11, T-UPL-06 | — | — | SL-15 |
+| APP-614 | should | T, D | T-GAR-02, T-GAR-03, T-GAR-08 to T-GAR-10, T-GAR-13, T-GAR-14 | D-36, D-38, D-42 | — | SL-15 |
+| APP-615 | should | T, D | T-GAR-01, T-GAR-05, T-GAR-06, T-GAR-09, T-GAR-12 | D-39 | I-20 | SL-15 |
+| APP-616 | should | T, D | T-GAR-01, T-GAR-02, T-GAR-09, T-GAR-12 | D-37 | — | SL-15 |
+| APP-617 | should | T, D | T-GAR-01, T-GAR-04, T-GAR-05, T-GAR-08, T-GAR-12 | D-40, D-41 | I-20 | SL-15 |
 | APP-701 | must | T | T-MET-08, T-SET-02 | — | — | SL-10 |
 | APP-702 | must | T | T-MET-05, T-SET-03 | — | — | SL-10 |
 | APP-703 | must | T | T-SET-04 | — | — | SL-10 |
@@ -778,8 +852,9 @@ Edited by hand from sections 5 to 8 since revision 3 (see How to read this). "Pr
 | APP-705 | should | T | T-TGT-06 | — | — | SL-05 |
 | APP-706 | must | T | T-SET-07 | — | — | SL-10 |
 | APP-707 | must | T | T-SET-06 | — | — | SL-10 |
-| APP-708 | must | T | T-SET-01 | — | — | SL-10 |
+| APP-708 | must | T | T-GAR-14, T-SET-01 | — | — | SL-15 |
 | APP-709 | must | T | T-SET-09 | — | — | SL-13 |
+| APP-710 | should | T, D | T-GAR-07, T-GAR-15, T-RDR-11 | D-35 | I-20 | SL-15 |
 | APP-801 | must | T, D | T-SES-09, T-SYS-01 | RR-02 | — | SL-02 |
 | APP-802 | must | T, D | T-WEB-08 | D-19, RR-07 | — | SL-11 |
 | APP-803 | must | T, D | T-WEB-04, T-WEB-07 | RR-08 | — | SL-11 |
@@ -788,14 +863,14 @@ Edited by hand from sections 5 to 8 since revision 3 (see How to read this). "Pr
 | APP-806 | must | T, D | T-DEV-07, T-E2E-03 | D-15, RR-09 | — | SL-06 |
 | APP-807 | must | T, D | T-E2E-03, T-WEB-04, T-WEB-05 | D-17 | I-18 | SL-06 |
 | APP-808 | must | T, D | T-REC-03 | D-22 | — | SL-03 |
-| APP-809 | should | T, D | T-RCV-01 to T-RCV-05, T-RID-19, T-SYS-06 | D-18, D-22 | — | SL-07 |
+| APP-809 | should | T, D | T-GAR-13, T-RCV-01 to T-RCV-05, T-RID-19, T-SYS-06 | D-18, D-22 | — | SL-15 |
 | APP-810 | must | D | — | D-21 | — | SL-07 |
 | APP-811 | must | T, D | T-SYS-03, T-SYS-06 | D-18 | — | SL-07 |
 | APP-812 | should | T | T-E2E-04, T-SYS-02 | — | — | SL-12 |
 | APP-813 | must | I, T | T-LOG-01 | RR-11 | I-05 | SL-01 |
 | APP-814 | must | I | T-REC-01 | — | I-05 | SL-03 |
 | APP-815 | should | I | T-FIT-05, T-REC-02 | RR-13 | I-06 | SL-03 |
-| APP-816 | must | I, D | T-WEB-01, T-WEB-02 | D-01 | I-07 | SL-02 |
+| APP-816 | must | I, D | T-WEB-01, T-WEB-02 | D-01, D-50 | I-07 | SL-02 |
 | APP-817 | must | I, T | T-SET-07, T-SET-08, T-SYS-05 | — | I-08 | SL-10 |
 | APP-818 | should | I | T-TOOL-02 | — | I-09 | SL-01 |
 | APP-819 | must | I, T | T-SIM-01 to T-SIM-04, T-TOOL-02, T-TOOL-03 | — | I-10 | SL-12 |
@@ -807,6 +882,7 @@ Edited by hand from sections 5 to 8 since revision 3 (see How to read this). "Pr
 | APP-825 | should | T | T-RID-18 | — | — | SL-10 |
 | APP-826 | could | D | T-HK-03 | D-23 | — | SL-07 |
 | APP-830 | should | T | T-HK-02 | D-31 | I-14 | SL-10 |
+| APP-831 | must | I, T | T-GAR-07, T-RDR-04 | — | I-08 | SL-15 |
 | APP-901 | must | T | T-RTE-01, T-RTE-04 | — | — | SL-13 |
 | APP-902 | must | T | T-RTE-05, T-SET-09 | — | — | SL-13 |
 | APP-903 | must | T | T-RTE-03, T-RTE-06, T-VRD-01, T-VRD-02 | — | — | SL-13 |
@@ -817,6 +893,15 @@ Edited by hand from sections 5 to 8 since revision 3 (see How to read this). "Pr
 | APP-908 | should | T | T-RCV-06 | — | — | SL-13 |
 | APP-909 | should | T, D | T-RTE-07 | D-34 | — | SL-14 |
 | APP-910 | must | T | T-RTE-07, T-VRD-04 | D-34 | — | SL-14 |
+| APP-921 | should | T, D | T-RDR-01, T-RDR-03, T-RDR-04 | D-43 | — | SL-15 |
+| APP-922 | should | T, D | T-RDR-02, T-RDR-05 | D-44 | I-14 | SL-15 |
+| APP-923 | must | T | T-RDR-08 | — | — | SL-15 |
+| APP-924 | must | T, D | T-RDR-05, T-RDR-09, T-RDR-11 | D-45, D-46 | — | SL-15 |
+| APP-925 | must | T, D | T-RDR-06 | D-47 | — | SL-15 |
+| APP-926 | should | T, D | T-RDR-04, T-RDR-07 | D-48 | — | SL-15 |
+| APP-927 | must | T | T-RDR-10 | — | — | SL-15 |
+| APP-928 | must | T, D | T-RDR-04 | D-43 | — | SL-15 |
+| APP-929 | should | T, D | T-RDR-04, T-RDR-05 | D-49 | — | SL-15 |
 <!-- matrix:end -->
 
 ## 10 How the timing requirements are measured
@@ -922,7 +1007,7 @@ Earlier assumptions and open points, and the item that closes each:
 | A slice ends | Gate green; its tests pass on the laptop and, for L6, on the Pi; ride checks and demonstration steps due are in the verification log; traceability note written |
 | A defect from a real ride | A failing test from the ride's files first, then the fix, then the ride check or step again |
 | Phase 5 ends | Every catalogue test implemented and passing; `tools/trace.py` green for all slices |
-| Phase 6, verification | L1 to L6 pass on the release commit on the Pi; sessions DS-1 to DS-8 done on that release; inspections I-01 to I-20 done; every *must* and *should* requirement "passed" in `docs/traceability.md`, or listed with Ferran's decision; each open assumption closed or accepted |
+| Phase 6, verification | L1 to L6 pass on the release commit on the Pi; sessions DS-1 to DS-9 done on that release; inspections I-01 to I-20 done; every *must* and *should* requirement "passed" in `docs/traceability.md`, or listed with Ferran's decision; each open assumption closed or accepted |
 
 ## 14 Answers (11 Nov 2026)
 
@@ -981,6 +1066,12 @@ Decisions made in revision 5 (18 Nov 2026), from Phase 5:
 15. Results of `pi` tests are recorded in the verification log by test ID, like ride checks and demonstration steps (IM-37).
 16. The deviations of section 15 stand as accepted; where one changed a test, the catalogue says so.
 
+Decisions made in revision 6 (24 Dec 2026), for version 0.8.2:
+
+17. The branch's tests S-GAR-01 to -15, S-RDR-01 to -11 and S-ICN-01 become catalogue tests T-GAR, T-RDR and T-WEB-09, because their requirements now exist; the two display tests stay outside the matrix as S-DSP-10 and S-DSP-11.
+18. The checks the branch asked for before a merge become demonstration steps in DS-9. P-4 is dropped: the app never uploads as an import.
+19. Results logged on 0.8.0 stand for what 0.8.2 didn't change. I-14, I-20, the Home states of D-31 and S-PW-01 are done again on the merged version.
+
 ## Change log
 
 | Rev. | Date | Change |
@@ -992,6 +1083,7 @@ Decisions made in revision 5 (18 Nov 2026), from Phase 5:
 | 4 | 17 Nov 2026 | SL-14: tests T-RTE-07, T-VRD-04; S-DSP-09; D-34; golden states of 3.1 (Ride on a route; Summary without "being worked out"); T-RTE-06 and S-DSP-07 changed for a Summary with the totals at once; matrix rows of APP-909 and APP-910. |
 | 4 | 18 Nov 2026 | Revisions 3 and 4 approved by Ferran with SL-13 and SL-14. |
 | 5 | 18 Nov 2026 | The test-plan changes approved in Phase 5 (sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5, 47.5): 2.4 Vitest 5.1.0 and the pinned versions; 3.1 shown through the gallery, the Settings scan as two states, Home's combined state; T-WKO-01's fixture (SF-1); T-TGT-07 through `core/ride` (IM-84); T-RID-17's reading (IM-122); T-E2E-04's memory measure (IM-123); S-PW-01's set-up (IM-85); 5.17 `pi` results in the verification log (IM-37); RR-02's dropout and reconnect rules and RR-03 and RR-04 with pauses and skips (IM-83); RR-05's age rule (IM-60); the matrix edited by hand (SF-40); A-61 confirmed, A-63 built; new section 15 with the deviations accepted in Phase 5. |
+| 6 | 24 Dec 2026 | Version 0.8.2 (Phase 5, section 53): SL-15; T-GAR-01 to -15 (5.19), T-RDR-01 to -11 (5.20), T-WEB-09; S-DSP-10 and -11; T-TOOL-02 with two HTTP clients; DS-9 with D-35 to D-50; I-08, I-09, I-14 and I-20; golden states of 3.1; 16 new matrix rows, and the rows of APP-607, APP-611, APP-613, APP-708, APP-809 and APP-816. Draft until Ferran approves it. |
 
 ## Sources
 
@@ -1003,9 +1095,9 @@ Decisions made in revision 5 (18 Nov 2026), from Phase 5:
 - Playwright, emulation: https://playwright.dev/python/docs/emulation
 - MDN, Screen Wake Lock API (`navigator.wakeLock.request`, release event, re-request when visible): https://developer.mozilla.org/docs/Web/API/Screen_Wake_Lock_API
 - Svelte, testing (Vitest, Playwright): https://svelte.dev/docs/svelte/testing
-- Phase 1 requirements, revision 8: `docs/phase1-requirements.md`
+- Phase 1 requirements, revision 10: `docs/phase1-requirements.md`
 - Phase 2 record, revision 14: `docs/phase2-spikes.md`
-- Phase 3A architecture, revision 6: `docs/phase3-arch.md`
-- Phase 3B Interface Control Document, revision 5: `docs/phase3-icd.md`
-- Phase 3C display design, revision 3: `docs/phase3-display.md`
-- Phase 5 implementation record, revision 15 (IM-13, IM-21, IM-37, IM-60, IM-83 to IM-85, IM-120, IM-122 to IM-124, IM-140, IM-146, IM-150; SF-1, SF-40): `docs/phase5-implementation.md`
+- Phase 3A architecture, revision 7: `docs/phase3-arch.md`
+- Phase 3B Interface Control Document, revision 7: `docs/phase3-icd.md`
+- Phase 3C display design, revision 4: `docs/phase3-display.md`
+- Phase 5 implementation record, revision 16 (section 53; IM-13, IM-21, IM-37, IM-60, IM-83 to IM-85, IM-120, IM-122 to IM-124, IM-140, IM-146, IM-150; SF-1, SF-40): `docs/phase5-implementation.md`

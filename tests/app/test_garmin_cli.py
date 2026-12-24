@@ -1,4 +1,4 @@
-"""wow-garmin, the Garmin Connect sign-in tool (supporting S-GAR-15)."""
+"""wow-garmin, the Garmin Connect sign-in tool (T-GAR-15)."""
 
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -36,7 +36,8 @@ def account(factory: Factory) -> Callable[[Path], GarminConnect]:
     return lambda tokens: GarminConnect(tokens, factory)
 
 
-@pytest.mark.case("S-GAR-15")
+@pytest.mark.case("T-GAR-15")
+@pytest.mark.req("APP-710")
 def test_login_asks_once_and_stores_in_the_data_directory(
         tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     factory = Factory()
@@ -54,7 +55,8 @@ def test_login_asks_once_and_stores_in_the_data_directory(
         f"Signed in as Ferran; tokens in {tokens}\n")
 
 
-@pytest.mark.case("S-GAR-15")
+@pytest.mark.case("T-GAR-15")
+@pytest.mark.req("APP-710")
 def test_check_and_logout(tmp_path: Path,
                           capsys: pytest.CaptureFixture[str]) -> None:
     path = str(config(tmp_path))
@@ -71,7 +73,8 @@ def test_check_and_logout(tmp_path: Path,
     assert capsys.readouterr().err == "Garmin Connect: 401\n"
 
 
-@pytest.mark.case("S-GAR-15")
+@pytest.mark.case("T-GAR-15")
+@pytest.mark.req("APP-710")
 @pytest.mark.parametrize(("answer", "as_import", "code", "word"), [
     (accepted(), False, 0, "created"),
     (accepted(), True, 0, "created"),
@@ -92,7 +95,8 @@ def test_upload_one_file_by_hand(
     assert capsys.readouterr().out == f"{fit}: {word}\n"
 
 
-@pytest.mark.case("S-GAR-15")
+@pytest.mark.case("T-GAR-15")
+@pytest.mark.req("APP-710")
 def test_main_refuses_a_missing_file_without_going_online(
         tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     missing = tmp_path / "nothing.fit"

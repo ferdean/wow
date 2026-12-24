@@ -1,4 +1,4 @@
-// S-RDR-12: riders who share the trainer (riders.md): who rides, chosen on
+// S-DSP-11: riders who share the trainer (riders.md): who rides, chosen on
 // the start screen, named on Home and Settings; one rider sees no change.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -30,7 +30,7 @@ afterEach(() => {
   location.hash = "";
 });
 
-describe("S-RDR-12 riders", () => {
+describe("S-DSP-11 riders", () => {
   it("names the rider riding now only when there are several", () => {
     const riders = golden("home_riders").riders;
     expect(sharedRider(riders)).toBe("Anna");

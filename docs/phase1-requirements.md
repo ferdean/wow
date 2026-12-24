@@ -1,6 +1,6 @@
 # Phase 1 — Requirements
 
-**Status:** draft, revision 9, 25 Nov 2026. Revision 9 rewords APP-211's rationale: the built-in workouts, the ramp test among them, give their targets in percent of FTP, at Ferran's request of 25 Nov 2026 (ICD revision 6, IF-13); a draft until he approves it. Revision 8, approved on 18 Nov 2026, applies the changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 35.5, 41.5 and 47.5, marked P5): the lead time default of 1.0 s and the zone range in table S, and the route requirements of SL-13 and SL-14: UC-09, APP-613, APP-709 and APP-901 to APP-910 (APP-903 as changed with SL-14), the rider's weight in table S, simulated speed, distance and altitude taken off the later-versions list, and slope mode as the first V2 to-do. Revision 7 applied the changes Ferran approved with the Phase 4 findings on 11 Nov 2026 (APP-317, APP-825, rationales of APP-302 and APP-405). Revision 6 applied the changes approved with Phase 3 on 11 Nov 2026 (APP-211, APP-301, APP-802, APP-822, APP-823, new APP-830, landscape in the later-versions list). Revision 5 applied the changes from Phase 2's last spikes (S5 and S8), approved when Phase 2 closed on 10 Nov 2026; revision 4 applied the earlier Phase 2 changes (8 Nov 2026); revision 3 was approved on 3 Nov 2026. Builds on the Phase 0 record, revision 2 (approved 3 Nov 2026).
+**Status:** draft, revision 10, 24 Dec 2026. Revision 10 adds what version 0.8.2 built on `feature/garmin-upload` (Phase 5, section 53), marked P6: the upload to Garmin Connect (APP-614 to APP-617, APP-710, APP-831), riders who share the trainer (UC-10, section 10, APP-921 to APP-929), the Home Screen icon (APP-417), and APP-613 and APP-818 reworded for two upload destinations. A draft, together with revision 9, until Ferran approves it. Revision 9 (25 Nov 2026) rewords APP-211's rationale: the built-in workouts, the ramp test among them, give their targets in percent of FTP, at Ferran's request of 25 Nov 2026 (ICD revision 6, IF-13). Revision 8, approved on 18 Nov 2026, applies the changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 35.5, 41.5 and 47.5, marked P5): the lead time default of 1.0 s and the zone range in table S, and the route requirements of SL-13 and SL-14: UC-09, APP-613, APP-709 and APP-901 to APP-910 (APP-903 as changed with SL-14), the rider's weight in table S, simulated speed, distance and altitude taken off the later-versions list, and slope mode as the first V2 to-do. Revision 7 applied the changes Ferran approved with the Phase 4 findings on 11 Nov 2026 (APP-317, APP-825, rationales of APP-302 and APP-405). Revision 6 applied the changes approved with Phase 3 on 11 Nov 2026 (APP-211, APP-301, APP-802, APP-822, APP-823, new APP-830, landscape in the later-versions list). Revision 5 applied the changes from Phase 2's last spikes (S5 and S8), approved when Phase 2 closed on 10 Nov 2026; revision 4 applied the earlier Phase 2 changes (8 Nov 2026); revision 3 was approved on 3 Nov 2026. Builds on the Phase 0 record, revision 3.
 
 ## How to read this
 
@@ -8,7 +8,7 @@
 - **EARS patterns:** "The system shall…" (always), "When…" (event), "While…" (state), "If…, then…" (unwanted event), "Where…" (optional feature).
 - **Priority:** *must*: v1 is not usable for weekly training without it. *should*: in v1 unless it puts a *must* at risk. *could*: only if time is left.
 - **Verification:** **T** test, automated with pytest against the simulated trainer and heart-rate monitor or recorded data. **I** inspection of code, files or the display. **D** demonstration on the real trainer, strap, Pi and iPhone. What the display shows is verified by looking at it on the iPhone, as D or I; no automated display test is required (Ferran, 11 Nov 2026). The Phase 4 test plan has the checks.
-- **Traces:** the use case, then the Phase 0 decision (D-xx), assumption (A-xx) or Phase 2 finding (F-xx) behind it. **P1** marks a choice first proposed in this document; check those first. **P3** marks a change made with Phase 3, **P4** one made with Phase 4, **P5** one made with Phase 5.
+- **Traces:** the use case, then the Phase 0 decision (D-xx), assumption (A-xx) or Phase 2 finding (F-xx) behind it. **P1** marks a choice first proposed in this document; check those first. **P3** marks a change made with Phase 3, **P4** one made with Phase 4, **P5** one made with Phase 5, **P6** one made for version 0.8.2, before Phase 6.
 - **Level of detail:** requirements name the FTMS procedures and characteristics they rely on. Byte layouts, op codes and message sequences are in the Phase 3 Interface Control Document, so the requirements don't repeat or freeze the protocol.
 
 ## Checks closed before writing
@@ -35,6 +35,7 @@
 | Lead time | How early the next ERG target is sent before a step boundary (D-11). |
 | Dropout | A lost link, or no data from a connected device for 3 s. |
 | Route | A GPX file in the Pi's `routes` folder that a ride can follow (UC-09). The route gives the ride its speed, distance, altitude and position; it never changes the trainer's control. |
+| Rider | The person riding. Where several riders share the trainer (UC-10), each has their own settings, accounts and rides; "the rider" in any requirement is then the one riding now (P6). |
 
 ## Screens
 
@@ -42,6 +43,7 @@ Requirements refer to these screens by name. Phase 3 designed their layouts; scr
 
 | Screen | Purpose |
 |------------------|----------------------------------------------------------------------|
+| Start | When the page loads: a Start button, or, with several riders, who is riding (APP-922). |
 | Home | Shown whenever no ride or calibration runs: today's planned workouts, the intervals.icu library, the built-in workouts, free ride, calibration, ride history and settings. |
 | Pre-ride | Opens when the rider picks a workout or free ride: the states of the trainer and heart-rate monitor, the strap's battery, the workout preview with the mode of each block, the route (APP-902), and Start. |
 | Ride, ERG | The ride screen while the current step runs in ERG mode (APP-401). |
@@ -50,7 +52,7 @@ Requirements refer to these screens by name. Phase 3 designed their layouts; scr
 | Summary | After Finish (APP-411), with the route's distance and climb on a ride on a route (APP-906). |
 | Ride history | Past rides, FIT download and upload state (APP-610, APP-611). |
 | Calibration | The spin-down (APP-501 to APP-504). |
-| Settings | Table S, device choice (APP-114) and the intervals.icu account (APP-706). |
+| Settings | Table S, device choice (APP-114), the intervals.icu account (APP-706) and whether Garmin Connect is signed in (APP-710). |
 
 ## Use cases
 
@@ -60,11 +62,12 @@ Requirements refer to these screens by name. Phase 3 designed their layouts; scr
 | UC-02 | Adjust a ride in progress | Pause and resume, skip a step, intensity ±5 %, switch the current block between ERG and resistance mode, change the resistance level. |
 | UC-03 | Free ride | Ride without a workout at a chosen target power or resistance level, recorded the same way. |
 | UC-04 | Calibrate the trainer | Run a spin-down from the Home screen and see whether it succeeded. |
-| UC-05 | Keep and share a ride | See the ride summary; where upload is on, the system uploads the ride to intervals.icu; the rider can download the FIT file to import into Garmin Connect; past rides are listed. |
-| UC-06 | Set up the rider and equipment | FTP, zones, lead time, battery threshold, the rider's weight for routes, upload to intervals.icu on or off, intervals.icu account, choice of trainer and strap. |
+| UC-05 | Keep and share a ride | See the ride summary; where an upload is on, the system uploads the ride to intervals.icu, to Garmin Connect or to both; the rider can download the FIT file to import it by hand; past rides are listed. |
+| UC-06 | Set up the rider and equipment | FTP, zones, lead time, battery threshold, the rider's weight for routes, uploads to intervals.icu and Garmin Connect on or off, intervals.icu account, Garmin Connect sign-in, choice of trainer and strap. |
 | UC-07 | Recover from faults | Trainer or strap dropout, phone disconnect or loss, Pi off the network, app crash or power cut during a ride. |
 | UC-08 | Develop and verify without hardware | Simulated devices, replay of recorded Bluetooth logs, shared test data for a later JavaScript version. |
 | UC-09 | Ride along a route | The rider copies GPX files to the Pi and picks one on Pre-ride; the ride runs as usual. During the ride the ride screen can switch to a route view: a drawing of the route, its elevation profile, the speed and the grade at the rider's place. The ride's FIT file and Summary carry the speed, distance, altitude and position of a ride along that route. The trainer is controlled exactly as without a route (P5). |
+| UC-10 | Share the trainer | Two or more riders of one household use the same trainer, Pi and app, one at a time. Whoever rides picks their name when the page opens; their FTP, workouts, strap and accounts apply, and the ride goes to their accounts only (P6). |
 
 ## Requirements
 
@@ -150,6 +153,7 @@ Requirements refer to these screens by name. Phase 3 designed their layouts; scr
 | APP-414 | While the current step runs in resistance mode, the display shall show the resistance ride screen: the resistance level in large type, + and − controls of at least 120 × 120 pt, and one line with the step's target power, current power, time left in the step and a control to return to ERG. | Holding a target by effort needs the target, the power and the time left; large + and − make level changes safe mid-effort. | must | I, D | UC-02; D-11, D-13, P1 |
 | APP-415 | When the trainer changes between ERG and resistance mode, the display shall change to the matching ride screen without any action from the rider. | The right controls appear at once, also at free-ride steps and after the last step. | must | T, D | UC-02; D-11, P1 |
 | APP-416 | While a ride or calibration is running, if the display doesn't hold the screen wake lock, then the display shall show a full-width prompt that requests the lock when tapped. | Safari refuses the wake lock without a tap after every page load (Phase 2, F-40) and sometimes reloads the page by itself (F-42); one tap on a prompt the rider can't miss gets it back. | must | D | UC-01, UC-04; D-03, F-40, F-42 |
+| APP-417 | When the rider adds the page to the iPhone's Home Screen, the system shall give it the app's icon. | Without an icon iOS shows a letter. Adding the page is not required (3C). | could | T | UC-01; Ferran, 6 Dec 2026, P6 |
 
 ### 5 Calibration
 
@@ -178,7 +182,11 @@ Requirements refer to these screens by name. Phase 3 designed their layouts; scr
 | APP-610 | The system shall let the rider download any ride's FIT file to the iPhone. | The rider imports it into Garmin Connect by hand; Garmin Connect accepts the file and passes it on to a linked intervals.icu account (Phase 2, F-35). | must | D | UC-05; D-10, A-10 |
 | APP-611 | The system shall list past rides with date, workout name, duration, TSS and upload state. | To find a ride to download or upload again. | should | D | UC-05; P1 |
 | APP-612 | The system shall keep ride files until the rider deletes them, and shall warn the rider when less than 1 GB of storage is free. | Files live on the Pi's microSD card. | should | T | UC-05; P1 |
-| APP-613 | While the trainer and strap are simulated, the system shall record every ride with upload off. | Rides on the simulator must not land in the rider's training load (Phase 5, SF-37). The rider can still upload one by hand from its Summary. | must | T | UC-08; P5 |
+| APP-613 | While the trainer and strap are simulated, the system shall record every ride with every upload off. | Rides on the simulator must not land in the rider's training load (Phase 5, SF-37). The rider can still upload one by hand from its Summary. | must | T | UC-08; P5, P6 |
+| APP-614 | Where upload to Garmin Connect is on (table S), when the ride files are written, the system shall upload the FIT file to the rider's Garmin Connect account without any action from the rider. | Replaces the import by hand (APP-610). Garmin has no upload API for a person (A-11), so this rests on an unofficial client that Garmin can break: hence off by default, a *should*, and the FIT download stays. | should | T, D | UC-05; D-10, P6 |
+| APP-615 | Where upload to Garmin Connect is on, if an upload fails, then the system shall keep the file, retry at least every 15 minutes for 7 days while the Pi is on, show the upload state and let the rider retry by hand. | The same rule as for intervals.icu (APP-608), with its own state, so one service's outage doesn't touch the other. | should | T, D | UC-05; P6 |
+| APP-616 | Where upload to Garmin Connect is on, the system shall upload each ride to Garmin Connect at most once, unless the rider asks for a new upload. | Avoids duplicate activities, as APP-609. | should | T, D | UC-05; P6 |
+| APP-617 | If Garmin Connect refuses the stored sign-in, or there is none, then the system shall keep the ride, show that a sign-in is needed, and upload it when the rider asks after signing in. | A sign-in can expire or be revoked; retrying with it would be refused every time. | should | T, D | UC-05; P6 |
 
 **Table M — ride metrics.** FTP is the app's FTP at Start.
 
@@ -208,6 +216,7 @@ Requirements refer to these screens by name. Phase 3 designed their layouts; scr
 | APP-707 | The system shall keep every setting across restarts and power cuts. | Settings entered once must survive the Pi being unplugged. | must | T | UC-06; P1 |
 | APP-708 | The system shall use the defaults in table S until the rider changes them. | The app works on first start; only the devices and the intervals.icu account need entering. | must | T | UC-06; P1 |
 | APP-709 | The system shall let the rider set his weight, 40 to 150 kg in steps of 1 kg, default 75 kg, and shall use it only for routes. | The route model needs the mass that moves (APP-903). | must | T | UC-06, UC-09; P5 |
+| APP-710 | The system shall let the rider sign in to Garmin Connect once, with a command on the Pi, and shall show on the Settings screen whether an account is signed in. | Garmin asks for a password and a one-time code; typing them on the Pi keeps them out of the page. | should | T, D | UC-06; P6 |
 
 **Table S — settings and defaults.** Intensity (100 % at Start, 5-point steps) and the resistance step (5 % of the range) are fixed, not settings.
 
@@ -219,6 +228,7 @@ Requirements refer to these screens by name. Phase 3 designed their layouts; scr
 | Battery warning | 5–50 %, 5 % | 20 % | Question 1 |
 | Free-ride level | 0–100 % of the trainer's range, 5 % | The trainer's lowest level, then the last level used (APP-705) | P1 |
 | Upload to intervals.icu | On or off | On | Phase 2 (F-35); off for a rider who imports into Garmin Connect |
+| Upload to Garmin Connect | On or off | Off | APP-614 (P6); with both uploads on, intervals.icu may get a ride twice, because Garmin passes rides on to it (F-35) |
 | Rider weight, for routes | 40–150 kg, 1 kg | 75 kg | APP-709 (P5) |
 | Trainer and heart-rate monitor | Chosen from a scan (APP-114) | None until chosen | — |
 | intervals.icu athlete ID and API key | — | None until entered | — |
@@ -244,7 +254,7 @@ Requirements refer to these screens by name. Phase 3 designed their layouts; scr
 | APP-815 | The system shall write its software version into every FIT file and log. | Ties each result to the code that produced it. | should | I | UC-08; P1 |
 | APP-816 | The system shall serve the display over HTTPS on the home network, redirecting plain HTTP to it, with a certificate that chains to a root certificate installed and trusted on the rider's iPhone. | The Screen Wake Lock API works only in secure contexts (MDN). Safari trusts a private root limited to the Pi's name; one that also excluded IP addresses wasn't trusted (Phase 2, F-38, F-44). | must | I, D | UC-01; D-03, A-17, F-44 |
 | APP-817 | The system shall store the intervals.icu API key only on the Pi, readable only by the app's own user account, and shall never write it to a log or send it to the display. | The key gives full access to the rider's intervals.icu account. | must | I, T | UC-06; D-07, D-10 |
-| APP-818 | The system shall send ride data to no service other than intervals.icu. | Ride files include heart rate, which stays between the rider and intervals.icu. | should | I | UC-05; D-10 |
+| APP-818 | The system shall send ride data to no service other than the rider's own intervals.icu and Garmin Connect accounts, and to each only where its upload is on or the rider asks for it. | Ride files include heart rate, which stays between the rider and the accounts they chose. Until revision 10: intervals.icu only. | should | I | UC-05; D-10, P6 |
 | APP-819 | The system shall run every function in this document against a simulated trainer and a simulated heart-rate monitor that present the same interface as the real devices. | Tests run without hardware. | must | I, T | UC-08; project instructions |
 | APP-820 | The system shall replay a recorded Bluetooth log (APP-813) as the input of its device interfaces. | Turns real rides into regression tests. | should | T | UC-08; D-17 |
 | APP-821 | Test inputs and expected outputs shall be kept as language-neutral data files: workouts, recorded trainer messages, expected target timelines and expected ride metrics. | A JavaScript v2 can be checked against the same set. | must | I | UC-08; D-17 |
@@ -254,6 +264,7 @@ Requirements refer to these screens by name. Phase 3 designed their layouts; scr
 | APP-825 | If 30 minutes pass during a ride, paused or not, with no power above 0 W and no rider action, then the system shall finish the ride as with Finish (APP-315). | A ride whose phone is lost, flat or forgotten would otherwise record all night and upload a ride hours long. A paused ride counts too: left alone, it would hold the trainer's only connection for good (Phase 4). | should | T | UC-07; P1, P4 |
 | APP-826 | The system shall show its state on the Pi's green activity LED: off while the app isn't running, blinking while no trainer is connected, steady while the trainer is connected. | Shows whether the Pi and the app are up when the page doesn't load. The phone stays the status display while riding (APP-405); the Pi is out of sight. | could | D | UC-07; P1, A-36 |
 | APP-830 | If the display's HTTPS certificate expires within 30 days, then the system shall show a warning on the Home screen. | The server certificate lasts 365 days and renewing it needs the laptop, where the private root's key stays (Phase 3, AD-12). Without a warning the page stops loading one evening before a ride. | should | T | UC-06; D-03, P3 |
+| APP-831 | The system shall keep the Garmin Connect sign-in only as tokens on the Pi, readable only by the app's own user account, shall never store the password, and shall never write password or tokens to a log or send them to the display. | The tokens give access to the rider's Garmin account. | must | I, T | UC-06; D-10, P6 |
 
 APP-827 to APP-829 are reserved for the parked proposals on sharing the Pi.
 
@@ -274,6 +285,22 @@ Added with Phase 5's SL-13 and SL-14 (P5), at Ferran's request of 14 and 17 Nov 
 | APP-909 | While a ride on a route runs, the ride screen shall offer a route view, reached and left with one tap, showing a drawing of the route with the rider's place, the route's elevation profile with the rider's place, the speed, the grade at the rider's place, the distance ridden, and smaller the power, the heart rate and the step time left. | Ferran, 17 Nov 2026. The workout screen stays where every ride starts. | should | T, D | UC-09; P5 |
 | APP-910 | While a ride on a route runs, the system shall show each ride second's speed, distance, altitude and grade with that second's view, and the FIT file and the Summary shall carry the same ride along the route. | What the rider sees during the ride is what is recorded (Phase 5, SF-43). | must | T | UC-09; P5 |
 
+### 10 Riders who share the trainer
+
+Added for version 0.8.2 (P6), at Ferran's request of 21 Nov 2026 (D-16, UC-10). The IDs start at APP-921 because section 9 uses the numbers below.
+
+| ID | Requirement | Rationale | Pri. | Ver. | Traces |
+|------------|------------------------------------------------------|----------------------------------------|--------|-------|---------------------|
+| APP-921 | Where the configuration lists riders, the system shall let each listed rider ride with their own settings, accounts and past rides; where it lists none, it shall work for one rider. | One rider must notice nothing. | should | T, D | UC-10; D-16, P6 |
+| APP-922 | Where several riders are listed, the display shall ask who is riding when the page opens, and shall name the rider riding now and their FTP on the Home screen, with a control to switch. | A forgotten switch would ride one rider's workout at the other's FTP. | should | T, D | UC-10; P6 |
+| APP-923 | While a ride or a calibration is running, the system shall not change the rider. | A ride belongs to one rider from Start to Finish. | must | T | UC-10; P6 |
+| APP-924 | The system shall keep for each rider their own table S settings, heart-rate monitor, intervals.icu account, workouts and Garmin Connect sign-in; the trainer, its calibration and the routes folder are shared. | The rest of the app then works for whoever rides, without entering anything again. A new rider starts with the first rider's trainer and lead time, and no strap. | must | T, D | UC-06, UC-10; P6 |
+| APP-925 | The system shall record in every ride whose it is, and shall upload it only to that rider's accounts, whoever is riding when the upload is made. | A retry hours later must not put one rider's ride into the other's training load. | must | T, D | UC-05, UC-10; P6 |
+| APP-926 | The ride history shall list the rides of the rider riding now. A ride recorded before the riders were listed belongs to the first of them. | Each rider sees their own rides. | should | T, D | UC-05, UC-10; P6 |
+| APP-927 | When an interrupted ride is continued or finished after a restart, the system shall do so as the rider who started it. | Crash recovery (APP-809) must not hand a ride to the other rider. | must | T | UC-07, UC-10; P6 |
+| APP-928 | When riders are listed for the first time, the system shall give the first of them a copy of the existing settings, accounts and workout cache, once, and leave the originals in place. | Setting up a second rider costs the first one nothing, and the step can be undone. | must | T, D | UC-06, UC-10; P6 |
+| APP-929 | The system shall keep the rider riding now across restarts and power cuts. | As every setting (APP-707). | should | T, D | UC-10; P6 |
+
 ## Not in v1
 
 ### Later versions
@@ -284,7 +311,7 @@ Candidates, recorded so they aren't lost. They get APP numbers when a version pl
 - Heart-rate-controlled training. Phase 3 keeps the target calculation behind one interface (AD-11) so this can be added without touching the device code.
 - Data screens the rider builds himself.
 - A landscape layout of the display (Ferran, 11 Nov 2026). v1 is portrait only.
-- A JavaScript v2, other trainers, several riders, sharing with friends (D-16).
+- A JavaScript v2, other trainers, riders of other households, sharing with friends (D-16).
 - Virtual shifting.
 - An FTP estimate computed from the ramp test (APP-211).
 - Auto-pause and auto-start on pedaling. APP-825 only finishes abandoned rides; APP-301 only waits for the first stroke after Start.
@@ -297,7 +324,8 @@ Simulated speed, distance and altitude, on this list until revision 7, are in v1
 
 - ANT+, including FE-C: the D100 has none.
 - The D100's Zwift protocol service: proprietary.
-- Upload anywhere but intervals.icu: Garmin Connect has no personal write API (Phase 0), and intervals.icu is the single destination.
+- Upload anywhere but intervals.icu and Garmin Connect, and reading anything from Garmin Connect. Garmin has no write API for a person (Phase 0); the upload goes through an unofficial client (APP-614).
+- A login on the page: whoever is on the home network can pick a rider's name (D-16; 3A, architecture risks).
 - Fitness and fatigue tracking over weeks: intervals.icu does that.
 - Creating, editing or saving workouts in the app, and writing to the intervals.icu calendar: the intervals.icu library covers this (APP-210).
 - Trainer firmware updates: the Onelap app does them.
@@ -306,7 +334,7 @@ Simulated speed, distance and altitude, on this list until revision 7, are in v1
 
 ## Assumptions
 
-Statuses as of the Phase 2 close on 10 Nov 2026; the Phase 2 record has the evidence and the assumptions added there (A-37 to A-44). Phase 3 added A-48 to A-60 (in the Phase 3A architecture, the ICD and the display design); A-45 to A-47 are reserved for the parked shared-Pi proposals. A-60 is listed below because APP-301 relies on it. Phase 4 added A-61 to A-63 (in the test plan), Phase 5 A-64 to A-72 (in the Phase 5 document). Phase 6 brings every status up to date.
+Statuses as of the Phase 2 close on 10 Nov 2026; the Phase 2 record has the evidence and the assumptions added there (A-37 to A-44). Phase 3 added A-48 to A-60 (in the Phase 3A architecture, the ICD and the display design); A-45 to A-47 are reserved for the parked shared-Pi proposals. A-60 is listed below because APP-301 relies on it. Phase 4 added A-61 to A-63 (in the test plan), Phase 5 A-64 to A-80 (in the Phase 5 document). Phase 6 brings every status up to date.
 
 Changed in Phase 1:
 
@@ -369,13 +397,13 @@ All five were answered on 3 Nov 2026 with the defaults: battery warning at 20 % 
 | D-07 | APP-201, APP-203, APP-204, APP-301, APP-302, APP-706, APP-817 |
 | D-08 | APP-203, APP-701, APP-702 |
 | D-09 | APP-115, APP-301, APP-315, APP-601, APP-602, APP-605, APP-813 |
-| D-10 | APP-315, APP-607, APP-608, APP-610, APP-706, APP-817, APP-818 (upload optional since revision 4) |
+| D-10 | APP-315, APP-607, APP-608, APP-610, APP-614 to APP-617, APP-706, APP-710, APP-817, APP-818, APP-831 (upload optional since revision 4) |
 | D-11 | APP-207, APP-304, APP-306, APP-414, APP-415, APP-703, APP-801 |
 | D-12 | APP-105, APP-107, APP-318, APP-319, APP-405, APP-603, APP-805, APP-806, APP-809 |
 | D-13 | APP-302, APP-307, APP-308, APP-311 to APP-313, APP-401, APP-407, APP-414, APP-604, APP-802 |
 | D-14 | APP-308, APP-317, APP-705 |
 | D-15 | APP-315, APP-411, APP-606, APP-702 |
-| D-16 | Later-versions list |
+| D-16 | APP-921 to APP-929 (since revision 10); other households in the later-versions list |
 | D-17 | APP-208, APP-820, APP-821 |
 | D-18 | APP-108 |
 | D-19 | APP-111, APP-112, APP-406, APP-704 |
@@ -444,6 +472,13 @@ All five were answered on 3 Nov 2026 with the defaults: battery warning at 20 % 
 
 - APP-211, rationale: the built-ins in percent of FTP; the ramp protocol in percent of FTP, the same watts at FTP 250; the list of built-ins in the ICD, IF-13. Requirement text unchanged; 128 requirements in all.
 
+**Changed in revision 10 (24 Dec 2026), for version 0.8.2 (marked P6):**
+
+- Upload to Garmin Connect, off by default: new APP-614 to APP-617, APP-710 (sign-in on the Pi) and APP-831 (tokens only), a table S row, UC-05 and UC-06. APP-613 covers every upload, APP-818 names both services.
+- Riders of one household: UC-10, the term "Rider", the Start screen, new section 10 with APP-921 to APP-929; "several riders" leaves the later-versions list, riders of other households stay on it.
+- New APP-417: the Home Screen icon.
+- 144 requirements in all.
+
 ## Change log
 
 | Rev. | Date | Change |
@@ -458,6 +493,7 @@ All five were answered on 3 Nov 2026 with the defaults: battery warning at 20 % 
 | 7 | 11 Nov 2026 | Phase 4 changes, approved by Ferran with the Phase 4 findings: APP-317 (how a free ride starts), APP-825 (paused rides count), rationales of APP-302 (halves round up) and APP-405 (when a dropout shows), the note on verifying the display by looking at it, P4 marks, A-61 to A-63 named. |
 | 8 | 18 Nov 2026 | Phase 5 changes, approved by Ferran with the slices (Phase 5 sections 13.6, 35.5, 41.5 and 47.5): table S lead time 1.0 s, zone range, rider weight; UC-09, the term "Route" and the Ride, route screen; new section 9 with APP-901 to APP-910; new APP-613 and APP-709; later-versions list with slope mode as the first V2 to-do and without simulated speed, distance and altitude; P5 marks; A-64 to A-72 named. Moved from the project into the repository as `docs/phase1-requirements.md`. |
 | 9 | 25 Nov 2026 | At Ferran's request: APP-211's rationale with the built-ins in percent of FTP (ICD revision 6, IF-13). Draft until Ferran approves it. |
+| 10 | 24 Dec 2026 | Version 0.8.2 (Phase 5, section 53): APP-417, APP-614 to APP-617, APP-710, APP-831, section 10 with APP-921 to APP-929, UC-10; APP-613 and APP-818 reworded; table S's Garmin row; the lists of later versions and of what isn't planned; P6 marks. Draft, with revision 9, until Ferran approves it. |
 
 ## Sources
 
@@ -477,10 +513,10 @@ All five were answered on 3 Nov 2026 with the defaults: battery warning at 20 % 
 - Apple Human Interface Guidelines, Buttons: https://developer.apple.com/design/human-interface-guidelines/buttons
 - Garmin Developers, Connect Developer Program overview (Personal tier: pull only): https://developer.garmin.com/gc-developer-program/overview
 - MDN, WakeLock.request(): https://developer.mozilla.org/docs/Web/API/WakeLock/request
-- Phase 0 record, revision 2: `docs/phase0-discovery.md`
+- Phase 0 record, revision 3: `docs/phase0-discovery.md`
 - Phase 2 record, revision 14 (findings F-1 to F-50, assumptions A-37 to A-44): `docs/phase2-spikes.md`
-- Phase 3A architecture, revision 6: `docs/phase3-arch.md`
-- Phase 3B Interface Control Document, revision 6: `docs/phase3-icd.md`
-- Phase 3C display design, revision 3: `docs/phase3-display.md`
-- Phase 4 test plan, revision 5: `docs/phase4-test-plan.md`
-- Phase 5 implementation, revision 15 (sections 13.6, 35.5, 39, 41.5, 45, 47.5: the changes of revision 8; its sources cover GPX and the power model of the routes): `docs/phase5-implementation.md`
+- Phase 3A architecture, revision 7: `docs/phase3-arch.md`
+- Phase 3B Interface Control Document, revision 7: `docs/phase3-icd.md`
+- Phase 3C display design, revision 4: `docs/phase3-display.md`
+- Phase 4 test plan, revision 6: `docs/phase4-test-plan.md`
+- Phase 5 implementation, revision 16 (sections 13.6, 35.5, 39, 41.5, 45, 47.5: the changes of revision 8; section 53: those of revision 10; its sources cover GPX and the power model of the routes): `docs/phase5-implementation.md`

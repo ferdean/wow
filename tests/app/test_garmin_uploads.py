@@ -1,4 +1,4 @@
-"""Uploads to Garmin Connect in the app (supporting S-GAR-09 to S-GAR-14)."""
+"""Uploads to Garmin Connect in the app (T-GAR-09 to T-GAR-13)."""
 
 import asyncio
 import json
@@ -55,7 +55,8 @@ async def finished_ride(tmp_path: Path, garmin: FakeUploader,
     return session, ride_dir
 
 
-@pytest.mark.case("S-GAR-09")
+@pytest.mark.case("T-GAR-09")
+@pytest.mark.req("APP-614", "APP-615", "APP-616")
 @pytest.mark.asyncio
 async def test_the_garmin_worker_keeps_its_own_fields(tmp_path: Path) -> None:
     clock = SteppedClock()
@@ -79,7 +80,8 @@ async def test_the_garmin_worker_keeps_its_own_fields(tmp_path: Path) -> None:
     assert after["upload"] == "done" and "upload_attempts" not in after
 
 
-@pytest.mark.case("S-GAR-09")
+@pytest.mark.case("T-GAR-09")
+@pytest.mark.req("APP-614", "APP-615", "APP-616")
 @pytest.mark.asyncio
 async def test_rides_without_garmin_fields_are_left_alone(
         tmp_path: Path) -> None:
@@ -97,7 +99,8 @@ async def test_rides_without_garmin_fields_are_left_alone(
     assert garmin.calls == []
 
 
-@pytest.mark.case("S-GAR-10")
+@pytest.mark.case("T-GAR-10")
+@pytest.mark.req("APP-607", "APP-614")
 @pytest.mark.asyncio
 @pytest.mark.parametrize(("icu_on", "garmin_on"), [
     (False, True), (True, True), (True, False)])
@@ -116,7 +119,8 @@ async def test_finish_uploads_where_the_settings_say(
     assert stored["upload"] == ("done" if icu_on else "off")
 
 
-@pytest.mark.case("S-GAR-11")
+@pytest.mark.case("T-GAR-11")
+@pytest.mark.req("APP-613")
 @pytest.mark.asyncio
 async def test_a_simulated_ride_never_goes_to_garmin_by_itself(
         tmp_path: Path) -> None:
@@ -128,7 +132,8 @@ async def test_a_simulated_ride_never_goes_to_garmin_by_itself(
     assert meta(ride_dir)["garmin_upload"] == "off"
 
 
-@pytest.mark.case("S-GAR-12")
+@pytest.mark.case("T-GAR-12")
+@pytest.mark.req("APP-611", "APP-615", "APP-616", "APP-617")
 @pytest.mark.asyncio
 async def test_summary_shows_garmin_once_signed_in_and_uploads_by_hand(
         tmp_path: Path) -> None:
@@ -156,7 +161,8 @@ async def test_summary_shows_garmin_once_signed_in_and_uploads_by_hand(
     assert meta(ride_dir)["garmin_upload"] == "done"
 
 
-@pytest.mark.case("S-GAR-12")
+@pytest.mark.case("T-GAR-12")
+@pytest.mark.req("APP-611", "APP-615", "APP-616", "APP-617")
 @pytest.mark.asyncio
 async def test_history_shows_garmin_and_retries_from_there(
         tmp_path: Path) -> None:
@@ -196,7 +202,8 @@ class Held:
         return Outcome.CREATED
 
 
-@pytest.mark.case("S-GAR-12")
+@pytest.mark.case("T-GAR-12")
+@pytest.mark.req("APP-611", "APP-615", "APP-616", "APP-617")
 @pytest.mark.asyncio
 async def test_a_ride_uploading_to_garmin_is_not_deleted(
         tmp_path: Path) -> None:
@@ -218,7 +225,8 @@ async def test_a_ride_uploading_to_garmin_is_not_deleted(
     await session.close()
 
 
-@pytest.mark.case("S-GAR-13")
+@pytest.mark.case("T-GAR-13")
+@pytest.mark.req("APP-614", "APP-809")
 @pytest.mark.asyncio
 async def test_a_recovered_ride_keeps_its_garmin_upload(
         tmp_path: Path) -> None:

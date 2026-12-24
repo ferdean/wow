@@ -110,7 +110,8 @@ def test_rider_weight_and_the_route_file() -> None:
     assert settings_of(raw) == (chosen, [])
 
 
-@pytest.mark.case("S-GAR-14")
+@pytest.mark.case("T-GAR-14")
+@pytest.mark.req("APP-614", "APP-708")
 def test_the_garmin_switch_is_off_by_default_and_kept() -> None:
     assert Settings().garmin_upload_on is False
     on = with_value(Settings(), SettingKey.GARMIN_UPLOAD_ON, True)

@@ -123,7 +123,8 @@ async def test_no_path_reaches_a_key(app: App, path: str) -> None:
                 assert response.status in (301, 403, 404)
 
 
-@pytest.mark.case("S-ICN-01")
+@pytest.mark.case("T-WEB-09")
+@pytest.mark.req("APP-417")
 @pytest.mark.asyncio
 async def test_touch_icon_at_both_root_paths(app: App,
                                              tmp_path: Path) -> None:

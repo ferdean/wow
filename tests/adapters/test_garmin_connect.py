@@ -1,4 +1,4 @@
-"""The Garmin Connect adapter (supporting tests S-GAR-01 to S-GAR-08)."""
+"""The Garmin Connect adapter (T-GAR-01 to T-GAR-08)."""
 
 import asyncio
 import json
@@ -128,7 +128,8 @@ def fit_file(tmp_path: Path) -> Path:
     return fit
 
 
-@pytest.mark.case("S-GAR-01")
+@pytest.mark.case("T-GAR-01")
+@pytest.mark.req("APP-615", "APP-616", "APP-617")
 def test_http_status_to_outcome() -> None:
     assert [outcome_of_status(s) for s in (
         None, 409, 401, 403, 429, 500, 503, 400, 404, 413)] == [
@@ -138,7 +139,8 @@ def test_http_status_to_outcome() -> None:
         Outcome.REFUSED]
 
 
-@pytest.mark.case("S-GAR-01")
+@pytest.mark.case("T-GAR-01")
+@pytest.mark.req("APP-615", "APP-616", "APP-617")
 def test_the_status_is_found_behind_a_wrapped_error() -> None:
     inner = refused(409)
     try:
@@ -148,7 +150,8 @@ def test_the_status_is_found_behind_a_wrapped_error() -> None:
     assert status_of(GarminConnectConnectionError("no response")) is None
 
 
-@pytest.mark.case("S-GAR-02")
+@pytest.mark.case("T-GAR-02")
+@pytest.mark.req("APP-614", "APP-616")
 def test_import_report_to_outcome() -> None:
     duplicate = [{"messages": [{"code": 202,
                                 "content": "Duplicate Activity."}]}]
@@ -165,7 +168,8 @@ def test_import_report_to_outcome() -> None:
         Outcome.KNOWN)
 
 
-@pytest.mark.case("S-GAR-03")
+@pytest.mark.case("T-GAR-03")
+@pytest.mark.req("APP-614")
 @pytest.mark.parametrize("as_import", [False, True])
 def test_send_loads_the_tokens_then_uploads_once(
         tmp_path: Path, as_import: bool) -> None:
@@ -179,7 +183,8 @@ def test_send_loads_the_tokens_then_uploads_once(
     assert made.calls == [("import" if as_import else "upload", str(fit))]
 
 
-@pytest.mark.case("S-GAR-04")
+@pytest.mark.case("T-GAR-04")
+@pytest.mark.req("APP-617")
 @pytest.mark.parametrize("problem", [
     GarminConnectConnectionError("Token path not loading cleanly"),
     GarminConnectAuthenticationError("Missing tokens from dict load")])
@@ -191,7 +196,8 @@ def test_unusable_tokens_wait_for_the_rider(tmp_path: Path,
     assert factory.made[0].calls == []
 
 
-@pytest.mark.case("S-GAR-05")
+@pytest.mark.case("T-GAR-05")
+@pytest.mark.req("APP-615", "APP-617")
 @pytest.mark.parametrize(("error", "outcome"), [
     (refused(409), Outcome.KNOWN),
     (refused(401), Outcome.KEY_REFUSED),
@@ -212,7 +218,8 @@ def test_library_errors_to_outcome(tmp_path: Path, error: Exception,
     assert garmin.send(fit_file(tmp_path)) == outcome
 
 
-@pytest.mark.case("S-GAR-06")
+@pytest.mark.case("T-GAR-06")
+@pytest.mark.req("APP-615")
 @pytest.mark.asyncio
 async def test_the_port_runs_off_the_event_loop_and_times_out(
         tmp_path: Path) -> None:
@@ -230,7 +237,8 @@ async def test_the_port_runs_off_the_event_loop_and_times_out(
         await asyncio.sleep(0.05)
 
 
-@pytest.mark.case("S-GAR-07")
+@pytest.mark.case("T-GAR-07")
+@pytest.mark.req("APP-710", "APP-831")
 def test_sign_in_starts_afresh_and_stores_the_tokens(tmp_path: Path) -> None:
     factory = Factory()
     tokens = tmp_path / "garmin"
@@ -250,7 +258,8 @@ def test_sign_in_starts_afresh_and_stores_the_tokens(tmp_path: Path) -> None:
     assert factory.made[3].calls == [("logout", str(tokens))]
 
 
-@pytest.mark.case("S-GAR-07")
+@pytest.mark.case("T-GAR-07")
+@pytest.mark.req("APP-710", "APP-831")
 def test_logout_forgets_the_password_like_the_library(
         tmp_path: Path) -> None:
     garmin = FakeGarmin(Tokens(), None, "me@example.com", "secret")
@@ -262,14 +271,16 @@ def test_logout_forgets_the_password_like_the_library(
     assert (real.username, real.password) == (None, None)
 
 
-@pytest.mark.case("S-GAR-07")
+@pytest.mark.case("T-GAR-07")
+@pytest.mark.req("APP-710", "APP-831")
 def test_account_names_fall_back(tmp_path: Path) -> None:
     assert GarminConnect(tmp_path, Factory(full_name=None)).check() == (
         "ferran.d")
     assert GarminConnect(tmp_path, Factory()).check() == "Ferran"
 
 
-@pytest.mark.case("S-GAR-07")
+@pytest.mark.case("T-GAR-07")
+@pytest.mark.req("APP-710", "APP-831")
 @pytest.mark.parametrize("error", [
     GarminConnectAuthenticationError("Authentication failed (401)"),
     GarminConnectTooManyRequestsError("Too many login attempts"),
@@ -317,7 +328,8 @@ def stored_tokens(tmp_path: Path) -> Path:
     return tokens
 
 
-@pytest.mark.case("S-GAR-08")
+@pytest.mark.case("T-GAR-08")
+@pytest.mark.req("APP-614", "APP-617")
 @pytest.mark.parametrize(("answer", "outcome"), [
     (Reply(202, accepted()), Outcome.CREATED),
     (Reply(409, accepted([{"messages": [
@@ -337,7 +349,8 @@ def test_the_real_library_posts_the_file_with_the_stored_token(
     assert (sent["name"], sent["body"]) == ("ride.fit", b".FIT")
 
 
-@pytest.mark.case("S-GAR-08")
+@pytest.mark.case("T-GAR-08")
+@pytest.mark.req("APP-614", "APP-617")
 def test_the_real_library_reports_a_refused_token(tmp_path: Path) -> None:
     wire = Wire(Reply(401, {}), Reply(401, {}))
     garmin = GarminConnect(stored_tokens(tmp_path), wire.garmin)
@@ -345,7 +358,8 @@ def test_the_real_library_reports_a_refused_token(tmp_path: Path) -> None:
     assert len(wire.sent) == 2
 
 
-@pytest.mark.case("S-GAR-08")
+@pytest.mark.case("T-GAR-08")
+@pytest.mark.req("APP-614", "APP-617")
 def test_the_real_library_without_tokens(tmp_path: Path) -> None:
     wire = Wire()
     garmin = GarminConnect(tmp_path / "garmin", wire.garmin)
@@ -353,6 +367,7 @@ def test_the_real_library_without_tokens(tmp_path: Path) -> None:
     assert wire.sent == []
 
 
-@pytest.mark.case("S-GAR-08")
+@pytest.mark.case("T-GAR-08")
+@pytest.mark.req("APP-614", "APP-617")
 def test_the_token_file_name_is_the_librarys(tmp_path: Path) -> None:
     assert token_file_path(str(tmp_path)) == tmp_path / GARMIN_TOKEN_FILE

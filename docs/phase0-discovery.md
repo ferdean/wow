@@ -1,10 +1,10 @@
 # Phase 0 — Discovery record
 
-**Status:** approved by Ferran, 3 Nov 2026 (revision 2). Probe results are in. Revision 2 adds the HRM battery warning (D-19), spin-down calibration in v1 (D-20), the Zwift Cog and the Pi hardware received. Items still open don't block Phase 1 and are listed at the end.
+**Status:** draft, revision 3, 24 Dec 2026. Revision 3 changes D-10 and D-16 for version 0.8.2: rides can also go to Garmin Connect by themselves, and riders of one household can share the trainer; a draft until Ferran approves it. Revision 2 was approved by Ferran on 3 Nov 2026. Probe results are in. Revision 2 added the HRM battery warning (D-19), spin-down calibration in v1 (D-20), the Zwift Cog and the Pi hardware received. Items still open don't block Phase 1 and are listed at the end.
 
 ## Context
 
-A personal app that runs structured ERG workouts (30/30s, sweet-spot blocks with ~130 % FTP surges) on the rider's smart trainer, without a paid subscription. One rider in v1. Reliability matters more than looks.
+A personal app that runs structured ERG workouts (30/30s, sweet-spot blocks with ~130 % FTP surges) on the rider's smart trainer, without a paid subscription. One rider in v1 until version 0.8.0; riders of one household since 0.8.2 (D-16). Reliability matters more than looks.
 
 ## Equipment
 
@@ -59,13 +59,13 @@ Bit meanings are from FTMS v1.0, Tables 3.2, 3.3, 4.3 and 4.4. All values are li
 | D-07 | Workouts come from intervals.icu planned workouts through its API. Targets are applied with the app's FTP. | Batch 1 Q5, batch 3 Q5 |
 | D-08 | FTP and zones are set in the app. | Batch 3 Q5 |
 | D-09 | One FIT file per ride: power and heart rate every second, target power, one lap per workout step, marked as indoor cycling; cadence when a sensor exists. Plus a raw log of all Bluetooth traffic. | Batch 2 Q2 |
-| D-10 | The app uploads the FIT file to intervals.icu through the official endpoint. The rider imports the same file into Garmin Connect by hand. | Batch 2 Q3; A-10, A-11, A-15 |
+| D-10 | The app uploads the FIT file to intervals.icu through the official endpoint. The rider imports the same file into Garmin Connect by hand, or, since revision 3, lets the app upload it there too (off by default). | Batch 2 Q3; Ferran, 18 Nov 2026; A-10, A-11, A-15 |
 | D-11 | ERG transitions: each new target is sent early by a lead time measured in Phase 2. A workout can switch a block to resistance mode instead. | Batch 2 Q4; A-12; probe (resistance target supported) |
 | D-12 | Trainer dropout: the workout clock keeps running, the app reconnects on its own and re-sends the current target, and the file marks the gap. A heart-rate dropout only leaves a gap. | Batch 2 Q5 |
 | D-13 | Phone controls: choose today's planned workout and start it, pause and resume, skip a step, intensity ±5 %, switch the current block between ERG and resistance mode. Large touch targets. | Batch 3 Q3 |
 | D-14 | Free ride with a manual watt target or resistance level, recorded the same way (should). | Batch 3 Q4 |
 | D-15 | Per ride the app computes NP, IF, TSS, work in kJ and time in each zone. Fitness and fatigue over weeks stay in intervals.icu, which sees every ride. | Batch 3 Q5, batch 4 Q2; A-18, A-19 |
-| D-16 | One rider in v1. | Batch 3 Q5 |
+| D-16 | Riders of one household share the trainer, the Pi and the app, one riding at a time; each has their own settings, accounts and rides. There is no login. Until revision 3: one rider in v1. | Batch 3 Q5; Ferran, 21 Nov 2026 |
 | D-17 | Test inputs and expected outputs are kept as language-neutral data files (workout files, recorded trainer messages, expected target timelines, expected ride metrics) so a JavaScript v2 can be checked against the same set. | Batch 4 Q3 |
 | D-18 | Power is read from FTMS Indoor Bike Data. The Cycling Power service is used only if Phase 2 shows Indoor Bike Data is unreliable. | Probe; A-6 refuted |
 | D-19 | The app shows the HRM 200's battery level and warns the rider when it is low, replacing the warning the Garmin bike computer gives outdoors. The threshold is set in Phase 1. | Rider, 3 Nov; probe (Battery Service); A-21 |
@@ -75,10 +75,10 @@ Bit meanings are from FTMS v1.0, Tables 3.2, 3.3, 4.3 and 4.4. All values are li
 
 Candidates for the Phase 1 out-of-scope list.
 
-- A JavaScript v2 to share with friends: other trainers, several riders.
+- A JavaScript v2 to share with friends: other trainers, riders of other households. (Riders of one household share the app since revision 3, D-16.)
 - Simulated speed, distance and altitude; slope mode with routes. The D100 supports slope through simulation parameters (0–6 %, no descents).
 - Virtual shifting. The Zwift Cog has one rear cog; Zwift adds virtual gears, most other apps don't. ERG doesn't need shifting.
-- Automatic upload to Garmin Connect. There is no official write API for individuals (A-11).
+- Automatic upload to Garmin Connect through an official API: there is none for individuals (A-11). Since revision 3 the app uploads through an unofficial client instead (D-10).
 - ANT+.
 - Fitness and fatigue tracking in the app.
 
