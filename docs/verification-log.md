@@ -43,3 +43,26 @@ One line per ride check run, demonstration step and inspection (test plan, secti
 | 2026-12-24 | 0.8.2 | — | I-13 | pass | gate through SL-15 at `7791e98` | flake8, strict mypy, svelte-check, ESLint and tsc: zero findings; 704 pytest and 131 Vitest tests passed |
 | 2026-12-24 | 0.8.2 | — | D-33 | pass | intervals.icu and Garmin Connect, checked by Ferran | a virtual ride with its map, speed, distance and elevation in both, distance and climb on the Summary (A-69 confirmed); average speed realistic next to an outdoor ride of similar power (A-67 confirmed); no route in the Past rides list is fine (SF-48) |
 | 2026-12-24 | 0.8.2 | — | D-41 | pass | Garmin Connect, checked by Ferran | seen on an upload instead of `wow-garmin check`: a ride reached Garmin Connect at least four weeks after the login, with no new login (A-75 confirmed) |
+| 2026-12-24 | ≤ 0.8.2 | — | D-01 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: opens without a certificate warning |
+| 2026-12-24 | ≤ 0.8.2 | — | D-02 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: only fitness devices listed, his own trainer and strap chosen and kept after a restart. The second rider's strap is listed but doesn't connect: SF-57 |
+| 2026-12-24 | ≤ 0.8.2 | — | D-03 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: today's ride, the library and the ramp test listed |
+| 2026-12-24 | ≤ 0.8.2 | — | D-04 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: searching to connected, strap battery, steps in watts, total time |
+| 2026-12-24 | ≤ 0.8.2 | — | D-05 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: the block set to resistance ran in resistance |
+| 2026-12-24 | ≤ 0.8.2 | — | D-06 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: 0:00 until the first stroke, the first step at full length |
+| 2026-12-24 | ≤ 0.8.2 | — | D-07 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: every value, the profile, the next step and the cue |
+| 2026-12-24 | ≤ 0.8.2 | — | D-08 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: countdown, one tone per step (A-49 confirmed), the trainer changes at 0; lead time not rated again (OP-4) |
+| 2026-12-24 | ≤ 0.8.2 | — | D-09 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: both ways, ERG again in the next block |
+| 2026-12-24 | ≤ 0.8.2 | — | D-10 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: easy to spin, clocks stand, target back |
+| 2026-12-24 | ≤ 0.8.2 | — | D-11 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: nothing without the confirming tap |
+| 2026-12-24 | ≤ 0.8.2 | — | D-12 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: on for more than 20 min |
+| 2026-12-24 | ≤ 0.8.2 | — | D-26 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: power, heart rate, laps and the pause in Garmin Connect (A-54 confirmed) |
+| 2026-12-24 | ≤ 0.8.2 | — | D-27 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: still one activity in intervals.icu (A-53) |
+| 2026-12-24 | ≤ 0.8.2 | — | D-28 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: recorded and uploaded like a workout ride |
+| 2026-12-24 | ≤ 0.8.2 | — | D-29 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: steps as planned, one tap ends ERG for the rest of the ramp |
+| 2026-12-24 | ≤ 0.8.2 | — | D-34 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: moves with the ride, stands while paused, distance as on the Summary (A-71, A-72) |
+| 2026-12-24 | ≤ 0.8.2 | — | D-43 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: the first rider's FTP and accounts kept |
+| 2026-12-24 | ≤ 0.8.2 | — | D-46 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: both riders signed in, each to their own account (A-78 confirmed) |
+| 2026-12-24 | ≤ 0.8.2 | — | D-48 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: each rider sees their own rides |
+| 2026-12-24 | ≤ 0.8.2 | — | D-50 | pass | Ferran's report, 24 Dec 2026 | from his own rides, single rides not noted: no certificate warning on the second iPhone (A-77 confirmed) |
+| 2026-12-24 | — | — | D-32 | waived | Ferran's report, 24 Dec 2026 | no cadence sensor; dropped until there is one (N-4) |
+| 2026-12-24 | — | — | D-42 | waived | Ferran's report, 24 Dec 2026 | both uploads are never on together, because intervals.icu then gets each ride twice |

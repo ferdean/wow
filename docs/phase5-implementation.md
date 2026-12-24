@@ -1691,6 +1691,7 @@ Ferran asked for these as side projects outside the phase documents: the upload 
 | IM-163 | Every shipped built-in gives its targets in percent of FTP; eight more sessions (ICD, 4.13). | They fit any rider's FTP. |
 | IM-164 | The logo on the Start screen only; the icon at the site's root, its address versioned (`?v=2`). | The band stays the single loud element on the ride screens; iOS looks for the icon at the root (SF-54). |
 | IM-165 | The check of an upload as an import (P-4 of `garmin-upload.md`) is dropped. | The app never uploads that way; only `wow-garmin upload --import` can. |
+| IM-166 | D-32 (cadence sensor) and D-42 (both uploads on) are waived, logged as `waived`. | Ferran, 24 Dec 2026: he owns no cadence sensor, and never has both uploads on. |
 
 ### 53.4 Findings
 
@@ -1703,6 +1704,7 @@ SF-45 stays reserved for the npm audit proposal (handover 4.2).
 | SF-54 | iOS 26's Add to Home Screen showed a letter instead of the icon while the icon was only under `/assets/`. | Served at the two root paths, with a versioned address; A-79, A-80. |
 | SF-55 | T-LOG-04 asks for the converted Phase 2 logs S1, S2, S3 and S5, with the S3 spin-down ending in success. Only S1 and S2 are in `testdata/ble/`, and the test reads only those. Found with I-11. | Open: convert S3 and S5 if the spike logs still exist, and extend the test; otherwise reword T-LOG-04. |
 | SF-56 | `testdata/README.md` listed the S3 and S5 logs as present and left out `intervals/`, the expected plans and the writes of T-E2E-01. Found with I-11. | README corrected. |
+| SF-57 | The second rider's strap is listed by the scan but doesn't connect (Ferran, 24 Dec 2026). `HrmLink.attach` treats a failed read of Battery Level, or a failed subscription to it, as a failed connection, so a strap without that characteristic never connects and shows "Not found, still looking". Reproduced in the simulator: with the battery level taken away, no heart rate in 60 s; with it, 115 samples. Whether that is the cause for her strap isn't confirmed. | Open, to be fixed before the merge (APP-111, APP-924). The Pi's log tells the cause: `hrm set-up failed` for this one, `hrm not found` for a strap that can't be reached. |
 
 ### 53.5 Assumptions
 
@@ -1712,8 +1714,8 @@ SF-45 stays reserved for the npm audit proposal (handover 4.2).
 | A-74 | An uploaded ride reaches a linked intervals.icu account by itself, as the web import did (F-35; was G-2). | Confirmed, 24 Dec 2026: one copy in each with the direct upload off (Ferran) | D-38, passed |
 | A-75 | The stored sign-in keeps working for weeks (was G-4). | Confirmed for four weeks, 24 Dec 2026 | D-41, passed |
 | A-76 | Garmin names the activity itself (was G-5). | Open | D-36 |
-| A-77 | The second rider's iPhone trusts the Pi's root certificate as the first one's does (was R-A1). | Open | D-50 |
-| A-78 | Two Garmin accounts' tokens work side by side, each in its own directory (was R-A2). | Open | D-46 |
+| A-77 | The second rider's iPhone trusts the Pi's root certificate as the first one's does (was R-A1). | Confirmed, 24 Dec 2026 | D-50, passed |
+| A-78 | Two Garmin accounts' tokens work side by side, each in its own directory (was R-A2). | Confirmed, 24 Dec 2026 | D-46, passed |
 | A-79 | iOS 26 takes the icon from the site's root when the linked one isn't used (was B-1). | Open | Add to Home Screen on both iPhones |
 | A-80 | iOS remembers a failed icon per address, so a new address makes it ask again (was B-2). | Open | The same |
 
@@ -1736,10 +1738,12 @@ Later the same day the inspections that need only the code were done at `7791e98
 
 D-33 and D-41, checked by Ferran in intervals.icu and Garmin Connect the same evening, make it 30 passed and **54 open (64 %)**.
 
+Then Ferran went through the steps he has seen on his own rides since November: 21 more passed (D-01 to D-12, D-26 to D-29, D-34, D-43, D-46, D-48, D-50), and D-32 and D-42 waived (IM-166). That is 51 passed, 2 waived and **31 open (37 %)**. With them A-49, A-54, A-77 and A-78 are confirmed. D-20, the calibration, hasn't been done.
+
 ### 53.7 Before the merge
 
 1. Ferran approves this section and the revisions of 53.2. **Done**, 24 Dec 2026.
-2. On the Pi: D-36, D-37, D-39 to D-43 and D-46 to D-50, logged.
+2. On the Pi: D-36, D-37, D-39, D-40, D-47 and D-49, logged; SF-57 fixed, and the second rider's strap seen connected.
 3. The gate passes through SL-15 on the branch.
 4. `git merge --ff-only`, so `main` is the commit that was gated. Then the closing checks of the handover's section 8 run once, on 0.8.2.
 
@@ -1770,7 +1774,7 @@ Do you approve SL-15 as built, version 0.8.2 in place of 0.8.0 as the version fo
 | 15 | 18 Nov 2026 | Documentation revision (section 52): approved document changes applied in Phase 1 revision 8, 3A revision 6, ICD revision 5, 3C revision 3 and test plan revision 5; every phase document in `docs/`; the PDF tool `tools/make_pdf.py`; decisions IM-152 to IM-158; findings SF-46 to SF-51. |
 | 15 | 18 Nov 2026 | Documentation revision approved by Ferran and closed. |
 | 16 | 24 Dec 2026 | SL-15, version 0.8.2 (section 53): Garmin Connect upload, riders, built-ins in percent of FTP, logo and icon; decisions IM-159 to IM-165; findings SF-52 to SF-54; A-73 to A-80. Approved by Ferran on 24 Dec 2026; the merge waits for 53.7. |
-| 16 | 24 Dec 2026 | Added after the approval: I-01, I-09, I-10, I-11 and I-13 passed, then D-33 and D-41 (53.6); findings SF-55 and SF-56; A-67, A-69 and A-75 confirmed; SF-48 closed. |
+| 16 | 24 Dec 2026 | Added after the approval: I-01, I-09, I-10, I-11 and I-13 passed, then D-33 and D-41 (53.6); findings SF-55 to SF-57; A-67, A-69 and A-75 confirmed; SF-48 closed; 21 demonstration steps from Ferran's rides, D-32 and D-42 waived (IM-166). |
 
 ## Sources
 
