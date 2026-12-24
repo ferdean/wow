@@ -28,9 +28,17 @@ One pair per case: `<case>-<name>.events.json` (in) and `<case>-<name>.actions.j
 
 `timelines/ftms_session/` holds the trainer-session cases T-SES-01 to T-SES-10 and the supporting edge cases S-SES-01. `timelines/ride/` holds the ride cases T-RID-01 to T-RID-06, the abandoned-ride cases T-RID-18 (SL-10) and the supporting cases S-RID-01; their workouts are in the events file as JSON forms of `Workout`.
 
+`timelines/e2e/T-E2E-01.writes.json`: every control point write of T-E2E-01's simulated ride, as pairs of the ride second and the bytes. The ride's input is `intervals/events.json`.
+
+## `intervals/`: intervals.icu answers (L1, L3)
+
+`events.json` (planned workouts) and `workouts.json` (the library): the S6 downloads of Phase 2, cut to the fields the app reads, with no athlete ID. The strength, running and unstructured entries are there because the app has to leave them out or show them as not rideable. Durations in `workout_doc` are in s, power targets in the unit each step names.
+
 ## `workouts/`: workout documents (L1)
 
-`<name>.workout_doc.json`: a `workout_doc` as intervals.icu sends it, with the expected steps in watts at each FTP the case names. `plain-steps` is hand-written for T-WKO-01 (watts and percent of FTP only); the recorded S6 files join in SL-04, when the parser reads ranges, zones, ramps and free ride.
+`<name>.workout_doc.json`: a `workout_doc` as intervals.icu sends it, with the expected steps in watts at each FTP the case names. `plain-steps` is hand-written for T-WKO-01 (watts and percent of FTP only).
+
+`events-<id>.plan.json` and `workouts-<id>.plan.json`: the plan expected for that entry of `intervals/events.json` or `intervals/workouts.json` (`source`, `id`) at the FTP it names: its steps as start and end (s of ride time), start and end power (W, the end null unless it ramps) and kind, and intervals.icu's own duration in s to compare with.
 
 `<id>.builtin.json`: a workout in the built-in format (ICD IF-13) that only the tests ride. `s2-30-30` is the Phase 2 S2 session in watts, a built-in until 25 Nov 2026: the 30/30 of T-FIT-01, T-REC-04, T-REC-05, T-E2E-02, T-VIEW-06 and S-RR-01, passed to the app with `workouts=`. The built-ins the app ships are all in percent of FTP (S-WKO-02).
 
@@ -52,8 +60,6 @@ uv run python tools/import_spike_log.py <spike log> testdata/ble/<name>.jsonl
 |------|------|---------|
 | `phase2-s1-contact.jsonl` | `contact-20261104T214602Z.jsonl` (S1, 4 Nov) | T-COD-01 (all 1076 records decode), T-SIM-01 |
 | `phase2-s2-steps.jsonl` | the `steps` log of 6 Nov (S2) | T-SIM-01 |
-| `phase2-s3-spindown.jsonl` | `spindown-20261106T210145Z.jsonl` (S3 retest) | T-LOG-04 (SL-06) |
-| `phase2-s5-ride.jsonl` | `ride-20261110T174048Z.jsonl` (S5) | T-LOG-04, T-MET-07 (later slices) |
 
 The importer maps the spike's `rx` to `notify` (or `indicate` on the control point), `tx` to `write`, `read` to `read`, and the events `connected` and `disconnected` to link lines; it prints what it leaves out. Addresses default to the D100 and the HRM 200 (`--trainer`, `--hrm`). Until the S1 and S2 files exist, the two log-based tests are skipped, and `tools/trace.py` reports SL-01 as not finished.
 

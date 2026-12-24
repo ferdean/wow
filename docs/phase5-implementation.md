@@ -1701,6 +1701,8 @@ SF-45 stays reserved for the npm audit proposal (handover 4.2).
 | SF-52 | The Garmin library's `logout` also clears the password it was given, so signing out before signing in with the same client would have made every login fail. Found by a test against the real library. | Signing out uses a client of its own; T-GAR-07. |
 | SF-53 | Tests that read the routes folder waited on the stepped clock for a read that happens in a thread. | They wait in real time (`5eadc90`). |
 | SF-54 | iOS 26's Add to Home Screen showed a letter instead of the icon while the icon was only under `/assets/`. | Served at the two root paths, with a versioned address; A-79, A-80. |
+| SF-55 | T-LOG-04 asks for the converted Phase 2 logs S1, S2, S3 and S5, with the S3 spin-down ending in success. Only S1 and S2 are in `testdata/ble/`, and the test reads only those. Found with I-11. | Open: convert S3 and S5 if the spike logs still exist, and extend the test; otherwise reword T-LOG-04. |
+| SF-56 | `testdata/README.md` listed the S3 and S5 logs as present and left out `intervals/`, the expected plans and the writes of T-E2E-01. Found with I-11. | README corrected. |
 
 ### 53.5 Assumptions
 
@@ -1729,6 +1731,8 @@ A-66 (Safari sizes the numbers as Chrome does) is confirmed: Ferran's screenshot
 Before SL-15's 16 steps it was 49 of 68 (72 %). D-32 is among the open ones and stays blocked (N-4). D-47 worked by Ferran's report, but counts as open until the ride's `meta.json` has been read.
 
 Done again on the merged version, because 0.8.2 changed what they look at: I-14, I-20, the Home states of D-31, S-PW-01. The ride checks passed on 0.2.0 and 0.3.0 come again with the interval ride of the closing checks.
+
+Later the same day the inspections that need only the code were done at `7791e98`, after a gate that passed through SL-15 (704 pytest and 131 Vitest tests, trace without problems): I-01, I-09, I-10, I-11 and I-13. That makes 28 passed and **56 open (67 %)**. I-12's repository half: every dependency is pinned and locked; the build tool `uv_build` alone has a range (`>=0.11.32,<0.12.0`). Its Pi half is open. These results hold for the release commit as long as no code changes before it.
 
 ### 53.7 Before the merge
 
@@ -1764,6 +1768,7 @@ Do you approve SL-15 as built, version 0.8.2 in place of 0.8.0 as the version fo
 | 15 | 18 Nov 2026 | Documentation revision (section 52): approved document changes applied in Phase 1 revision 8, 3A revision 6, ICD revision 5, 3C revision 3 and test plan revision 5; every phase document in `docs/`; the PDF tool `tools/make_pdf.py`; decisions IM-152 to IM-158; findings SF-46 to SF-51. |
 | 15 | 18 Nov 2026 | Documentation revision approved by Ferran and closed. |
 | 16 | 24 Dec 2026 | SL-15, version 0.8.2 (section 53): Garmin Connect upload, riders, built-ins in percent of FTP, logo and icon; decisions IM-159 to IM-165; findings SF-52 to SF-54; A-73 to A-80. Approved by Ferran on 24 Dec 2026; the merge waits for 53.7. |
+| 16 | 24 Dec 2026 | Added after the approval: I-01, I-09, I-10, I-11 and I-13 passed (53.6); findings SF-55 and SF-56. |
 
 ## Sources
 

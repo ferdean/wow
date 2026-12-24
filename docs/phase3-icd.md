@@ -65,7 +65,7 @@ WitchesOnWheels runs structured workouts on a Van Rysel D100 smart trainer, read
 | RD-13 | Phase 3C display design | revision 4 | `docs/phase3-display.md` |
 | RD-14 | Zwift Insider, Zwift's ramp test (20 W per minute; FTP as 75 % of the best minute) | — | zwiftinsider.com |
 | RD-15 | Phase 4 test plan | revision 6 | `docs/phase4-test-plan.md` |
-| RD-16 | Phase 5 implementation (decisions IM-01 to IM-165, findings SF-1 to SF-54) | revision 16 | `docs/phase5-implementation.md` |
+| RD-16 | Phase 5 implementation (decisions IM-01 to IM-165, findings SF-1 to SF-56) | revision 16 | `docs/phase5-implementation.md` |
 | RD-17 | GPX 1.1 schema (`trk`, `trkseg`, `trkpt`, `rte`, `rtept`, `lat` and `lon` in WGS84 decimal degrees, `ele` in metres, `name`) | 1.1 | topografix.com/GPX/1/1 |
 | RD-18 | Allen and Coggan's 20-minute FTP test (20 min at 65 %, 3 × 1 min fast pedaling with 1 min between, 5 min at 65 %, 5 min all out, 10 min at 65 %, 20 min all out, 10–15 min at 65 %; FTP = 95 % of the 20-minute average), as replicated in Table 1 of a study on PubMed Central | as read 25 Nov 2026 | pmc.ncbi.nlm.nih.gov/articles/PMC6886609 |
 | RD-19 | Coggan's power levels in % of FTP (1 below 55, 2 56–75, 3 76–90, 4 91–105, 5 106–120, 6 121–150); sweet spot at 88–94 % | as read 25 Nov 2026 | trainingpeaks.com |
