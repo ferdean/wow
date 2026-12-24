@@ -1,6 +1,6 @@
 # Phase 5 — Implementation
 
-**Status:** revision 15, 18 Nov 2026. **Phase 5 is closed** (Ferran, 18 Nov 2026; section 51). Revision 15 records the documentation revision of the same day (section 52): the approved document changes applied, every phase document moved into `docs/`, and the PDF tool; **approved by Ferran on 18 Nov 2026** and closed. The slice plan; SL-01 (Bluetooth foundation) and SL-02 (first ride on screen) built, tested on the Pi and **approved by Ferran on 13 Nov 2026** (section 13). SL-03 (recording, FIT) and SL-04 (workouts) planned, built, ridden on the Pi on 13 Nov and **approved by Ferran on 14 Nov 2026** (sections 14 to 19). SL-05 (ride controls) and SL-06 (dropouts, reconnect) planned, built and gated on the laptop, first ridden on the simulator and **approved by Ferran on 15 Nov 2026** (sections 20 to 26); their rides move to the next Pi session. SL-07 (crash recovery, service), SL-08 (upload, history) and SL-09 (calibration) (sections 27 to 32), and SL-10 (settings, housekeeping), SL-11 (display finish) and SL-12 (endurance, close-out) (sections 33 to 38) planned, built and gated, and **approved by Ferran on 16 Nov 2026**; their Pi steps are the closing checks. SL-13 (route simulation) planned, built and gated on 17 Nov 2026 with the closing checks waived for it (sections 39 to 44); SL-14 (route screen), added by Ferran the same day, planned, built and gated (sections 45 to 50); app version 0.8.0, the version that goes to V&V. SL-13 and SL-14 **approved by Ferran on 18 Nov 2026**, with Phase 5 closed; their Pi steps join the closing checks. Builds on the Phase 1 requirements (revision 7), the Phase 3A architecture (revision 5), the ICD (revision 4) and the Phase 4 test plan (revision 2).
+**Status:** draft, revision 16, 24 Dec 2026. Revision 16 records version 0.8.2 as slice SL-15 (section 53): the upload to Garmin Connect, riders who share the trainer, the built-in workouts in percent of FTP, the logo and the Home Screen icon, built on `feature/garmin-upload` after Phase 5 closed; a draft until Ferran approves section 53. **Phase 5 is closed** for SL-01 to SL-14 (Ferran, 18 Nov 2026; section 51). Revision 15 records the documentation revision of the same day (section 52): the approved document changes applied, every phase document moved into `docs/`, and the PDF tool; **approved by Ferran on 18 Nov 2026** and closed. The slice plan; SL-01 (Bluetooth foundation) and SL-02 (first ride on screen) built, tested on the Pi and **approved by Ferran on 13 Nov 2026** (section 13). SL-03 (recording, FIT) and SL-04 (workouts) planned, built, ridden on the Pi on 13 Nov and **approved by Ferran on 14 Nov 2026** (sections 14 to 19). SL-05 (ride controls) and SL-06 (dropouts, reconnect) planned, built and gated on the laptop, first ridden on the simulator and **approved by Ferran on 15 Nov 2026** (sections 20 to 26); their rides move to the next Pi session. SL-07 (crash recovery, service), SL-08 (upload, history) and SL-09 (calibration) (sections 27 to 32), and SL-10 (settings, housekeeping), SL-11 (display finish) and SL-12 (endurance, close-out) (sections 33 to 38) planned, built and gated, and **approved by Ferran on 16 Nov 2026**; their Pi steps are the closing checks. SL-13 (route simulation) planned, built and gated on 17 Nov 2026 with the closing checks waived for it (sections 39 to 44); SL-14 (route screen), added by Ferran the same day, planned, built and gated (sections 45 to 50); app version 0.8.0, the version that goes to V&V. SL-13 and SL-14 **approved by Ferran on 18 Nov 2026**, with Phase 5 closed; their Pi steps join the closing checks. Builds on the Phase 1 requirements (revision 7), the Phase 3A architecture (revision 5), the ICD (revision 4) and the Phase 4 test plan (revision 2).
 
 ## 1 How Phase 5 works
 
@@ -45,6 +45,7 @@ flowchart LR
     s6 & s7 & s8 & s9 & s10 & s11 --> s12["SL-12<br/>endurance, close-out"]
     s12 --> s13["SL-13<br/>route simulation"]
     s13 --> s14["SL-14<br/>route screen"]
+    s14 --> s15["SL-15<br/>Garmin upload, riders"]
 ```
 
 | Slice | New modules | Closes | First real-device evidence |
@@ -63,6 +64,7 @@ flowchart LR
 | SL-12 | 4-hour runs, replay regression, full traceability | — | T-SYS-02 |
 | SL-13 | Route simulation, after the ride only: a public GPS route (GPX) gives distance, slope and altitude; with the ride's power these give speed, and the FIT file gets speed, distance, altitude and position. No effect on control or display. Added by Ferran on 14 Nov 2026 as the last slice, run with lighter documentation and testing; it moves "simulated speed, distance and altitude" from Phase 1's out-of-scope list into v1, so its requirements are written when the slice starts. | — | A ride with its route, speed and altitude in intervals.icu and Garmin Connect |
 | SL-14 | Route screen: during a ride on a route, a drawing of the route, the elevation profile, speed and grade, with power and heart rate small; the ride along the route worked out every second and the same track in the FIT file. Added by Ferran on 17 Nov 2026 as the last slice of v1; version 0.8.0 goes to V&V with it. Slope mode is a V2 to-do. | — | D-34, in D-33's ride |
+| SL-15 | `adapters/garmin_connect`, `app/garmin_cli`, `core/riders`, `app/riders`; eight more built-ins, all in percent of FTP; the logo and the Home Screen icon. Side projects Ferran asked for between 18 Nov and 6 Dec 2026, on `feature/garmin-upload`, documented afterwards (section 53) | A-73 to A-80 | DS-9 |
 
 ## 3 SL-01 plan: Bluetooth foundation
 
@@ -1651,6 +1653,94 @@ Phase 6, when Ferran asks for it: the closing checks of the handover's section 8
 
 **Approved by Ferran on 18 Nov 2026**, with decisions IM-152 to IM-158 and findings SF-46 to SF-51. The documentation revision is closed.
 
+## 53 SL-15: version 0.8.2, 24 Dec 2026
+
+Ferran asked for these as side projects outside the phase documents: the upload to Garmin Connect on 18 Nov, a second rider on 21 Nov, more built-in workouts on 25 Nov, the logo and icon on 6 Dec 2026. The branch has been in use on the Pi. On 24 Dec he asked for the document changes a merge into `main` needs. This section records the slice after the fact; it changes no code of the app.
+
+### 53.1 What it contains
+
+| Commit on `feature/garmin-upload` | Content | Requirements |
+|-----------------------------------|---------|--------------|
+| `a679c90` | Upload to Garmin Connect | APP-614 to APP-617, APP-710, APP-831; APP-613, APP-818 |
+| `81deea5` | Riders who share the trainer; version 0.8.2 | APP-921 to APP-929 |
+| `c8b8182` | Built-in workouts in percent of FTP, eight more | APP-211 (rationale) |
+| `f8054f8`, `6ea0fa9`, `a4eabb1` | Logo on the Start screen, Home Screen icon | APP-417 |
+
+### 53.2 Documents
+
+| Document | Revision | Change |
+|----------|----------|--------|
+| Phase 0 discovery | 3 | D-10, D-16 |
+| Phase 1 requirements | 10 (with the draft revision 9) | 16 new requirements, 144 in all; APP-613 and APP-818 reworded; UC-10; table S |
+| Phase 3A architecture | 7 | AD-23, AD-24; modules, storage, deployment, risks |
+| Phase 3B ICD | 7 (with the draft revision 6) | IF-14; riders in IF-06, IF-09 and IF-10; the icon in IF-07 |
+| Phase 3C display | 4 | Start, Home, Settings, Summary, Past rides; Figures 8, 10 and 14 |
+| Phase 4 test plan | 6 | T-GAR, T-RDR, T-WEB-09; DS-9 with D-35 to D-50; I-08, I-09, I-14, I-20; matrix |
+| Phase 2 spikes | 14, unchanged | — |
+
+`docs/garmin-upload.md`, `docs/riders.md` and `docs/brand/README.md` stay as operating notes: how to set up and sign in, and how to go back.
+
+### 53.3 Decisions
+
+| ID | Decision | Why |
+|----|----------|-----|
+| IM-159 | The side projects become slice SL-15. Their tests move to the catalogue: S-GAR-01 to -15 are T-GAR-01 to -15, S-RDR-01 to -11 are T-RDR-01 to -11, S-ICN-01 is T-WEB-09; the display tests S-GAR-16 and S-RDR-12 are S-DSP-10 and S-DSP-11. | Every requirement needs a traced test; the numbers stay recognisable. |
+| IM-160 | Garmin Connect through python-garminconnect 0.3.20, pinned, off by default (AD-23). | There is no official way (A-11). |
+| IM-161 | A second `UploadWorker` with its own `meta.json` fields and setting; an upload that hangs is given up after 60 s. | Neither service's trouble may touch the other. |
+| IM-162 | Riders in `wow.toml` with a directory each; the first gets a copy of the old files once; who rides is asked on the Start screen (AD-24). | A second rider without moving the first one's files. |
+| IM-163 | Every shipped built-in gives its targets in percent of FTP; eight more sessions (ICD, 4.13). | They fit any rider's FTP. |
+| IM-164 | The logo on the Start screen only; the icon at the site's root, its address versioned (`?v=2`). | The band stays the single loud element on the ride screens; iOS looks for the icon at the root (SF-54). |
+| IM-165 | The check of an upload as an import (P-4 of `garmin-upload.md`) is dropped. | The app never uploads that way; only `wow-garmin upload --import` can. |
+
+### 53.4 Findings
+
+SF-45 stays reserved for the npm audit proposal (handover 4.2).
+
+| ID | Finding | What changed |
+|----|---------|--------------|
+| SF-52 | The Garmin library's `logout` also clears the password it was given, so signing out before signing in with the same client would have made every login fail. Found by a test against the real library. | Signing out uses a client of its own; T-GAR-07. |
+| SF-53 | Tests that read the routes folder waited on the stepped clock for a read that happens in a thread. | They wait in real time (`5eadc90`). |
+| SF-54 | iOS 26's Add to Home Screen showed a letter instead of the icon while the icon was only under `/assets/`. | Served at the two root paths, with a versioned address; A-79, A-80. |
+
+### 53.5 Assumptions
+
+| ID | Assumption | Status | How it gets checked |
+|----|-----------|--------|---------------------|
+| A-73 | Garmin answers a second upload of the same file with `409` or a "Duplicate" failure (was G-1). | Open | D-37 |
+| A-74 | An uploaded ride reaches a linked intervals.icu account by itself, as the web import did (F-35; was G-2). | Open: one copy in each was seen, but not noted whether the direct upload was off | D-38 |
+| A-75 | The stored sign-in keeps working for weeks (was G-4). | Open | D-41 |
+| A-76 | Garmin names the activity itself (was G-5). | Open | D-36 |
+| A-77 | The second rider's iPhone trusts the Pi's root certificate as the first one's does (was R-A1). | Open | D-50 |
+| A-78 | Two Garmin accounts' tokens work side by side, each in its own directory (was R-A2). | Open | D-46 |
+| A-79 | iOS 26 takes the icon from the site's root when the linked one isn't used (was B-1). | Open | Add to Home Screen on both iPhones |
+| A-80 | iOS remembers a failed icon per address, so a new address makes it ask again (was B-2). | Open | The same |
+
+A-66 (Safari sizes the numbers as Chrome does) is confirmed: Ferran's screenshots of 24 Dec 2026, I-04.
+
+### 53.6 Verification on 24 Dec 2026
+
+| Kind | In the plan | Passed | Open |
+|------|-------------|--------|------|
+| Ride checks (RR) | 14 | 8 | 6 |
+| Demonstration steps (D) | 50 | 8 | 42 |
+| Inspections (I) | 20 | 7 | 13 |
+| Total | 84 | 23 | 61 (73 %) |
+
+Before SL-15's 16 steps it was 49 of 68 (72 %). D-32 is among the open ones and stays blocked (N-4). D-47 worked by Ferran's report, but counts as open until the ride's `meta.json` has been read.
+
+Done again on the merged version, because 0.8.2 changed what they look at: I-14, I-20, the Home states of D-31, S-PW-01. The ride checks passed on 0.2.0 and 0.3.0 come again with the interval ride of the closing checks.
+
+### 53.7 Before the merge
+
+1. Ferran approves this section and the revisions of 53.2.
+2. On the Pi: D-36, D-37, D-39 to D-43 and D-46 to D-50, logged.
+3. The gate passes through SL-15 on the branch.
+4. `git merge --ff-only`, so `main` is the commit that was gated. Then the closing checks of the handover's section 8 run once, on 0.8.2.
+
+### 53.8 Approval question
+
+Do you approve SL-15 as built, version 0.8.2 in place of 0.8.0 as the version for Phase 6, and the document revisions of 53.2, with decisions IM-159 to IM-165, AD-23 and AD-24, and the merge into `main` once the points of 53.7 are done?
+
 ## Change log
 
 | Rev. | Date | Change |
@@ -1671,6 +1761,7 @@ Phase 6, when Ferran asks for it: the closing checks of the handover's section 8
 | 14 | 18 Nov 2026 | SL-13 and SL-14 approved by Ferran; Phase 5 closed (section 51). |
 | 15 | 18 Nov 2026 | Documentation revision (section 52): approved document changes applied in Phase 1 revision 8, 3A revision 6, ICD revision 5, 3C revision 3 and test plan revision 5; every phase document in `docs/`; the PDF tool `tools/make_pdf.py`; decisions IM-152 to IM-158; findings SF-46 to SF-51. |
 | 15 | 18 Nov 2026 | Documentation revision approved by Ferran and closed. |
+| 16 | 24 Dec 2026 | SL-15, version 0.8.2 (section 53): Garmin Connect upload, riders, built-ins in percent of FTP, logo and icon; decisions IM-159 to IM-165; findings SF-52 to SF-54; A-73 to A-80. Draft until Ferran approves it. |
 
 ## Sources
 

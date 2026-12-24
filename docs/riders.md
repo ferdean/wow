@@ -1,6 +1,6 @@
-# Riders who share the trainer (experimental, branch `feature/garmin-upload`, 0.8.2)
+# Riders who share the trainer
 
-A side project outside the approved phase documents, like the Garmin upload: no APP requirement, no Phase 4 catalogue entry. The tests carry supporting IDs `S-RDR-01` to `S-RDR-12`. It goes against Phase 0 decision D-16 ("One rider in v1"), so merging it into `main` needs D-16 and the requirements changed first (see the last section).
+Operating notes for several riders, in the app since 0.8.2. The phase documents have the rest: requirements APP-921 to APP-929, decision AD-24 (3A), the files and messages in the ICD (IF-06, IF-09, IF-10), tests T-RDR-01 to T-RDR-11.
 
 ## Why a release and not just the settings
 
@@ -55,10 +55,10 @@ Rules:
 │   │   └── cache/intervals.json
 │   └── anna/                  created empty; filled from her Settings
 ├── rides/<id>/meta.json       "rider": "anna"
-├── settings.json, secrets.json, garmin/, cache/   left as they were, for main
+├── settings.json, secrets.json, garmin/, cache/   left as they were, no longer read
 ```
 
-The first start with the table copies `settings.json`, `secrets.json`, `garmin/` and `cache/intervals.json` into the first rider's directory, aside and renamed into place. The originals stay, so `main` still runs on them (their settings then miss whatever changed since). `deploy/install.sh` keeps `riders/*/secrets.json` at 0600 and `riders/*/garmin` at 0700, owned by `wow`.
+The first start with the table copies `settings.json`, `secrets.json`, `garmin/` and `cache/intervals.json` into the first rider's directory, aside and renamed into place. The originals stay, so going back to one rider still works (their settings then miss whatever changed since). `deploy/install.sh` keeps `riders/*/secrets.json` at 0600 and `riders/*/garmin` at 0700, owned by `wow`.
 
 ## Set up on the Pi
 
@@ -79,25 +79,25 @@ Back to one rider: delete the `[riders]` table and restart. The app then reads t
 
 ## Assumptions
 
+In the register of Phase 5, section 53.5: R-A1 is A-77, R-A2 is A-78. R-A3 is seen in D-44.
+
 | ID | Assumption | Check |
 |---|---|---|
 | R-A1 | Her iPhone trusts the private root the same way yours does (Phase 2 S8) | R-8 |
 | R-A2 | Two Garmin accounts' tokens can live side by side on the Pi: python-garminconnect keeps each in the directory it's given | R-4 |
 | R-A3 | Two pages open at once (both phones) are fine: the hub already serves several pages, each sees the same state | R-2 |
 
-## Pi checks before merging
+## Checks on the Pi
 
-| ID | Check | Pass |
+Session DS-9 of the test plan (section 7); results go into `docs/verification-log.md` under the D number.
+
+| Here until 24 Dec 2026 | Test plan | |
 |---|---|---|
-| R-1 | Steps 2 and 3 above | `ls -l /var/lib/wow/riders` shows both, owner `wow`; `riders/ferran` holds your four files; Settings for Ferran shows your FTP, account set, Garmin signed in |
-| R-2 | Open the page on your phone | "Who's riding?" with both names; tap yours: Home says "Ferran FTP 250 W" with your workouts |
-| R-3 | Switch rider → her name; Settings for her | Her values only; your Settings unchanged when you switch back |
-| R-4 | Step 6 | `ls -l /var/lib/wow/riders/anna/garmin`: owner `wow`, 0600 file; her Settings says signed in, yours still too |
-| R-5 | She rides a real ride of at least 10 min, Upload on (both if she uses both) | `meta.json` says `"rider": "anna"`; the ride in *her* intervals.icu and Garmin Connect, nothing new in yours |
-| R-6 | Past rides as each rider | Each sees their own; your rides before 0.8.2 under you |
-| R-7 | `sudo reboot` with her chosen | After boot, Home names her |
-| R-8 | Her phone opens `https://wow.local` | No certificate warning |
-
-## Merging into main
-
-Before this leaves the branch: D-16 (Phase 0) revised; Phase 1 requirements for choosing the rider, per-rider settings and accounts, and uploads to the ride's rider, with the out-of-scope line "several riders" moved; 3A (the `Riders` module, `rider.json`, `riders/<id>/`), the ICD (`rider_choose`, the view's `riders`, `meta.json`'s `rider`, IF-10's files) and 3C (start screen, Home's rider line) updated; the S-RDR tests mapped to catalogue IDs.
+| R-1 | D-43 | Set up two riders |
+| R-2 | D-44 | Who's riding, Home |
+| R-3 | D-45 | Each rider's own settings |
+| R-4 | D-46 | The second Garmin sign-in |
+| R-5 | D-47 | The second rider's ride goes to her accounts |
+| R-6 | D-48 | Past rides per rider |
+| R-7 | D-49 | Reboot |
+| R-8 | D-50 | Her phone, no certificate warning |

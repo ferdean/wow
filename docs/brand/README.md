@@ -20,15 +20,11 @@ Regenerate the 180 px icon after changing the 1024 px one, from the repository r
 uv run --with pillow python -c "from PIL import Image; Image.open('docs/brand/app-icon-1024.png').convert('RGB').resize((180, 180), Image.Resampling.LANCZOS).save('display/public/apple-touch-icon.png', optimize=True)"
 ```
 
-## Before merging into main
-
-Made on `feature/garmin-upload`, outside the approved phase documents. Before merging:
-
-- 3C revision: the Start screen with the logo; the Safari rules' row on Add to Home Screen, now with the icon and with iOS 26 opening every Home Screen page as a web app by default (Safari's bars hidden, A-59 then in use); Figure 8 regenerated.
-- ICD IF-07: the HTTPS site's two icon paths.
-- S-ICN-01 (`tests/web/test_server.py`) mapped to a catalogue ID.
+Requirement APP-417, test T-WEB-09; the Start screen and the icon in 3C (revision 4), the icon's paths in the ICD (IF-07).
 
 ## Assumptions
+
+In the register of Phase 5, section 53.5: B-1 is A-79, B-2 is A-80.
 
 | ID | Assumption | Source | Check |
 |---|---|---|---|

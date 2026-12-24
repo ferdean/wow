@@ -2,7 +2,7 @@
 
 Runs structured workouts on the Van Rysel D100 from a Raspberry Pi 5; the iPhone shows the ride. Requirements, architecture, interfaces and the test plan are the phase documents in `docs/`.
 
-**State:** Phase 5 closed on 18 Nov 2026: slices SL-01 to SL-14 built and approved, from the Bluetooth foundation to routes and the route screen. Version 0.8.0 goes into Phase 6, verification and validation, which starts with the closing checks on the Pi. The phase documents in `docs/` have the details.
+**State:** Phase 5 closed on 18 Nov 2026: slices SL-01 to SL-14 built and approved, from the Bluetooth foundation to routes and the route screen. SL-15, version 0.8.2 (upload to Garmin Connect, riders who share the trainer), is built and waits for its checks on the Pi and its approval (Phase 5, section 53). Then Phase 6, verification and validation, starts with the closing checks on the Pi. The phase documents in `docs/` have the details.
 
 ## Set-up
 
@@ -94,20 +94,20 @@ uv run wow --config wow.toml --sim    # simulator; --sim overrides wow.toml
 
 Stop with one Ctrl-C and wait for `wow stopped …`. `kill <pid>` sends SIGTERM and does the same orderly stop. To switch modes, stop and start again with or without `--sim`. Both modes write to `wow-data/`, so the Upload note above applies here too.
 
-## Garmin Connect upload (experimental branch)
+## Garmin Connect upload
 
-On `feature/garmin-upload`, wow can also upload each finished ride to Garmin Connect (Settings → Garmin Connect, default off), through the unofficial python-garminconnect client. Sign in once on the Pi as the service's user:
+wow can also upload each finished ride to Garmin Connect (Settings → Garmin Connect, default off), through the unofficial python-garminconnect client. Sign in once on the Pi as the service's user:
 
 ```
 sudo -u wow /opt/wow/venv/bin/wow-garmin login     # email, password, MFA code; stores tokens only
 sudo -u wow /opt/wow/venv/bin/wow-garmin check
 ```
 
-`docs/garmin-upload.md` has the design, the assumptions and the Pi checks to pass before merging.
+`docs/garmin-upload.md` has the details; its checks on the Pi are session DS-9 of the test plan.
 
-## Riders who share the trainer (experimental branch, 0.8.2)
+## Riders who share the trainer
 
-On `feature/garmin-upload`, several riders can share the trainer, each with their own settings, intervals.icu account, Garmin Connect sign-in and workouts. Name them in `/etc/wow/wow.toml`, the rider who rode before first:
+Several riders can share the trainer, each with their own settings, intervals.icu account, Garmin Connect sign-in and workouts. Name them in `/etc/wow/wow.toml`, the rider who rode before first:
 
 ```toml
 [riders]
@@ -115,7 +115,7 @@ ferran = "Ferran"
 anna = "Anna"
 ```
 
-The page then asks who's riding, and each ride uploads to its own rider's accounts. `wow-garmin` takes the rider with `--rider anna`. `docs/riders.md` has the design, the setup and the Pi checks to pass before merging.
+The page then asks who's riding, and each ride uploads to its own rider's accounts. `wow-garmin` takes the rider with `--rider anna`. `docs/riders.md` has the setup; its checks on the Pi are session DS-9 of the test plan.
 
 ## Routes
 
@@ -140,7 +140,7 @@ Choose the route on Pre-ride (it stays chosen until you change it). The Summary 
 ## Gate
 
 ```
-uv run python tools/gate.py --through SL-14
+uv run python tools/gate.py --through SL-15
 ```
 
 Runs pytest without the `slow` and `pi` tests (flake8, strict mypy, the display's svelte-check, ESLint and tsc, the import check, and `uv sync --frozen` and `npm ci` from clean copies run inside it as T-TOOL-01 to T-TOOL-04), checks the coverage floors of the test plan (2.5), runs Vitest, then `tools/trace.py`, which writes `docs/traceability.md` and prints the slice's traceability note. It needs the approved test plan at `docs/phase4-test-plan.md` and `npm ci` done in `display/`.
@@ -182,14 +182,14 @@ One source each, in `docs/`; the Claude project holds copies of them.
 
 | Document | File | Revision |
 |----------|------|----------|
-| Phase 0 discovery | `docs/phase0-discovery.md` | 2 |
-| Phase 1 requirements | `docs/phase1-requirements.md` | 8 |
+| Phase 0 discovery | `docs/phase0-discovery.md` | 3, draft |
+| Phase 1 requirements | `docs/phase1-requirements.md` | 10, draft |
 | Phase 2 risk spikes | `docs/phase2-spikes.md` | 14 |
-| Phase 3A architecture | `docs/phase3-arch.md` | 6 |
-| Phase 3B interface control document | `docs/phase3-icd.md` | 5 |
-| Phase 3C display design | `docs/phase3-display.md` (figures in `docs/img/phase3-display/`) | 3 |
-| Phase 4 test plan | `docs/phase4-test-plan.md` | 5 |
-| Phase 5 implementation | `docs/phase5-implementation.md` | 15, closed |
+| Phase 3A architecture | `docs/phase3-arch.md` | 7, draft |
+| Phase 3B interface control document | `docs/phase3-icd.md` | 7, draft |
+| Phase 3C display design | `docs/phase3-display.md` (figures in `docs/img/phase3-display/`) | 4, draft |
+| Phase 4 test plan | `docs/phase4-test-plan.md` | 6, draft |
+| Phase 5 implementation | `docs/phase5-implementation.md` | 16, draft |
 
 ### PDFs
 
