@@ -23,7 +23,7 @@ One line per ride check run, demonstration step and inspection (test plan, secti
 | 2026-11-14 | 0.3.0 | 2026-11-13T170154Z | RR-01 | pass | `check_ride.py` after IM-66 | 1 connection began 00, 07, then targets |
 | 2026-12-24 | 0.8.0 | — | D-30 | pass | gallery on the iPhone | battery low on Pre-ride and ride screen, then ? |
 | 2026-12-24 | 0.8.0 | — | D-31 | pass | gallery on the iPhone | all six states readable, in 3C's words |
-| 2026-12-24 | 0.8.0 | — | D-25 | pass | intervals.icu | uploaded by itself; power, heart rate and laps there; load correct (A-19); target power shown: yes (A-28) |
+| 2026-12-24 | 0.8.2 | — | D-25 | pass | intervals.icu | uploaded by itself; power, heart rate and laps there; load correct (A-19); target power shown: yes (A-28) |
 | 2026-12-24 | 0.8.0 | — | I-04 | pass | iPhone screenshots, 19:22 and 19:23 | digits: power 81.0, target 49.7, heart rate 49.3, step left 49.3 pt |
 | 2026-12-24 | 0.8.0 | — | I-03 | pass | gallery on the iPhone; sizes measured in the built display | ERG controls at least 62 × 62 pt, resistance ± 181 × 120 pt; every control tapped with a thumb, none missed |
 | 2026-12-24 | 0.8.0 | — | I-14 | pass | gallery on the iPhone | every Home state against 3C revision 3 |
