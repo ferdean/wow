@@ -112,10 +112,10 @@ Several riders can share the trainer, each with their own settings, intervals.ic
 ```toml
 [riders]
 ferran = "Ferran"
-anna = "Anna"
+janneke = "Janneke"
 ```
 
-The page then asks who's riding, and each ride uploads to its own rider's accounts. `wow-garmin` takes the rider with `--rider anna`. `docs/riders.md` has the setup; its checks on the Pi are session DS-9 of the test plan.
+The page then asks who's riding, and each ride uploads to its own rider's accounts. `wow-garmin` takes the rider with `--rider janneke`. `docs/riders.md` has the setup; its checks on the Pi are session DS-9 of the test plan.
 
 ## Routes
 

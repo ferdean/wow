@@ -53,8 +53,8 @@ Rules:
 │   │   ├── secrets.json       0600
 │   │   ├── garmin/            0700, tokens of wow-garmin --rider ferran login
 │   │   └── cache/intervals.json
-│   └── anna/                  created empty; filled from her Settings
-├── rides/<id>/meta.json       "rider": "anna"
+│   └── janneke/                  created empty; filled from her Settings
+├── rides/<id>/meta.json       "rider": "janneke"
 ├── settings.json, secrets.json, garmin/, cache/   left as they were, no longer read
 ```
 
@@ -67,13 +67,13 @@ The first start with the table copies `settings.json`, `secrets.json`, `garmin/`
    ```toml
    [riders]
    ferran = "Ferran"
-   anna = "Anna"
+   janneke = "Janneke"
    ```
    `deploy/wow.pi.toml` has the same lines commented out.
 3. `sudo systemctl restart wow`, then `journalctl -u wow -b | grep -E "copy|started"`: one line saying `riders/ferran` gets a copy, then `wow 0.8.2 started`.
 4. Her phone needs the Pi's root certificate once, as yours did (`http://wow.local`, then trust it in iOS Settings).
 5. On the page: tap her name, **Settings for …**: her FTP, zones, weight, her strap if she has one, her intervals.icu account (typed on the phone, never into a chat).
-6. Her Garmin Connect, if she wants it: `sudo -u wow /opt/wow/venv/bin/wow-garmin --rider anna login`, then `… --rider anna check`. Yours is already in place (copied), and from now on every `wow-garmin` call names the rider.
+6. Her Garmin Connect, if she wants it: `sudo -u wow /opt/wow/venv/bin/wow-garmin --rider janneke login`, then `… --rider janneke check`. Yours is already in place (copied), and from now on every `wow-garmin` call names the rider.
 
 Back to one rider: delete the `[riders]` table and restart. The app then reads the top-level files again, which don't have the changes made since; copy `riders/ferran/*` back over them first if you want those.
 

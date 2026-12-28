@@ -32,7 +32,7 @@
   "scan": null
  },
  "riders": {
-  "active": "anna",
+  "active": "janneke",
   "ftp": 205,
   "list": [
    {
@@ -40,8 +40,8 @@
     "name": "Ferran"
    },
    {
-    "id": "anna",
-    "name": "Anna"
+    "id": "janneke",
+    "name": "Janneke"
    }
   ]
  }

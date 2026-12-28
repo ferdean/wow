@@ -1,6 +1,6 @@
 # Phase 3C — Display design
 
-**Status:** approved; revision 4, 24 Dec 2026. Revision 4 records the display of app 0.8.2 (Phase 5, section 53), marked P6: the logo on the Start screen and the Home Screen icon, "Who's riding?" and Switch rider, and Garmin Connect in Settings, on the Summary and in Past rides (Figure 14; Figures 8 and 10 drawn again). Approved by Ferran on 24 Dec 2026. Revision 3, approved on 18 Nov 2026, records the display as built in Phase 5 (app 0.8.0) with the changes Ferran approved there (Phase 5 sections 13.6, 29.5, 35.5, 41.5 and 47.5): the heart symbol and the fixed header and footer, the Start screen, Home's recovery card and buttons, Past rides, the Summary's actions, Calibration as built, Settings, the 64 pt wake-lock prompt, the sizes of IM-116, the resistance line on the profile, the warning banners, the route row and sheet on Pre-ride, the Summary's route panel, the route view of the ride screen and the gallery. Its figures are now screenshots of the built display. Revision 2 was approved by Ferran on 11 Nov 2026 with Phase 3. Builds on the Phase 3A architecture (revision 7) and the Interface Control Document (`phase3-icd.md`, revision 7).
+**Status:** approved; revision 5, 28 Dec 2026. Revision 5, at Ferran's request, names the second rider of the examples Janneke instead of Anna (Settings, Figure 14). Revision 4 records the display of app 0.8.2 (Phase 5, section 53), marked P6: the logo on the Start screen and the Home Screen icon, "Who's riding?" and Switch rider, and Garmin Connect in Settings, on the Summary and in Past rides (Figure 14; Figures 8 and 10 drawn again). Approved by Ferran on 24 Dec 2026. Revision 3, approved on 18 Nov 2026, records the display as built in Phase 5 (app 0.8.0) with the changes Ferran approved there (Phase 5 sections 13.6, 29.5, 35.5, 41.5 and 47.5): the heart symbol and the fixed header and footer, the Start screen, Home's recovery card and buttons, Past rides, the Summary's actions, Calibration as built, Settings, the 64 pt wake-lock prompt, the sizes of IM-116, the resistance line on the profile, the warning banners, the route row and sheet on Pre-ride, the Summary's route panel, the route view of the ride screen and the gallery. Its figures are now screenshots of the built display. Revision 2 was approved by Ferran on 11 Nov 2026 with Phase 3. Builds on the Phase 3A architecture (revision 7) and the Interface Control Document (`phase3-icd.md`, revision 8).
 
 ## How to read this
 
@@ -348,7 +348,7 @@ Back and the title stay at the top; the rows scroll. Each row is at least 44 pt 
 | Garmin Connect | Upload rides to Garmin Connect; Garmin account | A switch, off by default; "Signed in on the Pi" or "Not signed in". Signed out, a line gives the command to run on the Pi. With both uploads on, a line warns that intervals.icu may get each ride twice (P6). | APP-614, APP-710 |
 | The Pi | Certificate valid until | Date and time the display's certificate ends. | APP-830 |
 
-With several riders the title names whose settings these are, "Settings for Anna" (Figure 14, right; P6). The screen opens from Home only, so a running ride never sees a change; the ride keeps the FTP and zones of its Start.
+With several riders the title names whose settings these are, "Settings for Janneke" (Figure 14, right; P6). The screen opens from Home only, so a running ride never sees a change; the ride keeps the FTP and zones of its Start.
 
 ## Calibration
 
@@ -633,6 +633,7 @@ Status on 24 Dec 2026. Ferran went through the gallery of 0.8.0 on his iPhone th
 | 2 | 11 Nov 2026 | Ferran's answers (iPhone 17, portrait, default look and sound); landscape recorded as a later version; new screen after Start (Figure 8) and Cancel; Home lists the ramp test at up to 45 min; field names follow the ICD (AD-20). Approved by Ferran with Phase 3. |
 | 3 | 18 Nov 2026 | The display as built in Phase 5 (0.8.0), with the approved changes of Phase 5 sections 13.6 (heart symbol, fixed header and footer), 29.5 (Start screen, Home's recovery card and 2 × 2 buttons, Past rides, Summary actions, Calibration), 35.5 (Settings, 64 pt prompt, sizes of IM-116, resistance line, banners), 41.5 (Pre-ride route row and sheet, Summary route panel, Settings weight, gallery) and 47.5 (route view, IM-142 to IM-144). Figures replaced by screenshots of the built display; variants and the step timeline as Mermaid; components as built; assumptions' status; open points. Moved into the repository as `docs/phase3-display.md`. |
 | 4 | 24 Dec 2026 | The display of app 0.8.2 (Phase 5, section 53): logo and Home Screen icon; Start, Home and Settings with several riders (new Figure 14); Garmin Connect in Settings, on the Summary and in Past rides; Figures 8 and 10 drawn again; A-66 confirmed on the iPhone. Approved by Ferran on 24 Dec 2026. |
+| 5 | 28 Dec 2026 | The second rider of the examples is Janneke instead of Anna: Settings title, Figure 14. |
 
 ## Sources
 
@@ -649,7 +650,7 @@ Status on 24 Dec 2026. Ferran went through the gallery of 0.8.0 on his iPhone th
 - WebKit, features in Safari 26.0, every site can be a web app on iOS and iPadOS: https://webkit.org/blog/17333/webkit-features-in-safari-26-0/#every-site-can-be-a-web-app-on-ios-and-ipados
 - The built display, app 0.8.2: `display/src` (screens, `ui`, `theme.css`, `types/protocol.ts`) and the golden views of `testdata/display`
 - Phase 5 implementation record, revision 16 (IM-42, IM-43, IM-102 to IM-117, IM-133 to IM-146, IM-159 to IM-164): `docs/phase5-implementation.md`
-- Phase 3B Interface Control Document, revision 7: `docs/phase3-icd.md`
+- Phase 3B Interface Control Document, revision 8: `docs/phase3-icd.md`
 - Phase 3A architecture, revision 7: `docs/phase3-arch.md`
 - Phase 2 record, revision 14 (F-25, F-30, F-37, F-39 to F-45): `docs/phase2-spikes.md`
 - Phase 1 requirements, revision 10: `docs/phase1-requirements.md`

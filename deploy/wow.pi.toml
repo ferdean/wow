@@ -24,4 +24,4 @@ led = "/sys/class/leds/ACT"
 # first is the rider who rode before; leave the table out for one rider.
 # [riders]
 # ferran = "Ferran"
-# anna = "Anna"
+# janneke = "Janneke"

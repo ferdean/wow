@@ -33,7 +33,7 @@ afterEach(() => {
 describe("S-DSP-11 riders", () => {
   it("names the rider riding now only when there are several", () => {
     const riders = golden("home_riders").riders;
-    expect(sharedRider(riders)).toBe("Anna");
+    expect(sharedRider(riders)).toBe("Janneke");
     expect(sharedRider(undefined)).toBeNull();
     expect(sharedRider({ active: "ferran", ftp: 250, list: [{ id: "ferran", name: "Ferran" }] })).toBeNull();
     expect(sharedRider({ active: "bob", ftp: 250, list: [{ id: "a", name: "A" }, { id: "b", name: "B" }] }))
@@ -54,22 +54,22 @@ describe("S-DSP-11 riders", () => {
   it("sends nothing when the rider riding now taps their name", async () => {
     const link = fakeLink(golden("start_riders"));
     render(App, { props: { link, greet: true } });
-    await fireEvent.click(dom.getByText("Anna"));
+    await fireEvent.click(dom.getByText("Janneke"));
     expect(link.sent).toEqual([]);
     expect(dom.getByText("FTP 205 W")).toBeTruthy();
   });
 
   it("names the rider on Home and goes back to the choice", async () => {
     render(App, { props: { link: fakeLink(golden("home_riders")), greet: true } });
-    await fireEvent.click(dom.getByText("Anna"));
+    await fireEvent.click(dom.getByText("Janneke"));
     await fireEvent.click(dom.getByText("Switch rider"));
     expect(dom.getByText("Who's riding?")).toBeTruthy();
   });
 
   it("names the rider on Settings", () => {
     render(App, { props: { link: fakeLink(golden("settings_riders")) } });
-    expect(dom.getByText("Settings for Anna")).toBeTruthy();
-    expect(dom.getByText("Sign in once on the Pi: wow-garmin --rider anna login.")).toBeTruthy();
+    expect(dom.getByText("Settings for Janneke")).toBeTruthy();
+    expect(dom.getByText("Sign in once on the Pi: wow-garmin --rider janneke login.")).toBeTruthy();
   });
 
   it("shows one rider's pages as before", async () => {

@@ -473,7 +473,7 @@ def sl14_scenes() -> dict[str, dict[str, Any]]:
 
 
 def rider_scenes() -> dict[str, dict[str, Any]]:
-    riders = (Rider("ferran", "Ferran"), Rider("anna", "Anna"))
+    riders = (Rider("ferran", "Ferran"), Rider("janneke", "Janneke"))
     shared = riders_view(riders, riders[1], 205)
     plan = make_plan(THIRTY_THIRTY, 205)
     card = workout_card(THIRTY_THIRTY, plan, "builtin", THIRTY_THIRTY.ref,

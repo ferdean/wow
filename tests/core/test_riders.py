@@ -7,14 +7,14 @@ from wow.core.riders import Rider, RidersError, riders_of
 from wow.core.view import home_screen, riders_view, view_state
 
 FERRAN = Rider("ferran", "Ferran")
-ANNA = Rider("anna", "Anna")
+JANNEKE = Rider("janneke", "Janneke")
 
 
 @pytest.mark.case("T-RDR-01")
 @pytest.mark.req("APP-921")
 def test_the_table_gives_the_riders_in_its_order() -> None:
-    assert riders_of({"ferran": "Ferran", "anna": " Anna "}) == (FERRAN,
-                                                                 ANNA)
+    riders = riders_of({"ferran": "Ferran", "janneke": " Janneke "})
+    assert riders == (FERRAN, JANNEKE)
     assert riders_of({"a-1": "A"}) == (Rider("a-1", "A"),)
 
 
@@ -45,8 +45,9 @@ def test_the_view_names_the_riders_only_when_there_are_some() -> None:
                        80, [], None)
     assert "riders" not in alone
     shared = view_state(screen, LinkState.CONNECTED, LinkState.CONNECTED,
-                        80, [], None, riders_view((FERRAN, ANNA), ANNA, 205))
+                        80, [], None,
+                        riders_view((FERRAN, JANNEKE), JANNEKE, 205))
     assert shared["riders"] == {
-        "active": "anna", "ftp": 205,
+        "active": "janneke", "ftp": 205,
         "list": [{"id": "ferran", "name": "Ferran"},
-                 {"id": "anna", "name": "Anna"}]}
+                 {"id": "janneke", "name": "Janneke"}]}

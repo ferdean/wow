@@ -13,7 +13,7 @@ the tokens land in its data directory:
 
 With a [riders] table in wow.toml, name the rider (riders.md):
 
-    sudo -u wow /opt/wow/venv/bin/wow-garmin --rider anna login
+    sudo -u wow /opt/wow/venv/bin/wow-garmin --rider janneke login
 """
 
 import argparse
