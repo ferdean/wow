@@ -2,7 +2,7 @@
 tests and the golden views in testdata/display/."""
 
 from datetime import date
-from typing import Any
+from typing import Any, Final
 
 from tests.support.timeline import TESTDATA, load_json
 from wow.app.workout_catalog import load_builtin, planned_on, rides_of
@@ -18,6 +18,7 @@ from wow.core.ride import (
 from wow.core.riders import Rider
 from wow.core.route import Route, read_route
 from wow.core.settings import DeviceRef, Settings
+from wow.core import view
 from wow.core.view import (
     battery_warning,
     calibration_screen,
@@ -31,7 +32,6 @@ from wow.core.view import (
     recovery_offer,
     pre_ride_screen,
     ridden_route,
-    ride_screen,
     ride_warnings,
     riders_view,
     route_live,
@@ -47,6 +47,7 @@ from wow.core.workout import (
 )
 
 ROOT = TESTDATA.parent
+SCENE_AVERAGE_W: Final[int] = 180
 D100 = TrainerCapabilities(Range(50, 600, 1), Range(0, 100, 1), True, False)
 
 THIRTY_THIRTY = Workout(
@@ -82,6 +83,14 @@ LIMITED = Workout(
         ),
     ),
 )
+
+
+def ride_screen(ride: Ride, now: float, power: int | None,
+                hr_bpm: int | None, *extra: Any,
+                **options: Any) -> dict[str, Any]:
+    """Return the ride screen with the work of SCENE_AVERAGE_W so far."""
+    options["work_kj"] = ride.ride_time(now) * SCENE_AVERAGE_W / 1000
+    return view.ride_screen(ride, now, power, hr_bpm, *extra, **options)
 
 
 def started_ride(

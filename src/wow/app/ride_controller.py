@@ -247,6 +247,15 @@ class RideController:
         """Return the rider on the route of the ride running, if any."""
         return self._rider
 
+    @property
+    def work_kj(self) -> float:
+        """Return the work of the ride seconds recorded so far, in kJ."""
+        current = self._record
+        if current is None:
+            return 0.0
+        return sum(s.power for s in current.samples
+                   if s.power is not None) / 1000
+
     def ride_id(self) -> str | None:
         """Return the ID of the ride being recorded, if any."""
         current = self._record

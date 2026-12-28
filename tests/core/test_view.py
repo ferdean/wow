@@ -26,8 +26,21 @@ from wow.core.view import (
 )
 from wow.core.devices import LinkState
 from wow.core.vocab import Problem
+from wow.core.workout import free_ride_workout
 
 GOLDEN = TESTDATA / "display"
+
+
+@pytest.mark.case("T-VIEW-12")
+@pytest.mark.req("APP-418")
+def test_the_ride_screen_shows_the_energy_of_the_work_so_far() -> None:
+    ride = started_ride()
+    advance(ride, 175.0)
+    assert ride_screen(ride, 175.0, 222, 157)["kcal"] == 0
+    assert ride_screen(ride, 175.0, 222, 157, work_kj=720.0)["kcal"] == 860
+    free = ride_screen(started_ride(free_ride_workout()), 130.0, 150, 140,
+                       work_kj=10.0)
+    assert free["kcal"] == 12
 
 
 @pytest.mark.case("T-VIEW-01")

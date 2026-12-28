@@ -17,7 +17,7 @@ from fractions import Fraction
 from typing import Any, Final
 
 from wow.core.devices import FoundDevice, LinkState
-from wow.core.metrics import Metrics
+from wow.core.metrics import Metrics, energy_kcal
 from wow.core.numbers import DEFAULT_ZONES_PCT, exact, round_half_up, zone_of
 from wow.core.plan import Plan
 from wow.core.riders import Rider
@@ -213,11 +213,11 @@ def ride_screen(ride: Ride, now: float, power: int | None,
                 hr_bpm: int | None,
                 zones_pct: Sequence[int] = DEFAULT_ZONES_PCT,
                 cadence_rpm: int | None = None,
-                route: Json | None = None) -> Json:
+                route: Json | None = None, work_kj: float = 0.0) -> Json:
     """Return the ride screen at now.
 
     Cadence comes only with a source, the live ride along the route
-    only on a route.
+    only on a route. The energy is that of the work recorded so far.
     """
     plan = ride.plan
     remaining = ride.remaining(now)
@@ -234,7 +234,7 @@ def ride_screen(ride: Ride, now: float, power: int | None,
         "resistance_pct": ride.resistance_pct,
         "free_ride_target": ride.free_ride_target,
         "resistance_blocks": list(ride.resistance_blocks),
-        "cadence_rpm": cadence_rpm, "route": route,
+        "cadence_rpm": cadence_rpm, "route": route, "kcal": kcal(work_kj),
     }
     if plan is None:
         return screen
@@ -360,6 +360,11 @@ def history_entry(ride_id: str, start_utc: str | None, title: str,
             "garmin_upload": garmin_upload}
 
 
+def kcal(work_kj: float) -> int:
+    """Return the energy of work_kj in whole kcal, as shown."""
+    return round_half_up(exact(energy_kcal(work_kj)))
+
+
 def metrics_view(metrics: Metrics) -> Json:
     """Return the metrics as the display shows them."""
     def whole(value: float | None) -> int | None:
@@ -374,6 +379,7 @@ def metrics_view(metrics: Metrics) -> Json:
         "max_power": metrics.max_power, "np": whole(metrics.np),
         "intensity_factor": fine(metrics.intensity_factor),
         "tss": fine(metrics.tss), "work_kj": fine(metrics.work_kj),
+        "kcal": kcal(metrics.work_kj),
         "time_in_zone": list(metrics.time_in_zone),
         "avg_hr_bpm": whole(metrics.avg_hr_bpm),
         "max_hr_bpm": metrics.max_hr_bpm,

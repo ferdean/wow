@@ -209,7 +209,8 @@ class Console:
         if self._screen == Screen.RIDE:
             return ride_screen(self._rides.ride, now, self._power.value(now),
                                self._hr.value(now), self._zones(True),
-                               self._cadence.value(now), self._live_route())
+                               self._cadence.value(now), self._live_route(),
+                               self._rides.work_kj)
         if self._screen == Screen.SETTINGS:
             return self._panel.screen(self._certificate.valid_until)
         if self._screen == Screen.PRE_RIDE and self._plan is not None:

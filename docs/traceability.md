@@ -1,4 +1,4 @@
-# Traceability (generated; finished slices through SL-15)
+# Traceability (generated; finished slices through SL-17)
 
 | Req. | Automated tests | Ride checks, demonstrations, inspections | Automated part |
 |---|---|---|---|
@@ -59,13 +59,14 @@
 | APP-408 | — | D-11 pass, I-19 pending | no automated test |
 | APP-409 | — | D-12 pass | no automated test |
 | APP-410 | — | D-01 pass | no automated test |
-| APP-411 | T-VIEW-06 passed | D-13 pass, I-20 pass | passed |
+| APP-411 | T-E2E-06 passed, T-VIEW-06 passed | D-13 pass, D-51 pending, I-20 pass | passed |
 | APP-412 | — | I-04 pass | no automated test |
 | APP-413 | — | D-08 pass | no automated test |
 | APP-414 | T-VIEW-09 passed | D-09 pass, I-03 pass, I-17 pass | passed |
 | APP-415 | T-RID-07 passed, T-RID-08 passed, T-VIEW-04 passed | D-09 pass, I-17 pass | passed |
 | APP-416 | — | D-17 pending, I-19 pending | no automated test |
 | APP-417 | T-WEB-09 passed | — | passed |
+| APP-418 | T-E2E-06 passed, T-VIEW-12 passed | D-51 pending | passed |
 | APP-501 | T-CAL-01 passed | D-20 pending | passed |
 | APP-502 | T-CAL-02 passed, T-COD-08 passed, T-SES-08 passed | D-20 pending, I-20 pass | passed |
 | APP-503 | T-CAL-03 passed, T-COD-08 passed | D-20 pending, I-20 pass | passed |
@@ -77,7 +78,7 @@
 | APP-603 | T-COD-10 passed, T-E2E-03 passed, T-FIT-04 passed, T-MET-04 passed, T-SMP-03 passed | RR-05 pass | passed |
 | APP-604 | T-FIT-02 passed, T-RID-09 passed, T-SMP-04 passed | RR-14 pass | passed |
 | APP-605 | T-FIT-03 passed, T-RID-06 passed, T-RID-10 passed | RR-14 pass | passed |
-| APP-606 | T-FIT-06 passed, T-MET-01 passed, T-MET-02 passed, T-MET-03 passed, T-MET-04 passed, T-MET-05 passed, T-MET-06 passed, T-MET-07 passed | — | passed |
+| APP-606 | T-FIT-06 passed, T-MET-01 passed, T-MET-02 passed, T-MET-03 passed, T-MET-04 passed, T-MET-05 passed, T-MET-06 passed, T-MET-07 passed, T-MET-09 passed | — | passed |
 | APP-607 | T-GAR-10 passed, T-UPL-01 passed | D-25 pass | passed |
 | APP-608 | T-UPL-02 passed, T-UPL-03 passed, T-UPL-04 passed | I-20 pass | passed |
 | APP-609 | T-UPL-05 passed | D-27 pass | passed |
@@ -89,6 +90,7 @@
 | APP-615 | T-GAR-01 passed, T-GAR-05 passed, T-GAR-06 passed, T-GAR-09 passed, T-GAR-12 passed | D-39 pending, I-20 pass | passed |
 | APP-616 | T-GAR-01 passed, T-GAR-02 passed, T-GAR-09 passed, T-GAR-12 passed | D-37 pending | passed |
 | APP-617 | T-GAR-01 passed, T-GAR-04 passed, T-GAR-05 passed, T-GAR-08 passed, T-GAR-12 passed | D-40 pending, D-41 pass, I-20 pass | passed |
+| APP-618 | T-FIT-08 passed | D-52 pending | passed |
 | APP-701 | T-MET-08 passed, T-SET-02 passed | — | passed |
 | APP-702 | T-MET-05 passed, T-SET-03 passed | — | passed |
 | APP-703 | T-SET-04 passed | — | passed |

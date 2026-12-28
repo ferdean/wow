@@ -1,6 +1,6 @@
 # Phase 4 — Test plan
 
-**Status:** approved; revision 6, 24 Dec 2026. Revision 6 adds the verification of version 0.8.2 (Phase 5, section 53): the Garmin Connect upload (5.19), riders who share the trainer (5.20) and the Home Screen icon (T-WEB-09), the demonstration session DS-9 (D-35 to D-50), and the inspections I-08, I-09, I-14 and I-20 as they now read. Approved by Ferran on 24 Dec 2026. Revision 5, approved on 18 Nov 2026, applies the test-plan changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): Vitest 5.1.0 and the pinned test tools, T-WKO-01's fixture, T-TGT-07 through the ride, the readings of T-RID-17 and T-E2E-04, S-PW-01's set-up, the rules of RR-02 and RR-05, L6 results in the verification log by test ID, the golden states of 3.1 as built, a matrix edited by hand, and the deviations accepted in Phase 5 (section 15). Revisions 3 and 4 (17 Nov 2026) added the tests of SL-13 and SL-14, route simulation and the route screen, and were approved by Ferran on 18 Nov 2026. Revision 2 was **approved by Ferran on 11 Nov 2026**; on that day he approved the findings of revision 1 and their changes to earlier documents, and answered the five questions: 1 to 4 as proposed, 5 with "the display is checked by inspection", so automated display tests left the verification and a walk-through of every screen on the iPhone took their place. The plan maps each of Phase 1's 144 requirements (revision 10) to automated tests, checks on real-ride files, demonstrations and inspections. It builds on the display design (revision 4) and the Phase 2 record (revision 14).
+**Status:** revision 7, 28 Dec 2026, a draft until Ferran approves SL-17 (Phase 5, section 55): T-MET-09, T-VIEW-12, T-FIT-08, T-E2E-06 and S-DSP-12, the demonstration session DS-10 (D-51, D-52), SL-17 in section 4.1, and the matrix rows of APP-411, APP-418, APP-606 and APP-618 for Phase 1's 146 requirements (revision 11). Revision 6, approved, adds the verification of version 0.8.2 (Phase 5, section 53): the Garmin Connect upload (5.19), riders who share the trainer (5.20) and the Home Screen icon (T-WEB-09), the demonstration session DS-9 (D-35 to D-50), and the inspections I-08, I-09, I-14 and I-20 as they now read. Approved by Ferran on 24 Dec 2026. Revision 5, approved on 18 Nov 2026, applies the test-plan changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): Vitest 5.1.0 and the pinned test tools, T-WKO-01's fixture, T-TGT-07 through the ride, the readings of T-RID-17 and T-E2E-04, S-PW-01's set-up, the rules of RR-02 and RR-05, L6 results in the verification log by test ID, the golden states of 3.1 as built, a matrix edited by hand, and the deviations accepted in Phase 5 (section 15). Revisions 3 and 4 (17 Nov 2026) added the tests of SL-13 and SL-14, route simulation and the route screen, and were approved by Ferran on 18 Nov 2026. Revision 2 was **approved by Ferran on 11 Nov 2026**; on that day he approved the findings of revision 1 and their changes to earlier documents, and answered the five questions: 1 to 4 as proposed, 5 with "the display is checked by inspection", so automated display tests left the verification and a walk-through of every screen on the iPhone took their place. The plan maps each of Phase 1's 144 requirements (revision 10) to automated tests, checks on real-ride files, demonstrations and inspections. It builds on the display design (revision 4) and the Phase 2 record (revision 14).
 
 ## How to read this
 
@@ -223,6 +223,7 @@ Phase 5 plans each slice; this list only says in which slice a test first has to
 | SL-13 | Route simulation after the ride: routes from GPX files, choice on Pre-ride, speed, distance, altitude and position in the FIT file; no uploads of simulated rides; the gallery for DS-8 | A-67 to A-70 |
 | SL-14 | Route screen: the ride along the route worked out every second, a drawing of the route, the elevation profile, speed and grade during the ride; the same track in the FIT file | A-71, A-72 |
 | SL-15 | Version 0.8.2: upload to Garmin Connect, riders who share the trainer, built-in workouts in percent of FTP, logo and Home Screen icon | A-73 to A-80 |
+| SL-17 | Version 0.9.0: the energy in kcal on the ride screens, on the Summary and in the FIT file | A-82 |
 
 Requirements without an automated test are built in these slices:
 
@@ -338,6 +339,7 @@ One table per group. "Slice" is where the test first has to pass. Bytes are hexa
 | T-MET-06 | Heart rate with gaps | average and maximum of the values present | SL-03 | APP-606 |
 | T-MET-07 | The S5 ride (75 min at 165 W) as samples | every metric equals the independent calculation stored with the fixture | SL-03 | APP-606 |
 | T-MET-08 | FTP changed in Settings during a ride | that ride's targets and metrics use the FTP at Start | SL-10 | APP-701 |
+| T-MET-09 | 3600 s at 200 W; no work; 4.184 × 0.2 kJ | energy 860.42 kcal; 0; 1 kcal | SL-17 | APP-606 |
 
 ### 5.7 View state (T-VIEW, L1)
 
@@ -354,6 +356,7 @@ One table per group. "Slice" is where the test first has to pass. Bytes are hexa
 | T-VIEW-09 | Every golden state of section 3.1 from its scripted state | equal to the file in `testdata/display/` | SL-11 | APP-401, APP-414 |
 | T-VIEW-10 | Armed | `waiting_for_power` true, elapsed 0, the load the trainer is set to | SL-02 | APP-301 |
 | T-VIEW-11 | Pre-ride with devices searching, connected, not found | each device's state in the view | SL-04 | APP-102 |
+| T-VIEW-12 | Ride screen with no work, with 720 kJ; a free ride with 10 kJ | `kcal` 0 and 860; 12 | SL-17 | APP-418 |
 
 ### 5.8 Settings and secrets (T-SET, L1 and L3)
 
@@ -413,6 +416,7 @@ One table per group. "Slice" is where the test first has to pass. Bytes are hexa
 | T-FIT-05 | File Creator and Device Info | software version equals the app's | SL-03 | APP-815 |
 | T-FIT-06 | Session message against table M | normalized power, intensity factor, TSS, work and threshold power equal `core/metrics` | SL-03 | APP-606 |
 | T-FIT-07 | A ride on a route with a pause, decoded with Garmin's decoder; the same ride without a route | every Record has the track's distance, speed, altitude and position (semicircles); Laps and Session have distance and speeds, the Session ascent and descent, sub-sport virtual activity; without a route none of these and sub-sport indoor cycling | SL-13 | APP-904 |
+| T-FIT-08 | Two laps of 60 s at 200 W, then 10 s without power and 50 s at 300 W; a ride without power | Session 32 kcal; each Lap the energy of its own work in whole kcal; no calories without power | SL-17 | APP-618 |
 | T-RCV-01 | Kill during Running, restart in the same boot | Home offers continue or finish, with the outage length from the monotonic clock | SL-07 | APP-809 |
 | T-RCV-02 | Continue | same ride directory and one FIT file; journal `recovered`; outage recorded as a dropout; step position as in a ride that never stopped | SL-07 | APP-809, APP-318 |
 | T-RCV-03 | Finish from the offer | files as for Finish | SL-07 | APP-809 |
@@ -462,6 +466,7 @@ One table per group. "Slice" is where the test first has to pass. Bytes are hexa
 | T-E2E-03 | UC-07: trainer loss, strap loss and display loss in one ride | ride files complete, gaps as missing values; target back within 10 s; display current within 5 s | SL-06 | APP-318, APP-319, APP-603, APP-805, APP-806, APP-807 |
 | T-E2E-04 | Simulated 4-hour ride on the stepped clock with two dropouts, a pause and a ramp | 14,400 samples; every step within 100 ms; each due command written at its instant; metrics equal the fixture; memory of the core objects, measured as the bytes reachable from the ride, the sampler, the trainer session and the power average, no larger at the end than at 1 hour (Phase 5 IM-123) | SL-12 | APP-812, APP-804 |
 | T-E2E-05 | Ramp test: ride to step 9, tap Ride by resistance | resistance for the rest of the ramp; free ride in the cool-down; then workout done | SL-05 | APP-211, APP-307 |
+| T-E2E-06 | Simulated ride, 60 s and 120 s into it, then Finish | `kcal` grows and equals the energy of the work recorded so far; the Summary's within 1 kcal of the last shown | SL-17 | APP-418, APP-411 |
 
 ### 5.15 Web (T-WEB, L5)
 
@@ -494,6 +499,7 @@ Display-logic tests. They catch a regression between two looks at the phone and 
 | S-DSP-09 | The route screen: Route › on the profile, the map, Workout; a ride without a route; the route message before or after the view; paused | the toggle only with a route; speed, grade, distance, altitude, power, heart rate and step time shown; the map and the profile mark the place; back with the map or Workout; "Paused" and 0.0 while paused | SL-14 |
 | S-DSP-10 | Garmin Connect in Settings, on the Summary and in Past rides | the switch sends one `settings_set`; how to sign in, and the warning with both uploads on; each state in 3C's words; Try again and Upload now send `garmin_upload_retry` | SL-15 |
 | S-DSP-11 | Several riders: Start screen, Home, Settings; one rider | the choice is sent only when it changes; the rider and their FTP named; with one rider every page as before | SL-15 |
+| S-DSP-12 | The ERG and resistance ride screens and the Summary, from their golden views | "kcal" in the time row of both ride screens, between ridden and to go; "Energy" with the kcal on the Summary | SL-17 |
 | S-PW-01 | Playwright (`@playwright/test` 1.65.1), project `webkit` with Playwright's `iPhone 17` profile, against `wow --sim` that Playwright starts on ports 18443 and 18080 with the test certificate (`display/e2e/wow.toml`); `npm run test:e2e` builds the display and runs it. Tap Start, start a ride, reload | ride screen back within 5 s; no console error. Not in the gate: it needs WebKit and a running app (Phase 5 IM-85) | SL-06 |
 
 ### 5.17 System on the Pi (T-SYS, L6) and tooling (T-TOOL)
@@ -605,6 +611,7 @@ Eight sessions, ordered so that most ride on sessions Ferran would do anyway. A 
 | DS-7 | Free ride and ramp test | a ride each | after SL-05 |
 | DS-8 | iPhone on the simulator: faults and the display walk-through | 45 min at the desk | after SL-11 |
 | DS-9 | Garmin Connect and two riders | 45 min, a ride each, and a check weeks later | after SL-15 |
+| DS-10 | Energy | a ride of 20 min or more, then 5 min at the desk | after SL-17 |
 
 ### DS-1 Desk check
 
@@ -715,6 +722,15 @@ On the real Pi with 0.8.2 or later. `docs/garmin-upload.md` and `docs/riders.md`
 | D-49 | Reboot with the second rider chosen (R-7) | Home names her | APP-929 |
 | D-50 | The second rider's iPhone opens `https://wow.local` (R-8) | no certificate warning (A-77) | APP-816 |
 
+### DS-10 Energy
+
+On the real Pi with 0.9.0 or later, any ride of 20 min or more with an upload on.
+
+| ID | Step | Expected | Req. |
+|----|------|----------|------|
+| D-51 | During the ride, look at the time row of the ERG and the resistance screen; Finish | "kcal" between the ride time and the time to go, growing; the Summary's Energy within 1 kcal of the last number shown | APP-418, APP-411 |
+| D-52 | The ride in Garmin Connect and in intervals.icu | note the calories each shows against the Summary's (A-82) | APP-618 |
+
 ## 8 Inspections
 
 Done once before Phase 6 on the release commit and the installed Pi, and recorded in the verification log.
@@ -754,7 +770,7 @@ Qualitative, as Ferran decided (answer 5): he looks at each state on the iPhone 
 Edited by hand from sections 5 to 8 since revision 3 (see How to read this). "Pri." and "Ver." are Phase 1's. "Slice" is the last slice in which one of the requirement's automated tests first has to pass, or the slice named in section 4.1 when it has none.
 
 <!-- matrix:start -->
-144 requirements; 211 automated tests, 14 ride checks, 50 demonstration steps, 20 inspections.
+146 requirements; 215 automated tests, 14 ride checks, 52 demonstration steps, 20 inspections.
 
 | Req. | Pri. | Ver. | Automated tests | Ride checks and demonstrations | Inspections | Slice |
 |---|---|---|---|---|---|---|
@@ -815,13 +831,14 @@ Edited by hand from sections 5 to 8 since revision 3 (see How to read this). "Pr
 | APP-408 | should | D | — | D-11 | I-19 | SL-05 |
 | APP-409 | must | D | — | D-12 | — | SL-11 |
 | APP-410 | must | D | — | D-01 | — | SL-02 |
-| APP-411 | must | D | T-VIEW-06 | D-13 | I-20 | SL-03 |
+| APP-411 | must | D | T-VIEW-06, T-E2E-06 | D-13, D-51 | I-20 | SL-17 |
 | APP-412 | should | I | — | — | I-04 | SL-11 |
 | APP-413 | could | D | — | D-08 | — | SL-11 |
 | APP-414 | must | I, D | T-VIEW-09 | D-09 | I-03, I-17 | SL-11 |
 | APP-415 | must | T, D | T-RID-07, T-RID-08, T-VIEW-04 | D-09 | I-17 | SL-05 |
 | APP-416 | must | D | — | D-17 | I-19 | SL-11 |
 | APP-417 | could | T | T-WEB-09 | — | — | SL-15 |
+| APP-418 | should | T, D | T-VIEW-12, T-E2E-06 | D-51 | — | SL-17 |
 | APP-501 | must | T, D | T-CAL-01 | D-20 | — | SL-09 |
 | APP-502 | must | T, D | T-CAL-02, T-COD-08, T-SES-08 | D-20 | I-20 | SL-09 |
 | APP-503 | must | T, D | T-CAL-03, T-COD-08 | D-20 | I-20 | SL-09 |
@@ -833,7 +850,7 @@ Edited by hand from sections 5 to 8 since revision 3 (see How to read this). "Pr
 | APP-603 | must | T | T-COD-10, T-E2E-03, T-FIT-04, T-MET-04, T-SMP-03 | RR-05 | — | SL-06 |
 | APP-604 | must | T | T-FIT-02, T-RID-09, T-SMP-04 | RR-14 | — | SL-05 |
 | APP-605 | must | T | T-FIT-03, T-RID-06, T-RID-10 | RR-14 | — | SL-05 |
-| APP-606 | must | T | T-FIT-06, T-MET-01 to T-MET-07 | — | — | SL-03 |
+| APP-606 | must | T | T-FIT-06, T-MET-01 to T-MET-07, T-MET-09 | — | — | SL-17 |
 | APP-607 | must | T, D | T-GAR-10, T-UPL-01 | D-25 | — | SL-15 |
 | APP-608 | must | T | T-UPL-02 to T-UPL-04 | — | I-20 | SL-08 |
 | APP-609 | should | T | T-UPL-05 | D-27 | — | SL-08 |
@@ -845,6 +862,7 @@ Edited by hand from sections 5 to 8 since revision 3 (see How to read this). "Pr
 | APP-615 | should | T, D | T-GAR-01, T-GAR-05, T-GAR-06, T-GAR-09, T-GAR-12 | D-39 | I-20 | SL-15 |
 | APP-616 | should | T, D | T-GAR-01, T-GAR-02, T-GAR-09, T-GAR-12 | D-37 | — | SL-15 |
 | APP-617 | should | T, D | T-GAR-01, T-GAR-04, T-GAR-05, T-GAR-08, T-GAR-12 | D-40, D-41 | I-20 | SL-15 |
+| APP-618 | should | T | T-FIT-08 | D-52 | — | SL-17 |
 | APP-701 | must | T | T-MET-08, T-SET-02 | — | — | SL-10 |
 | APP-702 | must | T | T-MET-05, T-SET-03 | — | — | SL-10 |
 | APP-703 | must | T | T-SET-04 | — | — | SL-10 |
@@ -1084,6 +1102,7 @@ Decisions made in revision 6 (24 Dec 2026), for version 0.8.2:
 | 4 | 18 Nov 2026 | Revisions 3 and 4 approved by Ferran with SL-13 and SL-14. |
 | 5 | 18 Nov 2026 | The test-plan changes approved in Phase 5 (sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5, 47.5): 2.4 Vitest 5.1.0 and the pinned versions; 3.1 shown through the gallery, the Settings scan as two states, Home's combined state; T-WKO-01's fixture (SF-1); T-TGT-07 through `core/ride` (IM-84); T-RID-17's reading (IM-122); T-E2E-04's memory measure (IM-123); S-PW-01's set-up (IM-85); 5.17 `pi` results in the verification log (IM-37); RR-02's dropout and reconnect rules and RR-03 and RR-04 with pauses and skips (IM-83); RR-05's age rule (IM-60); the matrix edited by hand (SF-40); A-61 confirmed, A-63 built; new section 15 with the deviations accepted in Phase 5. |
 | 6 | 24 Dec 2026 | Version 0.8.2 (Phase 5, section 53): SL-15; T-GAR-01 to -15 (5.19), T-RDR-01 to -11 (5.20), T-WEB-09; S-DSP-10 and -11; T-TOOL-02 with two HTTP clients; DS-9 with D-35 to D-50; I-08, I-09, I-14 and I-20; golden states of 3.1; 16 new matrix rows, and the rows of APP-607, APP-611, APP-613, APP-708, APP-809 and APP-816. Approved by Ferran on 24 Dec 2026. |
+| 7 | 28 Dec 2026 | SL-17 (Phase 5, section 55): T-MET-09, T-VIEW-12, T-FIT-08, T-E2E-06, S-DSP-12; DS-10 with D-51 and D-52; section 4.1; the matrix for 146 requirements. |
 
 ## Sources
 

@@ -8,7 +8,7 @@ import pytest
 
 from tests.support.timeline import TESTDATA, load_json
 from wow.core import ftms_codec, hr_codec, uuids
-from wow.core.metrics import normalized_power, ride_metrics
+from wow.core.metrics import energy_kcal, normalized_power, ride_metrics
 from wow.core.sampler import (
     Began, HrValue, Paused, Resumed, Sample, Sampler, SamplerEvent, Stopped,
     Tick, TrainerValue,
@@ -113,6 +113,15 @@ def test_an_hour_at_200_w() -> None:
     assert round(metrics.intensity_factor or 0, 9) == 0.8
     assert metrics.tss == pytest.approx(64.0)
     assert (metrics.work_kj, metrics.duration) == (720, 3600)
+
+
+@pytest.mark.case("T-MET-09")
+@pytest.mark.req("APP-606")
+def test_energy_is_work_at_twenty_percent_gross_efficiency() -> None:
+    work_kj = ride_metrics([200] * 3600, [], 250).work_kj
+    assert energy_kcal(work_kj) == pytest.approx(860.42, abs=0.01)
+    assert energy_kcal(0.0) == 0.0
+    assert energy_kcal(4.184 * 0.2) == pytest.approx(1.0)
 
 
 @pytest.mark.case("T-MET-02")

@@ -26,6 +26,7 @@
     ["Intensity factor", fixed(m.intensity_factor, 2)],
     ["TSS", fixed(m.tss, 0)],
     ["Work", `${fixed(m.work_kj, 0)} kJ`],
+    ["Energy", `${m.kcal} kcal`],
     ["Heart rate", `${watts(m.avg_hr_bpm)} / ${watts(m.max_hr_bpm)}`],
   ]);
 </script>

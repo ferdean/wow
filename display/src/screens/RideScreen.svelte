@@ -178,6 +178,7 @@
     {@render profile()}
     <div class="times label">
       <span><span class="number small">{clock(elapsed)}</span> ridden</span>
+      <span><span class="number small">{screen.kcal}</span> kcal</span>
       {#if remaining !== null}<span><span class="number small">{timeLeft(remaining)}</span> to go</span>{/if}
     </div>
     {#if !screen.workout_done}
@@ -225,6 +226,7 @@
     {@render profile()}
     <div class="times label">
       <span><span class="number small">{clock(elapsed)}</span> ridden</span>
+      <span><span class="number small">{screen.kcal}</span> kcal</span>
       {#if remaining !== null}<span><span class="number small">{timeLeft(remaining)}</span> to go</span>{/if}
     </div>
     <div class="adjust">

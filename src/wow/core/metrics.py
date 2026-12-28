@@ -2,7 +2,8 @@
 
 Table M of the requirements (3A, core/metrics; APP-606): averages,
 normalized power, intensity factor, training stress score, work, time
-in zone and heart rate, from the samples of one ride.
+in zone and heart rate, from the samples of one ride, and the energy that
+work took (APP-418, APP-618).
 """
 
 import math
@@ -15,6 +16,8 @@ from wow.core.numbers import DEFAULT_ZONES_PCT, zone_of
 
 NP_WINDOW: Final[int] = 30
 SECONDS_PER_HOUR: Final[int] = 3600
+KJ_PER_KCAL: Final[float] = 4.184
+GROSS_EFFICIENCY: Final[float] = 0.20
 
 
 @dataclass(frozen=True)
@@ -31,6 +34,11 @@ class Metrics:
     time_in_zone: tuple[int, ...]
     avg_hr_bpm: float | None
     max_hr_bpm: int | None
+
+
+def energy_kcal(work_kj: float) -> float:
+    """Return the energy in kcal that work_kj of work took (table M)."""
+    return work_kj / (KJ_PER_KCAL * GROSS_EFFICIENCY)
 
 
 def normalized_power(power: Sequence[int]) -> float | None:

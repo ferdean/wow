@@ -1,6 +1,6 @@
 # Phase 1 — Requirements
 
-**Status:** approved, revision 10, 24 Dec 2026. Revision 10 adds what version 0.8.2 built on `feature/garmin-upload` (Phase 5, section 53), marked P6: the upload to Garmin Connect (APP-614 to APP-617, APP-710, APP-831), riders who share the trainer (UC-10, section 10, APP-921 to APP-929), the Home Screen icon (APP-417), and APP-613 and APP-818 reworded for two upload destinations. Approved by Ferran on 24 Dec 2026, together with revision 9. Revision 9 (25 Nov 2026) rewords APP-211's rationale: the built-in workouts, the ramp test among them, give their targets in percent of FTP, at Ferran's request of 25 Nov 2026 (ICD revision 6, IF-13). Revision 8, approved on 18 Nov 2026, applies the changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 35.5, 41.5 and 47.5, marked P5): the lead time default of 1.0 s and the zone range in table S, and the route requirements of SL-13 and SL-14: UC-09, APP-613, APP-709 and APP-901 to APP-910 (APP-903 as changed with SL-14), the rider's weight in table S, simulated speed, distance and altitude taken off the later-versions list, and slope mode as the first V2 to-do. Revision 7 applied the changes Ferran approved with the Phase 4 findings on 11 Nov 2026 (APP-317, APP-825, rationales of APP-302 and APP-405). Revision 6 applied the changes approved with Phase 3 on 11 Nov 2026 (APP-211, APP-301, APP-802, APP-822, APP-823, new APP-830, landscape in the later-versions list). Revision 5 applied the changes from Phase 2's last spikes (S5 and S8), approved when Phase 2 closed on 10 Nov 2026; revision 4 applied the earlier Phase 2 changes (8 Nov 2026); revision 3 was approved on 3 Nov 2026. Builds on the Phase 0 record, revision 3.
+**Status:** revision 11, 28 Dec 2026, a draft until Ferran approves SL-17 (Phase 5, section 55): the energy in kcal, live on the ride screens (new APP-418), on the Summary (APP-411) and in the FIT file (new APP-618), from table M's new Energy row, marked P7. Revision 10, approved, adds what version 0.8.2 built on `feature/garmin-upload` (Phase 5, section 53), marked P6: the upload to Garmin Connect (APP-614 to APP-617, APP-710, APP-831), riders who share the trainer (UC-10, section 10, APP-921 to APP-929), the Home Screen icon (APP-417), and APP-613 and APP-818 reworded for two upload destinations. Approved by Ferran on 24 Dec 2026, together with revision 9. Revision 9 (25 Nov 2026) rewords APP-211's rationale: the built-in workouts, the ramp test among them, give their targets in percent of FTP, at Ferran's request of 25 Nov 2026 (ICD revision 6, IF-13). Revision 8, approved on 18 Nov 2026, applies the changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 35.5, 41.5 and 47.5, marked P5): the lead time default of 1.0 s and the zone range in table S, and the route requirements of SL-13 and SL-14: UC-09, APP-613, APP-709 and APP-901 to APP-910 (APP-903 as changed with SL-14), the rider's weight in table S, simulated speed, distance and altitude taken off the later-versions list, and slope mode as the first V2 to-do. Revision 7 applied the changes Ferran approved with the Phase 4 findings on 11 Nov 2026 (APP-317, APP-825, rationales of APP-302 and APP-405). Revision 6 applied the changes approved with Phase 3 on 11 Nov 2026 (APP-211, APP-301, APP-802, APP-822, APP-823, new APP-830, landscape in the later-versions list). Revision 5 applied the changes from Phase 2's last spikes (S5 and S8), approved when Phase 2 closed on 10 Nov 2026; revision 4 applied the earlier Phase 2 changes (8 Nov 2026); revision 3 was approved on 3 Nov 2026. Builds on the Phase 0 record, revision 3.
 
 ## How to read this
 
@@ -8,7 +8,7 @@
 - **EARS patterns:** "The system shall…" (always), "When…" (event), "While…" (state), "If…, then…" (unwanted event), "Where…" (optional feature).
 - **Priority:** *must*: v1 is not usable for weekly training without it. *should*: in v1 unless it puts a *must* at risk. *could*: only if time is left.
 - **Verification:** **T** test, automated with pytest against the simulated trainer and heart-rate monitor or recorded data. **I** inspection of code, files or the display. **D** demonstration on the real trainer, strap, Pi and iPhone. What the display shows is verified by looking at it on the iPhone, as D or I; no automated display test is required (Ferran, 11 Nov 2026). The Phase 4 test plan has the checks.
-- **Traces:** the use case, then the Phase 0 decision (D-xx), assumption (A-xx) or Phase 2 finding (F-xx) behind it. **P1** marks a choice first proposed in this document; check those first. **P3** marks a change made with Phase 3, **P4** one made with Phase 4, **P5** one made with Phase 5, **P6** one made for version 0.8.2, before Phase 6.
+- **Traces:** the use case, then the Phase 0 decision (D-xx), assumption (A-xx) or Phase 2 finding (F-xx) behind it. **P1** marks a choice first proposed in this document; check those first. **P3** marks a change made with Phase 3, **P4** one made with Phase 4, **P5** one made with Phase 5, **P6** one made for version 0.8.2, before Phase 6, **P7** one made for version 0.9.0 (SL-17).
 - **Level of detail:** requirements name the FTMS procedures and characteristics they rely on. Byte layouts, op codes and message sequences are in the Phase 3 Interface Control Document, so the requirements don't repeat or freeze the protocol.
 
 ## Checks closed before writing
@@ -147,13 +147,14 @@ Requirements refer to these screens by name. Phase 3 designed their layouts; scr
 | APP-408 | The display shall require a confirming action before Finish, Discard and Skip take effect. | An accidental tap must not end a ride or cut an interval. | should | D | UC-02; P1 |
 | APP-409 | While a ride or calibration is running, the display shall keep the iPhone screen on. | A locked screen hides the targets mid-interval. Safari grants the screen wake lock on a tap and again when the page comes back into view, but not after a reload, which it sometimes does by itself (Phase 2, F-40, F-42, F-45); APP-416 covers that case. Auto-Lock set to Never is the fallback. | must | D | UC-01, UC-04; D-03, A-14, A-17, F-45 |
 | APP-410 | The display shall work in Safari on the rider's iPhone over the home Wi-Fi, without installing an app. | The iPhone is the only display. | must | D | UC-01; D-02 |
-| APP-411 | When a ride is finished, the display shall show its summary: duration, average and normalized power, IF, TSS, work, time in each zone, average and maximum heart rate, and the upload state. | Feedback right after the session; intervals.icu holds the long-term view. | must | D | UC-05; D-15 |
+| APP-411 | When a ride is finished, the display shall show its summary: duration, average and normalized power, IF, TSS, work, energy, time in each zone, average and maximum heart rate, and the upload state. | Feedback right after the session; intervals.icu holds the long-term view. | must | D | UC-05; D-15, P7 |
 | APP-412 | The ERG ride screen shall show target, power, heart rate and step time left in text at least 48 pt high. | Readable at a glance during hard efforts. Phase 3C reads "high" as the height of the digits. | should | I | UC-01; P1 |
 | APP-413 | When a step changes, the display shall play a short sound. | Helps when the rider isn't looking at the screen. | could | D | UC-01; P1 |
 | APP-414 | While the current step runs in resistance mode, the display shall show the resistance ride screen: the resistance level in large type, + and − controls of at least 120 × 120 pt, and one line with the step's target power, current power, time left in the step and a control to return to ERG. | Holding a target by effort needs the target, the power and the time left; large + and − make level changes safe mid-effort. | must | I, D | UC-02; D-11, D-13, P1 |
 | APP-415 | When the trainer changes between ERG and resistance mode, the display shall change to the matching ride screen without any action from the rider. | The right controls appear at once, also at free-ride steps and after the last step. | must | T, D | UC-02; D-11, P1 |
 | APP-416 | While a ride or calibration is running, if the display doesn't hold the screen wake lock, then the display shall show a full-width prompt that requests the lock when tapped. | Safari refuses the wake lock without a tap after every page load (Phase 2, F-40) and sometimes reloads the page by itself (F-42); one tap on a prompt the rider can't miss gets it back. | must | D | UC-01, UC-04; D-03, F-40, F-42 |
 | APP-417 | When the rider adds the page to the iPhone's Home Screen, the system shall give it the app's icon. | Without an icon iOS shows a letter. Adding the page is not required (3C). | could | T | UC-01; Ferran, 6 Dec 2026, P6 |
+| APP-418 | While a ride runs, the ride screens shall show the energy used so far in kcal (table M), from the ride seconds recorded so far. | Ferran, 21 and 28 Dec 2026: the energy during the ride, not only after it. | should | T, D | UC-01, UC-03; P7 |
 
 ### 5 Calibration
 
@@ -187,6 +188,7 @@ Requirements refer to these screens by name. Phase 3 designed their layouts; scr
 | APP-615 | Where upload to Garmin Connect is on, if an upload fails, then the system shall keep the file, retry at least every 15 minutes for 7 days while the Pi is on, show the upload state and let the rider retry by hand. | The same rule as for intervals.icu (APP-608), with its own state, so one service's outage doesn't touch the other. | should | T, D | UC-05; P6 |
 | APP-616 | Where upload to Garmin Connect is on, the system shall upload each ride to Garmin Connect at most once, unless the rider asks for a new upload. | Avoids duplicate activities, as APP-609. | should | T, D | UC-05; P6 |
 | APP-617 | If Garmin Connect refuses the stored sign-in, or there is none, then the system shall keep the ride, show that a sign-in is needed, and upload it when the rider asks after signing in. | A sign-in can expire or be revoked; retrying with it would be refused every time. | should | T, D | UC-05; P6 |
+| APP-618 | When a ride is finished, the system shall write the energy of the ride and of each lap in kcal (table M) into the FIT file. | Garmin Connect and intervals.icu can then show the Summary's number (A-82). | should | T | UC-05; P7 |
 
 **Table M — ride metrics.** FTP is the app's FTP at Start.
 
@@ -200,6 +202,7 @@ Requirements refer to these screens by name. Phase 3 designed their layouts; scr
 | IF | NP / FTP. |
 | TSS | (duration × NP × IF) / (FTP × 3600) × 100. |
 | Work | Sum of the power samples × 1 s, in kJ. |
+| Energy | Work ÷ (4.184 kJ/kcal × 0.20), in kcal: the energy used at a gross efficiency of 20 %, as in the sweat study (SA-1: 18 to 23 % in the literature, so about ±12 %). Shown and written in whole kcal, halves up (P7). |
 | Time in zone | Seconds of power samples in each zone of APP-702. |
 | Heart rate | Average and maximum of the heart-rate samples present. |
 
@@ -479,6 +482,11 @@ All five were answered on 3 Nov 2026 with the defaults: battery warning at 20 % 
 - New APP-417: the Home Screen icon.
 - 144 requirements in all.
 
+**Changed in revision 11 (28 Dec 2026), for version 0.9.0 (marked P7):**
+
+- The energy in kcal (Ferran, 21 and 28 Dec 2026): table M's Energy row; new APP-418 (live on the ride screens) and APP-618 (in the FIT file); APP-411 lists the energy on the Summary.
+- 146 requirements in all.
+
 ## Change log
 
 | Rev. | Date | Change |
@@ -494,6 +502,7 @@ All five were answered on 3 Nov 2026 with the defaults: battery warning at 20 % 
 | 8 | 18 Nov 2026 | Phase 5 changes, approved by Ferran with the slices (Phase 5 sections 13.6, 35.5, 41.5 and 47.5): table S lead time 1.0 s, zone range, rider weight; UC-09, the term "Route" and the Ride, route screen; new section 9 with APP-901 to APP-910; new APP-613 and APP-709; later-versions list with slope mode as the first V2 to-do and without simulated speed, distance and altitude; P5 marks; A-64 to A-72 named. Moved from the project into the repository as `docs/phase1-requirements.md`. |
 | 9 | 25 Nov 2026 | At Ferran's request: APP-211's rationale with the built-ins in percent of FTP (ICD revision 6, IF-13). Approved by Ferran on 24 Dec 2026, with revision 10. |
 | 10 | 24 Dec 2026 | Version 0.8.2 (Phase 5, section 53): APP-417, APP-614 to APP-617, APP-710, APP-831, section 10 with APP-921 to APP-929, UC-10; APP-613 and APP-818 reworded; table S's Garmin row; the lists of later versions and of what isn't planned; P6 marks. Approved by Ferran on 24 Dec 2026, with revision 9. |
+| 11 | 28 Dec 2026 | Version 0.9.0, SL-17 (Phase 5, section 55): table M's Energy row, new APP-418 and APP-618, APP-411 with the energy; 146 requirements. |
 
 ## Sources
 

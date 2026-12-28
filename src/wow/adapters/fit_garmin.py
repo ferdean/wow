@@ -17,6 +17,7 @@ from typing import Any, Final
 from garmin_fit_sdk import Encoder, Profile
 
 from wow.core.activity import Activity, RecordedSample
+from wow.core.metrics import energy_kcal
 from wow.core.numbers import exact, round_half_up
 from wow.core.virtual_ride import Track, TrackPoint
 
@@ -196,7 +197,9 @@ def _averages(samples: Sequence[RecordedSample]) -> Message:
              if s.heart_rate_bpm is not None]
     if power:
         values |= {"avg_power": round_half_up(exact(fmean(power))),
-                   "max_power": max(power), "total_work": sum(power)}
+                   "max_power": max(power), "total_work": sum(power),
+                   "total_calories": round_half_up(
+                       exact(energy_kcal(sum(power) / 1000)))}
     if heart:
         values |= {"avg_heart_rate": round_half_up(exact(fmean(heart))),
                    "max_heart_rate": max(heart)}

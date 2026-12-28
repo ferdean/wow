@@ -12,7 +12,7 @@ from garmin_fit_sdk import Decoder, Stream
 from tests.support.routes import climb, gpx
 from wow.adapters.fit_garmin import encode_activity, software_version
 from wow.core.activity import Activity, Pause, RecordedSample
-from wow.core.metrics import ride_metrics
+from wow.core.metrics import energy_kcal, ride_metrics
 from wow.core.route import RouteChoice
 from wow.core.virtual_ride import track_of
 
@@ -113,6 +113,20 @@ def test_the_session_carries_the_metrics_of_table_m() -> None:
     assert session["total_work"] == round(metrics.work_kj * 1000)
     assert (session["sport"], session["sub_sport"]) == (
         "cycling", "indoor_cycling")
+
+
+@pytest.mark.case("T-FIT-08")
+@pytest.mark.req("APP-618")
+def test_the_session_and_laps_carry_the_energy() -> None:
+    ride = activity([200] * 60 + [None] * 10 + [300] * 50, laps=(0.0, 60.0))
+    messages = decode(encode_activity(ride))
+    session = messages["session_mesgs"][0]
+    laps = messages["lap_mesgs"]
+    assert session["total_calories"] == round(energy_kcal(27.0)) == 32
+    assert [lap["total_calories"] for lap in laps] == [
+        round(energy_kcal(12.0)), round(energy_kcal(15.0))]
+    no_power = decode(encode_activity(activity([None] * 30)))
+    assert "total_calories" not in no_power["session_mesgs"][0]
 
 
 @pytest.mark.case("T-FIT-07")

@@ -99,11 +99,12 @@ export interface RideScreen {
   resistance_blocks: number[];
   cadence_rpm: number | null;
   route: RouteLive | null;
+  kcal: number;
 }
 
 export interface Metrics {
   duration: number; avg_power: number | null; max_power: number | null;
-  np: number | null; intensity_factor: number | null; tss: number | null; work_kj: number;
+  np: number | null; intensity_factor: number | null; tss: number | null; work_kj: number; kcal: number;
   time_in_zone: number[]; avg_hr_bpm: number | null; max_hr_bpm: number | null;
 }
 export interface RiddenRoute { name: string; distance_m: number | null; ascent_m: number | null }

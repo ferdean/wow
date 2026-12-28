@@ -29,6 +29,7 @@
   "free_ride_target": 185,
   "resistance_blocks": [],
   "cadence_rpm": null,
-  "route": null
+  "route": null,
+  "kcal": 65
  }
 }

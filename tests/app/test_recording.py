@@ -18,6 +18,7 @@ from tests.support.workouts import THIRTY_THIRTY, thirty_thirty
 from wow.adapters.ble_sim import HRM_ADDRESS
 from wow.adapters.clock_stepped import SteppedClock
 from wow.app.main import App
+from wow.core.view import kcal
 from wow.core.workout import Block, PowerTarget, PowerUnit, Step, Workout
 
 ZURICH = timezone(timedelta(hours=1))
@@ -143,7 +144,8 @@ async def test_the_summary_shows_every_metric_and_the_upload_state(
     assert screen["name"] == "summary" and screen["ride_id"] == ride.name
     assert set(screen["metrics"]) == {
         "duration", "avg_power", "max_power", "np", "intensity_factor",
-        "tss", "work_kj", "time_in_zone", "avg_hr_bpm", "max_hr_bpm"}
+        "tss", "work_kj", "kcal", "time_in_zone", "avg_hr_bpm", "max_hr_bpm"}
+    assert screen["metrics"]["kcal"] == kcal(screen["metrics"]["work_kj"])
     assert screen["metrics"]["np"] is not None
     assert len(screen["metrics"]["time_in_zone"]) == 6
     assert screen["upload"] == "pending"

@@ -1,6 +1,6 @@
 # Phase 5 — Implementation
 
-**Status:** revision 17, 28 Dec 2026, a draft until Ferran approves section 54, the gallery on GitHub Pages. Revision 16, approved, records version 0.8.2 as slice SL-15 (section 53): the upload to Garmin Connect, riders who share the trainer, the built-in workouts in percent of FTP, the logo and the Home Screen icon, built on `feature/garmin-upload` after Phase 5 closed; **approved by Ferran on 24 Dec 2026**, the merge into `main` still waiting for the points of 53.7. **Phase 5 is closed** for SL-01 to SL-14 (Ferran, 18 Nov 2026; section 51). Revision 15 records the documentation revision of the same day (section 52): the approved document changes applied, every phase document moved into `docs/`, and the PDF tool; **approved by Ferran on 18 Nov 2026** and closed. The slice plan; SL-01 (Bluetooth foundation) and SL-02 (first ride on screen) built, tested on the Pi and **approved by Ferran on 13 Nov 2026** (section 13). SL-03 (recording, FIT) and SL-04 (workouts) planned, built, ridden on the Pi on 13 Nov and **approved by Ferran on 14 Nov 2026** (sections 14 to 19). SL-05 (ride controls) and SL-06 (dropouts, reconnect) planned, built and gated on the laptop, first ridden on the simulator and **approved by Ferran on 15 Nov 2026** (sections 20 to 26); their rides move to the next Pi session. SL-07 (crash recovery, service), SL-08 (upload, history) and SL-09 (calibration) (sections 27 to 32), and SL-10 (settings, housekeeping), SL-11 (display finish) and SL-12 (endurance, close-out) (sections 33 to 38) planned, built and gated, and **approved by Ferran on 16 Nov 2026**; their Pi steps are the closing checks. SL-13 (route simulation) planned, built and gated on 17 Nov 2026 with the closing checks waived for it (sections 39 to 44); SL-14 (route screen), added by Ferran the same day, planned, built and gated (sections 45 to 50); app version 0.8.0, the version that goes to V&V. SL-13 and SL-14 **approved by Ferran on 18 Nov 2026**, with Phase 5 closed; their Pi steps join the closing checks. Builds on the Phase 1 requirements (revision 7), the Phase 3A architecture (revision 5), the ICD (revision 4) and the Phase 4 test plan (revision 2).
+**Status:** revision 18, 28 Dec 2026, a draft until Ferran approves section 54, the gallery on GitHub Pages, and section 55, slice SL-17 (the energy in kcal, version 0.9.0). Revision 16, approved, records version 0.8.2 as slice SL-15 (section 53): the upload to Garmin Connect, riders who share the trainer, the built-in workouts in percent of FTP, the logo and the Home Screen icon, built on `feature/garmin-upload` after Phase 5 closed; **approved by Ferran on 24 Dec 2026**, the merge into `main` still waiting for the points of 53.7. **Phase 5 is closed** for SL-01 to SL-14 (Ferran, 18 Nov 2026; section 51). Revision 15 records the documentation revision of the same day (section 52): the approved document changes applied, every phase document moved into `docs/`, and the PDF tool; **approved by Ferran on 18 Nov 2026** and closed. The slice plan; SL-01 (Bluetooth foundation) and SL-02 (first ride on screen) built, tested on the Pi and **approved by Ferran on 13 Nov 2026** (section 13). SL-03 (recording, FIT) and SL-04 (workouts) planned, built, ridden on the Pi on 13 Nov and **approved by Ferran on 14 Nov 2026** (sections 14 to 19). SL-05 (ride controls) and SL-06 (dropouts, reconnect) planned, built and gated on the laptop, first ridden on the simulator and **approved by Ferran on 15 Nov 2026** (sections 20 to 26); their rides move to the next Pi session. SL-07 (crash recovery, service), SL-08 (upload, history) and SL-09 (calibration) (sections 27 to 32), and SL-10 (settings, housekeeping), SL-11 (display finish) and SL-12 (endurance, close-out) (sections 33 to 38) planned, built and gated, and **approved by Ferran on 16 Nov 2026**; their Pi steps are the closing checks. SL-13 (route simulation) planned, built and gated on 17 Nov 2026 with the closing checks waived for it (sections 39 to 44); SL-14 (route screen), added by Ferran the same day, planned, built and gated (sections 45 to 50); app version 0.8.0, the version that goes to V&V. SL-13 and SL-14 **approved by Ferran on 18 Nov 2026**, with Phase 5 closed; their Pi steps join the closing checks. Builds on the Phase 1 requirements (revision 7), the Phase 3A architecture (revision 5), the ICD (revision 4) and the Phase 4 test plan (revision 2).
 
 ## 1 How Phase 5 works
 
@@ -65,6 +65,7 @@ flowchart LR
 | SL-13 | Route simulation, after the ride only: a public GPS route (GPX) gives distance, slope and altitude; with the ride's power these give speed, and the FIT file gets speed, distance, altitude and position. No effect on control or display. Added by Ferran on 14 Nov 2026 as the last slice, run with lighter documentation and testing; it moves "simulated speed, distance and altitude" from Phase 1's out-of-scope list into v1, so its requirements are written when the slice starts. | — | A ride with its route, speed and altitude in intervals.icu and Garmin Connect |
 | SL-14 | Route screen: during a ride on a route, a drawing of the route, the elevation profile, speed and grade, with power and heart rate small; the ride along the route worked out every second and the same track in the FIT file. Added by Ferran on 17 Nov 2026 as the last slice of v1; version 0.8.0 goes to V&V with it. Slope mode is a V2 to-do. | — | D-34, in D-33's ride |
 | SL-15 | `adapters/garmin_connect`, `app/garmin_cli`, `core/riders`, `app/riders`; eight more built-ins, all in percent of FTP; the logo and the Home Screen icon. Side projects Ferran asked for between 18 Nov and 6 Dec 2026, on `feature/garmin-upload`, documented afterwards (section 53) | A-73 to A-80 | DS-9 |
+| SL-17 | No new module: `core/metrics` gains the energy, `core/view`, `app/ride_controller`, `app/console` and `adapters/fit_garmin` carry it; the display shows it. Version 0.9.0 on `feature/kcal` (section 55). SL-16 isn't used: the gallery on Pages (section 54) needed no slice | A-82 | DS-10 |
 
 ## 3 SL-01 plan: Bluetooth foundation
 
@@ -1786,6 +1787,68 @@ In the workspace, on `c51412d`: the workflow's install and build steps ran as wr
 
 Do you approve section 54, the gallery on GitHub Pages as built, with IM-167 and A-81?
 
+## 55 SL-17: the energy in kcal, version 0.9.0, 28 Dec 2026
+
+Ferran asked on 21 Dec 2026 for "kcal with a very easy work-based formula"; on 28 Dec he chose to see them live during the ride and on the Summary, and asked for the slice on top of `feature/garmin-upload`. It is built on its own branch, `feature/kcal`, from `2c84ea9`, as version 0.9.0: 0.8.2 stays the version of Phase 6, and its inspections of 53.6 hold only while its code doesn't change. If this branch merges after 0.8.2 is released as 1.0, its version becomes the next one after 1.0.
+
+### 55.1 What it contains
+
+| Where | Change |
+|-------|--------|
+| `core/metrics` | `energy_kcal(work_kj)`: work ÷ (4.184 × 0.20), with `KJ_PER_KCAL` and `GROSS_EFFICIENCY` (table M) |
+| `core/view` | `kcal` in the ride screen, from the work recorded so far, and in the Summary's metrics; `kcal()` rounds to whole kcal, halves up |
+| `app/ride_controller`, `app/console` | `work_kj`, the work of the ride seconds recorded so far, into the ride screen |
+| `adapters/fit_garmin` | Total calories in the Session and in each Lap, from their own work |
+| Display | The time row of both ride screens ("1:10 ridden · 15 kcal · 2:50 to go"), the Summary's Energy cell after Work, the protocol types |
+| Tests | T-MET-09, T-VIEW-12, T-FIT-08, T-E2E-06 (new `tests/app/test_energy.py`) and S-DSP-12 (`display/src/energy.test.ts`); T-VIEW-06 expects `kcal`; T-SIM-04 counts 146 rows |
+| `testdata/display` | `kcal` in every ride and Summary view; the scenes' ride views carry the work of 180 W so far |
+| Versions | 0.9.0 in `pyproject.toml`, `uv.lock`, `display/package.json`, `display/package-lock.json` |
+
+### 55.2 Documents
+
+| Document | Revision | Change |
+|----------|----------|--------|
+| Phase 1 requirements | 11 | Table M's Energy row; new APP-418 and APP-618; APP-411 with the energy; 146 requirements; marker P7 |
+| Phase 3B ICD | 9 | `kcal` in IF-06 (`RideScreen`, `Metrics`, the units table); total calories in IF-12's Lap and Session |
+| Phase 3C display | 6 | ERG pin 10 and the resistance screen's time row; the Summary; Figures 2, 4, 6, 7, 12 and 13 photographed again |
+| Phase 4 test plan | 7 | The five tests; DS-10 with D-51 and D-52; SL-17 in 4.1; the matrix rows of APP-411, APP-418, APP-606 and APP-618 |
+| Phase 3A architecture | 7, unchanged | Table M already belongs to `core/metrics` |
+
+### 55.3 Decisions
+
+| ID | Decision | Why |
+|----|----------|-----|
+| IM-168 | The energy is the work ÷ (4.184 kJ/kcal × 0.20), in `core/metrics`: the gross efficiency of the sweat study (SA-1), one constant for both. Whole kcal, halves up, only where it is shown or written. | One number everywhere; the work stays exact until then. |
+| IM-169 | The live value comes from the samples the ride controller has recorded so far, not from a running total. | After a restart the record is rebuilt from `samples.jsonl`, so the value comes back with no state of its own. |
+| IM-170 | On the ride screens the energy sits in the time row, between ridden and to go; the Summary gets an Energy cell after Work. | No new cell on the ride screens, and the big numbers keep their size (APP-412). |
+| IM-171 | Version 0.9.0 on `feature/kcal`. | 0.8.2's results of 53.6 hold only while its code doesn't change. |
+| IM-172 | The test scenes' ride views carry the work of 180 W so far (`SCENE_AVERAGE_W`). | With 0 kcal in every golden view the gallery and the figures wouldn't show the field. |
+
+### 55.4 Assumptions
+
+| ID | Assumption | Status | How it gets checked |
+|----|-----------|--------|---------------------|
+| A-82 | Garmin Connect and intervals.icu show the FIT file's total calories, not an estimate of their own. | Open | D-52 |
+
+### 55.5 Verification on 28 Dec 2026
+
+The gate passed through SL-17 in the workspace on `feature/kcal`: 708 pytest and 134 Vitest tests, flake8, strict mypy, svelte-check, ESLint and tsc clean, the coverage floors met, trace without problems. The display build and 3C's figures were made from it; only the figures that show a ride screen or the Summary changed.
+
+Traceability note (from `tools/trace.py --through SL-17 --note SL-17`):
+
+| Req. | Automated tests | Ride checks, demonstrations, inspections | Automated part |
+|---|---|---|---|
+| APP-411 | T-E2E-06 passed, T-VIEW-06 passed | D-13 pass, D-51 pending, I-20 pass | passed |
+| APP-418 | T-E2E-06 passed, T-VIEW-12 passed | D-51 pending | passed |
+| APP-606 | T-FIT-06 passed, T-MET-01 passed, T-MET-02 passed, T-MET-03 passed, T-MET-04 passed, T-MET-05 passed, T-MET-06 passed, T-MET-07 passed, T-MET-09 passed | — | passed |
+| APP-618 | T-FIT-08 passed | D-52 pending | passed |
+
+On the Pi, DS-10 (D-51, D-52) on a real ride with 0.9.0. Installing 0.9.0 replaces 0.8.2 on the Pi, so the open checks of 0.8.2 (section 53.7 and handover section 8) are best done first, or on a later reinstall of 0.8.2.
+
+### 55.6 Approval question
+
+Do you approve SL-17 as built: the energy in kcal live on the ride screens, on the Summary and in the FIT file (IM-168 to IM-172, A-82), version 0.9.0 on `feature/kcal`, with Phase 1 revision 11, ICD revision 9, 3C revision 6 and test plan revision 7?
+
 ## Change log
 
 | Rev. | Date | Change |
@@ -1809,6 +1872,7 @@ Do you approve section 54, the gallery on GitHub Pages as built, with IM-167 and
 | 16 | 24 Dec 2026 | SL-15, version 0.8.2 (section 53): Garmin Connect upload, riders, built-ins in percent of FTP, logo and icon; decisions IM-159 to IM-165; findings SF-52 to SF-54; A-73 to A-80. Approved by Ferran on 24 Dec 2026; the merge waits for 53.7. |
 | 16 | 24 Dec 2026 | Added after the approval: I-01, I-09, I-10, I-11 and I-13 passed, then D-33 and D-41 (53.6); findings SF-55 to SF-57; A-67, A-69 and A-75 confirmed; SF-48 closed; 21 demonstration steps from Ferran's rides, D-32 and D-42 waived (IM-166). |
 | 17 | 28 Dec 2026 | Gallery on GitHub Pages (section 54): decision IM-167, A-81. |
+| 18 | 28 Dec 2026 | SL-17 (section 55): the energy in kcal, version 0.9.0; decisions IM-168 to IM-172, A-82; SL-17 in section 2. |
 
 ## Sources
 

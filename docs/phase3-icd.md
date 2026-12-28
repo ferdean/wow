@@ -1,6 +1,6 @@
 # Phase 3B — Interface Control Document (ICD)
 
-**Status:** approved; revision 8, 28 Dec 2026. Revision 8, at Ferran's request, names the second rider of the `[riders]` example Janneke instead of Anna. Revision 7 adds the interfaces of version 0.8.2 (Phase 5, section 53): Garmin Connect (new IF-14), the riders in IF-06, IF-09 and IF-10, and the Home Screen icon in IF-07. Approved by Ferran on 24 Dec 2026, together with revision 6. Revision 6 (25 Nov 2026) sets every built-in workout's targets in percent of FTP and adds eight built-ins (IF-13, 4.13), at Ferran's request of 25 Nov 2026. Revision 5, approved on 18 Nov 2026, applies the changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): the trainer session's retry and release rules and its spin-down events, the simulator's server methods, the ride state machine's events and actions as built, the journal's and `meta.json`'s fields, the display messages as built (among them the route message, `set_route`, `viewport` and `rtt_ms`), the HTTP details, header-based authentication and the upload fields, `settings.json` with the rider's weight and the route, the `routes` folder, `[web] listen` and `[system] led`, and the FIT fields of a ride along a route. Approved by Ferran, 11 Nov 2026, as part of Phase 3; revision 4, 11 Nov 2026, applied the changes Ferran approved with the Phase 4 findings: the idle finish of a paused ride, how a free ride starts, the `Clock` port with `sleep_until`, the timing messages of the display and the ride's `timing.jsonl`, `due_mono_ms` in the journal, rounding with halves up, the simulator's adapter fault, and display qualification by inspection. Revision 3 restructured Part 3B as an Interface Control Document at Ferran's request and applied his comments of 11 Nov: the unit-naming rule (AD-20), GATT client and server names (AD-21), recording that starts at the first pedal stroke (APP-301), and his ramp-test protocol (IF-13). Builds on the Phase 3A architecture (revision 7), the Phase 1 requirements (revision 10) and the Phase 2 record (revision 14).
+**Status:** revision 9, 28 Dec 2026, a draft until Ferran approves SL-17 (Phase 5, section 55): `kcal` in the ride screen and in the Summary's metrics (IF-06), and the calories of the Session and each Lap in the FIT file (IF-12), marked P7. Revision 8, approved, at Ferran's request, names the second rider of the `[riders]` example Janneke instead of Anna. Revision 7 adds the interfaces of version 0.8.2 (Phase 5, section 53): Garmin Connect (new IF-14), the riders in IF-06, IF-09 and IF-10, and the Home Screen icon in IF-07. Approved by Ferran on 24 Dec 2026, together with revision 6. Revision 6 (25 Nov 2026) sets every built-in workout's targets in percent of FTP and adds eight built-ins (IF-13, 4.13), at Ferran's request of 25 Nov 2026. Revision 5, approved on 18 Nov 2026, applies the changes Ferran approved during Phase 5 (Phase 5 sections 13.6, 16.5, 22.5, 29.5, 35.5, 41.5 and 47.5): the trainer session's retry and release rules and its spin-down events, the simulator's server methods, the ride state machine's events and actions as built, the journal's and `meta.json`'s fields, the display messages as built (among them the route message, `set_route`, `viewport` and `rtt_ms`), the HTTP details, header-based authentication and the upload fields, `settings.json` with the rider's weight and the route, the `routes` folder, `[web] listen` and `[system] led`, and the FIT fields of a ride along a route. Approved by Ferran, 11 Nov 2026, as part of Phase 3; revision 4, 11 Nov 2026, applied the changes Ferran approved with the Phase 4 findings: the idle finish of a paused ride, how a free ride starts, the `Clock` port with `sleep_until`, the timing messages of the display and the ride's `timing.jsonl`, `due_mono_ms` in the journal, rounding with halves up, the simulator's adapter fault, and display qualification by inspection. Revision 3 restructured Part 3B as an Interface Control Document at Ferran's request and applied his comments of 11 Nov: the unit-naming rule (AD-20), GATT client and server names (AD-21), recording that starts at the first pedal stroke (APP-301), and his ramp-test protocol (IF-13). Builds on the Phase 3A architecture (revision 7), the Phase 1 requirements (revision 11) and the Phase 2 record (revision 14).
 
 ## 1 Scope
 
@@ -929,11 +929,12 @@ export interface RideScreen {
   resistance_blocks: number[];      // blocks the rider set to resistance (IM-117)
   cadence_rpm: number | null;       // a trainer that declares cadence (APP-115)
   route: RouteLive | null;          // on a ride along a route (APP-909, APP-910)
+  kcal: number;                     // energy of the work recorded so far (APP-418, P7)
 }
 
 export interface Metrics {
   duration: number; avg_power: number | null; max_power: number | null;
-  np: number | null; intensity_factor: number | null; tss: number | null; work_kj: number;
+  np: number | null; intensity_factor: number | null; tss: number | null; work_kj: number; kcal: number;
   time_in_zone: number[]; avg_hr_bpm: number | null; max_hr_bpm: number | null;
 }
 export interface RiddenRoute { name: string; distance_m: number | null; ascent_m: number | null }
@@ -997,6 +998,7 @@ export type Down = Hello | Plan | RouteMap | View | Ack | Pong;
 | `width`, `height`, `points[].x`, `points[].y` | drawing units | 0 to 1000 | The route drawn north up, the larger side 1000 (IM-144) |
 | `rider_kg` | kg | 40 to 150 | APP-709 |
 | `work_kj` | kJ | ≥ 0 | — |
+| `kcal` | kcal | ≥ 0, whole | Table M's energy, from the work (APP-418, APP-411; P7) |
 | `time_in_zone` | s per zone | 6 values | Table M |
 | `intensity_factor` | ratio | ≥ 0 | NP / FTP |
 | `tss` | points | ≥ 0 | Table M |
@@ -1493,8 +1495,8 @@ flowchart TB
 | File Creator, Device Info | software version from the app version (major × 100 + minor); Device Info product name "WitchesOnWheels \<version\>" | APP-815 |
 | Event | timer start at the first power and at Resume; timer stop_all at Pause and Finish. No Record while paused | APP-301, APP-604 |
 | Record | timestamp, power, heart rate, cadence (with a sensor), target power; a missing value is left out, never 0. On a route also `distance`, `speed` and `enhanced_speed`, `altitude` and `enhanced_altitude`, `position_lat` and `position_long` in semicircles (2³¹ per 180°) | APP-601, APP-603, APP-904 |
-| Lap | start time, timestamp, total elapsed and timer time, average and maximum power and heart rate; one per step. On a route also distance, average and maximum speed | APP-605, APP-904 |
-| Session | sport cycling, sub-sport indoor cycling (6), or virtual activity (58) on a route; start time (the first power), totals, normalized power, intensity factor, training stress score, threshold power, total work, heart-rate averages. On a route also total distance, average and maximum speed (and their enhanced fields), `total_ascent`, `total_descent` | APP-601, APP-606, APP-904 |
+| Lap | start time, timestamp, total elapsed and timer time, average and maximum power and heart rate, total work and total calories (P7); one per step. On a route also distance, average and maximum speed | APP-605, APP-618, APP-904 |
+| Session | sport cycling, sub-sport indoor cycling (6), or virtual activity (58) on a route; start time (the first power), totals, normalized power, intensity factor, training stress score, threshold power, total work, total calories (table M's energy, P7), heart-rate averages. On a route also total distance, average and maximum speed (and their enhanced fields), `total_ascent`, `total_descent` | APP-601, APP-606, APP-904 |
 | Activity | timestamp, local timestamp, number of sessions 1, total timer time | — |
 
 Field names and scales are those of the SDK's profile (RD-08), which the encoder applies itself. Target power is developer field 0 `target_power` (uint16, W), declared with `developer_data_id` and `field_description` (IM-48); whether intervals.icu and Garmin Connect show it stays open (A-28, OP-6). FIT time has whole seconds, so a lap starting at 200.5 s starts at 200 s in the file. Without a route the file has no speed, distance, altitude or position (IM-135).
@@ -1657,9 +1659,9 @@ The Phase 4 test plan (RD-15) maps every requirement to the tests, ride checks, 
 | 1 Devices and connection (APP-101 to APP-117) | IF-01, IF-02, IF-03, IF-05 |
 | 2 Workouts (APP-201 to APP-211) | IF-08, IF-13 |
 | 3 Running a ride (APP-301 to APP-320) | IF-01, IF-04, IF-05 |
-| 4 Display and controls (APP-401 to APP-417) | IF-06, IF-07 |
+| 4 Display and controls (APP-401 to APP-418) | IF-06, IF-07 |
 | 5 Calibration (APP-501 to APP-506) | IF-01 (S-5), IF-06 |
-| 6 Recording, metrics and upload (APP-601 to APP-617) | IF-08, IF-09, IF-12, IF-14 |
+| 6 Recording, metrics and upload (APP-601 to APP-618) | IF-08, IF-09, IF-12, IF-14 |
 | 7 Settings (APP-701 to APP-710) | IF-06, IF-10, IF-14 |
 | 8 Timing, reliability, logging, security (APP-801 to APP-831) | IF-01, IF-04, IF-06, IF-09, IF-10, IF-11 |
 | 9 Routes (APP-901 to APP-910) | IF-06, IF-09, IF-10, IF-12 |
@@ -1708,6 +1710,7 @@ Statuses as of revision 4. Phase 5 confirmed A-55 (16.3), A-60 (13.1) and A-61 (
 | 6 | 25 Nov 2026 | At Ferran's request: every built-in workout in percent of FTP (4.13.1); the ramp test in percent of FTP, the same watts at FTP 250 (4.13.2); eight new built-ins, and the S2 session "30/30 and a surge" moved to the tests (new 4.13.3); IF-13's qualification (5); RD-18 to RD-21; Phase 1 revision 9. Approved by Ferran on 24 Dec 2026, with revision 7. |
 | 7 | 24 Dec 2026 | Version 0.8.2 (Phase 5, section 53): new IF-14 Garmin Connect (4.14); `riders`, `garmin_upload`, `garmin_upload_on`, `garmin_signed_in`, `garmin_upload_retry` and `rider_choose` (4.6); the icon's paths (4.7); uploads by the ride's rider (4.8.3); `meta.json`'s Garmin fields and `rider` (4.9.1); the token file, `[riders]`, `rider.json` and `riders/<id>/` (4.10); RD-22. Approved by Ferran on 24 Dec 2026, with revision 6. |
 | 8 | 28 Dec 2026 | The second rider of the `[riders]` example is Janneke instead of Anna. |
+| 9 | 28 Dec 2026 | SL-17 (Phase 5, section 55): `kcal` in `RideScreen` and `Metrics` (IF-06); total calories in the FIT Session and Laps (IF-12). |
 
 ## Sources
 
@@ -1737,7 +1740,7 @@ Statuses as of revision 4. Phase 5 confirmed A-55 (16.3), A-60 (13.1) and A-61 (
 - Phase 5 implementation, revision 16: `docs/phase5-implementation.md`
 - Phase 4 test plan, revision 6: `docs/phase4-test-plan.md`
 - Phase 3A architecture, revision 7: `docs/phase3-arch.md`
-- Phase 3C display design, revision 5: `docs/phase3-display.md`
+- Phase 3C display design, revision 6: `docs/phase3-display.md`
 - Phase 2 record, revision 14: `docs/phase2-spikes.md`
 - Phase 1 requirements, revision 10: `docs/phase1-requirements.md`
 - Phase 0 record, revision 3: `docs/phase0-discovery.md`
