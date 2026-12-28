@@ -1,6 +1,6 @@
 # Phase 5 — Implementation
 
-**Status:** approved, revision 16, 24 Dec 2026. Revision 16 records version 0.8.2 as slice SL-15 (section 53): the upload to Garmin Connect, riders who share the trainer, the built-in workouts in percent of FTP, the logo and the Home Screen icon, built on `feature/garmin-upload` after Phase 5 closed; **approved by Ferran on 24 Dec 2026**, the merge into `main` still waiting for the points of 53.7. **Phase 5 is closed** for SL-01 to SL-14 (Ferran, 18 Nov 2026; section 51). Revision 15 records the documentation revision of the same day (section 52): the approved document changes applied, every phase document moved into `docs/`, and the PDF tool; **approved by Ferran on 18 Nov 2026** and closed. The slice plan; SL-01 (Bluetooth foundation) and SL-02 (first ride on screen) built, tested on the Pi and **approved by Ferran on 13 Nov 2026** (section 13). SL-03 (recording, FIT) and SL-04 (workouts) planned, built, ridden on the Pi on 13 Nov and **approved by Ferran on 14 Nov 2026** (sections 14 to 19). SL-05 (ride controls) and SL-06 (dropouts, reconnect) planned, built and gated on the laptop, first ridden on the simulator and **approved by Ferran on 15 Nov 2026** (sections 20 to 26); their rides move to the next Pi session. SL-07 (crash recovery, service), SL-08 (upload, history) and SL-09 (calibration) (sections 27 to 32), and SL-10 (settings, housekeeping), SL-11 (display finish) and SL-12 (endurance, close-out) (sections 33 to 38) planned, built and gated, and **approved by Ferran on 16 Nov 2026**; their Pi steps are the closing checks. SL-13 (route simulation) planned, built and gated on 17 Nov 2026 with the closing checks waived for it (sections 39 to 44); SL-14 (route screen), added by Ferran the same day, planned, built and gated (sections 45 to 50); app version 0.8.0, the version that goes to V&V. SL-13 and SL-14 **approved by Ferran on 18 Nov 2026**, with Phase 5 closed; their Pi steps join the closing checks. Builds on the Phase 1 requirements (revision 7), the Phase 3A architecture (revision 5), the ICD (revision 4) and the Phase 4 test plan (revision 2).
+**Status:** revision 17, 28 Dec 2026, a draft until Ferran approves section 54, the gallery on GitHub Pages. Revision 16, approved, records version 0.8.2 as slice SL-15 (section 53): the upload to Garmin Connect, riders who share the trainer, the built-in workouts in percent of FTP, the logo and the Home Screen icon, built on `feature/garmin-upload` after Phase 5 closed; **approved by Ferran on 24 Dec 2026**, the merge into `main` still waiting for the points of 53.7. **Phase 5 is closed** for SL-01 to SL-14 (Ferran, 18 Nov 2026; section 51). Revision 15 records the documentation revision of the same day (section 52): the approved document changes applied, every phase document moved into `docs/`, and the PDF tool; **approved by Ferran on 18 Nov 2026** and closed. The slice plan; SL-01 (Bluetooth foundation) and SL-02 (first ride on screen) built, tested on the Pi and **approved by Ferran on 13 Nov 2026** (section 13). SL-03 (recording, FIT) and SL-04 (workouts) planned, built, ridden on the Pi on 13 Nov and **approved by Ferran on 14 Nov 2026** (sections 14 to 19). SL-05 (ride controls) and SL-06 (dropouts, reconnect) planned, built and gated on the laptop, first ridden on the simulator and **approved by Ferran on 15 Nov 2026** (sections 20 to 26); their rides move to the next Pi session. SL-07 (crash recovery, service), SL-08 (upload, history) and SL-09 (calibration) (sections 27 to 32), and SL-10 (settings, housekeeping), SL-11 (display finish) and SL-12 (endurance, close-out) (sections 33 to 38) planned, built and gated, and **approved by Ferran on 16 Nov 2026**; their Pi steps are the closing checks. SL-13 (route simulation) planned, built and gated on 17 Nov 2026 with the closing checks waived for it (sections 39 to 44); SL-14 (route screen), added by Ferran the same day, planned, built and gated (sections 45 to 50); app version 0.8.0, the version that goes to V&V. SL-13 and SL-14 **approved by Ferran on 18 Nov 2026**, with Phase 5 closed; their Pi steps join the closing checks. Builds on the Phase 1 requirements (revision 7), the Phase 3A architecture (revision 5), the ICD (revision 4) and the Phase 4 test plan (revision 2).
 
 ## 1 How Phase 5 works
 
@@ -1753,6 +1753,39 @@ Do you approve SL-15 as built, version 0.8.2 in place of 0.8.0 as the version fo
 
 **Approved by Ferran on 24 Dec 2026**, SL-15 as built. The merge is not ready: points 2 to 4 of 53.7 are open.
 
+## 54 Gallery on GitHub Pages, 28 Dec 2026
+
+On 21 Dec 2026 Ferran asked for a demo of the display that he can open away from the home Wi-Fi, and on 28 Dec he chose GitHub Pages. The gallery (IM-138) needs no Pi, so the demo is the gallery built for the site's `/wow/` path. No code of the app changes, so the results of 53.6 still hold.
+
+### 54.1 What it contains
+
+| File | Content |
+|------|---------|
+| `.github/workflows/pages.yml` | On a push to `main` or `feature/garmin-upload`, or by hand: `npm ci` and `vite build --base=/wow/ --outDir ../build/pages` in `display/`, then the deployment to GitHub Pages. Every action is pinned to a commit. |
+| `README.md` | "Gallery": the demo's address and the one-time set-up in the repository's settings |
+
+The site is public. It shows only the test data of `testdata/display`, which the public repository already holds.
+
+### 54.2 Decisions
+
+| ID | Decision | Why |
+|----|----------|-----|
+| IM-167 | The demo is the gallery, built by a workflow that gives Vite the path and the output folder on the command line. No code of the app changes, and nothing under `build/` is committed. The plain address keeps "Connecting to the Pi…"; opening the gallery there by default waits for a version after the release. | The inspections of 53.6 hold only while no code of the app changes before the release, and the gallery already works without a connection. |
+
+### 54.3 Assumptions
+
+| ID | Assumption | Status | How it gets checked |
+|----|-----------|--------|---------------------|
+| A-81 | GitHub's `github-pages` environment lets only `main` deploy until `feature/garmin-upload` is added to its deployment branches. | Open | The first run on the branch |
+
+### 54.4 Verification on 28 Dec 2026
+
+In the workspace, on `c51412d`: the workflow's install and build steps ran as written, and the output, served under `/wow/` by a plain file server, showed the gallery's list and its states (`start_riders`, `ride_route`) in Chrome at 402 × 874, with no Pi. Still open: the run on GitHub and the page on the iPhone off the home Wi-Fi.
+
+### 54.5 Approval question
+
+Do you approve section 54, the gallery on GitHub Pages as built, with IM-167 and A-81?
+
 ## Change log
 
 | Rev. | Date | Change |
@@ -1775,6 +1808,7 @@ Do you approve SL-15 as built, version 0.8.2 in place of 0.8.0 as the version fo
 | 15 | 18 Nov 2026 | Documentation revision approved by Ferran and closed. |
 | 16 | 24 Dec 2026 | SL-15, version 0.8.2 (section 53): Garmin Connect upload, riders, built-ins in percent of FTP, logo and icon; decisions IM-159 to IM-165; findings SF-52 to SF-54; A-73 to A-80. Approved by Ferran on 24 Dec 2026; the merge waits for 53.7. |
 | 16 | 24 Dec 2026 | Added after the approval: I-01, I-09, I-10, I-11 and I-13 passed, then D-33 and D-41 (53.6); findings SF-55 to SF-57; A-67, A-69 and A-75 confirmed; SF-48 closed; 21 demonstration steps from Ferran's rides, D-32 and D-42 waived (IM-166). |
+| 17 | 28 Dec 2026 | Gallery on GitHub Pages (section 54): decision IM-167, A-81. |
 
 ## Sources
 

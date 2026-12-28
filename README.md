@@ -137,6 +137,8 @@ Choose the route on Pre-ride (it stays chosen until you change it). The Summary 
 
 `https://wow.local/#gallery` (`:8443` on the laptop) lists every screen state the tests know (`testdata/display`) and shows each one through the real screens, on the phone; nothing is sent to the Pi. Swipe back to return to the list. It is how DS-8 (D-30, D-31) and the walk-through I-14 to I-20 are done.
 
+The same gallery is published as a demo at `https://ferdean.github.io/wow/#gallery`, reachable from anywhere. `.github/workflows/pages.yml` builds the display for the `/wow/` path and deploys it on every push to `main` or `feature/garmin-upload`, or by hand from the Actions tab. The plain address `https://ferdean.github.io/wow/` stays on "Connecting to the Pi…": there is no Pi behind it. One-time set-up: Settings → Pages → Source: GitHub Actions; for a branch other than `main`, also Settings → Environments → `github-pages` → add the branch to the deployment branches.
+
 ## Gate
 
 ```
