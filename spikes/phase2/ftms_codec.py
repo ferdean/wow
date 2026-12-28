@@ -12,6 +12,7 @@ REQUEST_CONTROL = 0x00
 SET_RESISTANCE = 0x04
 SET_POWER = 0x05
 START_RESUME = 0x07
+SET_SIMULATION = 0x11
 SPIN_DOWN = 0x13
 SPIN_DOWN_START = 0x01
 RESPONSE = 0x80
@@ -29,6 +30,7 @@ RESULTS = {
     NO_RESPONSE: "no response",
 }
 
+STATUS_SIMULATION = 0x12
 STATUS_SPIN_DOWN = 0x14
 SPIN_DOWN_STATUS = {
     0x01: "requested",
@@ -196,6 +198,11 @@ def describe_status(data: bytes) -> str:
     name = STATUS.get(code, f"status {code:#04x}")
     if code == STATUS_SPIN_DOWN and params:
         return f"{name}: {SPIN_DOWN_STATUS.get(params[0], hex(params[0]))}"
+    if code == STATUS_SIMULATION and len(params) >= SIMULATION_BYTES:
+        sim = decode_simulation(params)
+        return (f"{name}: grade {sim.grade_pct:.2f} %, wind "
+                f"{sim.wind_mps:.3f} m/s, crr {sim.crr:.4f}, "
+                f"cw {sim.cw_kg_m:.2f} kg/m")
     if code == 0x08 and len(params) >= 2:
         watts = int.from_bytes(params[:2], "little", signed=True)
         return f"{name}: {watts} W"
@@ -218,6 +225,32 @@ def decode_features(data: bytes) -> tuple[int, int]:
 
 def power_command(watts: int) -> bytes:
     return bytes([SET_POWER]) + watts.to_bytes(2, "little", signed=True)
+
+
+SIMULATION_FORMAT = "<hhBB"
+SIMULATION_BYTES = struct.calcsize(SIMULATION_FORMAT)
+
+
+@dataclass(frozen=True)
+class Simulation:
+    """FTMS 1.0, Table 4.20: wind, grade, rolling and wind resistance."""
+
+    grade_pct: float
+    wind_mps: float = 0.0
+    crr: float = 0.004
+    cw_kg_m: float = 0.51
+
+
+def simulation_command(sim: Simulation) -> bytes:
+    return bytes([SET_SIMULATION]) + struct.pack(
+        SIMULATION_FORMAT, round(sim.wind_mps * 1000),
+        round(sim.grade_pct * 100), round(sim.crr * 10000),
+        round(sim.cw_kg_m * 100))
+
+
+def decode_simulation(params: bytes) -> Simulation:
+    wind, grade, crr, cw = struct.unpack_from(SIMULATION_FORMAT, params)
+    return Simulation(grade / 100, wind / 1000, crr / 10000, cw / 100)
 
 
 def resistance_command(raw: int, size: int) -> bytes:

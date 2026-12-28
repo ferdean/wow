@@ -1,4 +1,4 @@
-"""Phase 2 trainer spikes S1-S5. Throwaway: not app code."""
+"""Phase 2 trainer spikes S1-S5 and SL-18 spikes V-1 to V-3. Throwaway."""
 
 from __future__ import annotations
 
@@ -21,8 +21,9 @@ from bleak.exc import BleakError
 
 import bluez_release
 import ftms_codec as codec
+import sl18
 
-VERSION = "spike-0.1.4"
+VERSION = "spike-0.2.0"
 
 FEATURE = codec.sig_uuid(0x2ACC)
 INDOOR_BIKE = codec.sig_uuid(0x2AD2)
@@ -356,6 +357,10 @@ class Trainer(Link):
         result, _ = await self.command(codec.power_command(watts))
         return result
 
+    async def set_simulation(self, sim: codec.Simulation) -> int:
+        result, _ = await self.command(codec.simulation_command(sim))
+        return result
+
     async def set_resistance(self, raw: int) -> int:
         sizes = (self.resistance_size,) if self.resistance_size else (1, 2)
         result = codec.NO_RESPONSE
@@ -672,6 +677,127 @@ async def cmd_ride(args: argparse.Namespace, log: RunLog) -> None:
         await asyncio.sleep(args.minutes * 60)
 
 
+class Now:
+    """The phase running and the ERG target last sent, for the sampler."""
+
+    def __init__(self) -> None:
+        self.phase = ""
+        self.target: int | None = None
+
+
+async def sample_rows(live: Live, now: Now, rows: list[sl18.Row],
+                      started: float) -> None:
+    tick = started
+    while True:
+        tick += 1.0
+        await sleep_until(tick)
+        if now.phase:
+            rows.append(sl18.Row(tick - started, now.phase,
+                                 live.get("ibd.power_w"),
+                                 live.get("ibd.speed_kmh"), now.target))
+
+
+def finish(log: RunLog, rows: list[sl18.Row], phases: list[sl18.Phase],
+           settle: float) -> None:
+    summaries = sl18.summarise(rows, phases, settle)
+    print()
+    for line in sl18.table(summaries):
+        print(line)
+    log.event("summary", settle_s=settle,
+              phases=[vars(s) for s in summaries])
+    log.event("rows", rows=[vars(r) for r in rows])
+
+
+def simulation(args: argparse.Namespace, grade: float) -> codec.Simulation:
+    return codec.Simulation(grade, 0.0, args.crr, args.cw)
+
+
+async def cmd_slope(args: argparse.Namespace, log: RunLog) -> None:
+    phases = sl18.slope_phases(sl18.numbers(args.grades), args.hold)
+    rows: list[sl18.Row] = []
+    now = Now()
+    async with Session(args, log) as session:
+        await session.take_control()
+        session.watch(sample_rows(session.live, now, rows, time.monotonic()))
+        for phase in phases:
+            assert phase.grade_pct is not None
+            sim = simulation(args, phase.grade_pct)
+            result = await session.trainer.set_simulation(sim)
+            report(f"Set Indoor Bike Simulation {phase.label}", result)
+            log.event("phase", label=phase.label, result=result,
+                      sent=codec.simulation_command(sim).hex())
+            now.phase = phase.label
+            session.banner.show(f"V-1 {phase.label}: same gear, same "
+                                f"cadence ({args.cadence} rpm)", phase.seconds)
+            await asyncio.sleep(phase.seconds)
+        now.phase = ""
+    finish(log, rows, phases, args.settle)
+
+
+async def cmd_virtual(args: argparse.Namespace, log: RunLog) -> None:
+    rider = sl18.Rider(args.mass, args.cda, args.crr)
+    phases = sl18.virtual_phases(sl18.numbers(args.gears), args.grade,
+                                 args.hold)
+    rows: list[sl18.Row] = []
+    now = Now()
+    async with Session(args, log) as session:
+        trainer = session.trainer
+        await session.take_control()
+        session.watch(sample_rows(session.live, now, rows, time.monotonic()))
+        for phase in phases:
+            assert phase.gear is not None and phase.grade_pct is not None
+            now.phase = phase.label
+            session.banner.show(f"V-2 {phase.label}: ride it like a climb",
+                                phase.seconds)
+            log.event("phase", label=phase.label, gear=phase.gear,
+                      grade_pct=phase.grade_pct)
+            end = time.monotonic() + phase.seconds
+            tick = time.monotonic()
+            while time.monotonic() < end:
+                speed = session.live.get("ibd.speed_kmh")
+                if speed is not None:
+                    target = sl18.virtual_target(
+                        speed, phase.gear, phase.grade_pct, rider,
+                        args.max_watts)
+                    if target != now.target:
+                        result = await trainer.set_power(target)
+                        log.event("virtual_target", watts=target,
+                                  speed_kmh=speed, result=result)
+                        now.target = target
+                tick += 1.0
+                await sleep_until(tick)
+        now.phase = ""
+    finish(log, rows, phases, args.settle)
+
+
+async def cmd_speed(args: argparse.Namespace, log: RunLog) -> None:
+    phases = sl18.speed_phases(sl18.numbers(args.watts),
+                               sl18.numbers(args.grades), args.hold)
+    rows: list[sl18.Row] = []
+    now = Now()
+    async with Session(args, log) as session:
+        trainer = session.trainer
+        await session.take_control()
+        session.watch(sample_rows(session.live, now, rows, time.monotonic()))
+        for phase in phases:
+            if phase.watts is not None:
+                result = await trainer.set_power(phase.watts)
+                now.target = phase.watts
+            else:
+                assert phase.grade_pct is not None
+                result = await trainer.set_simulation(
+                    simulation(args, phase.grade_pct))
+                now.target = None
+            report(phase.label, result)
+            log.event("phase", label=phase.label, result=result)
+            now.phase = phase.label
+            session.banner.show(f"V-3 {phase.label}: hold {args.cadence} rpm "
+                                "in the same gear", phase.seconds)
+            await asyncio.sleep(phase.seconds)
+        now.phase = ""
+    finish(log, rows, phases, args.settle)
+
+
 async def after(seconds: float, action: Callable[[], Awaitable[None]]) -> None:
     await asyncio.sleep(seconds)
     await action()
@@ -690,6 +816,9 @@ COMMANDS: dict[str, Callable[[argparse.Namespace, RunLog],
     "steps": cmd_steps,
     "spindown": cmd_spindown,
     "ride": cmd_ride,
+    "slope": cmd_slope,
+    "virtual": cmd_virtual,
+    "speed": cmd_speed,
 }
 
 
@@ -716,7 +845,10 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     for name, text in (("contact", "S1 first contact"),
                        ("steps", "S2 ERG step response"),
                        ("spindown", "S3 spin-down"),
-                       ("ride", "S4/S5 steady ERG ride with dropouts")):
+                       ("ride", "S4/S5 steady ERG ride with dropouts"),
+                       ("slope", "V-1 slope through op code 0x11"),
+                       ("virtual", "V-2 virtual gears through ERG targets"),
+                       ("speed", "V-3 reported speed in ERG and slope")):
         command = sub.add_parser(name, help=text)
         command.add_argument("--trainer", default=os.environ.get(
             "WOW_TRAINER"), required="WOW_TRAINER" not in os.environ)
@@ -733,6 +865,25 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
             command.add_argument("--drop-at", type=float, action="append",
                                  default=[])
             command.add_argument("--crash-at", type=float)
+        if name in ("slope", "virtual", "speed"):
+            command.add_argument("--settle", type=float, default=20.0)
+            command.add_argument("--crr", type=float, default=0.004)
+            command.add_argument("--cw", type=float, default=0.51)
+            command.add_argument("--cadence", type=int, default=80)
+        if name == "slope":
+            command.add_argument("--grades", default="0,3,6,7,-2")
+            command.add_argument("--hold", type=float, default=60.0)
+        if name == "virtual":
+            command.add_argument("--gears", default="0.7,0.85,1.0")
+            command.add_argument("--grade", type=float, default=6.0)
+            command.add_argument("--hold", type=float, default=120.0)
+            command.add_argument("--mass", type=float, default=90.0)
+            command.add_argument("--cda", type=float, default=0.32)
+            command.add_argument("--max-watts", type=int, default=400)
+        if name == "speed":
+            command.add_argument("--watts", default="150,250")
+            command.add_argument("--grades", default="0,3")
+            command.add_argument("--hold", type=float, default=60.0)
     return parser.parse_args(argv)
 
 
