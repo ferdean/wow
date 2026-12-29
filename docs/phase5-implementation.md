@@ -1,6 +1,6 @@
 # Phase 5 — Implementation
 
-**Status:** approved, revision 19, 28 Dec 2026. Section 54, the gallery on GitHub Pages, and section 55, slice SL-17 (the energy in kcal, version 0.9.0), approved by Ferran on 29 Dec 2026; section 56, the spikes V-1 to V-3 for SL-18, waits for their results on the D100. Revision 16, approved, records version 0.8.2 as slice SL-15 (section 53): the upload to Garmin Connect, riders who share the trainer, the built-in workouts in percent of FTP, the logo and the Home Screen icon, built on `feature/garmin-upload` after Phase 5 closed; **approved by Ferran on 24 Dec 2026**, the merge into `main` still waiting for the points of 53.7. **Phase 5 is closed** for SL-01 to SL-14 (Ferran, 18 Nov 2026; section 51). Revision 15 records the documentation revision of the same day (section 52): the approved document changes applied, every phase document moved into `docs/`, and the PDF tool; **approved by Ferran on 18 Nov 2026** and closed. The slice plan; SL-01 (Bluetooth foundation) and SL-02 (first ride on screen) built, tested on the Pi and **approved by Ferran on 13 Nov 2026** (section 13). SL-03 (recording, FIT) and SL-04 (workouts) planned, built, ridden on the Pi on 13 Nov and **approved by Ferran on 14 Nov 2026** (sections 14 to 19). SL-05 (ride controls) and SL-06 (dropouts, reconnect) planned, built and gated on the laptop, first ridden on the simulator and **approved by Ferran on 15 Nov 2026** (sections 20 to 26); their rides move to the next Pi session. SL-07 (crash recovery, service), SL-08 (upload, history) and SL-09 (calibration) (sections 27 to 32), and SL-10 (settings, housekeeping), SL-11 (display finish) and SL-12 (endurance, close-out) (sections 33 to 38) planned, built and gated, and **approved by Ferran on 16 Nov 2026**; their Pi steps are the closing checks. SL-13 (route simulation) planned, built and gated on 17 Nov 2026 with the closing checks waived for it (sections 39 to 44); SL-14 (route screen), added by Ferran the same day, planned, built and gated (sections 45 to 50); app version 0.8.0, the version that goes to V&V. SL-13 and SL-14 **approved by Ferran on 18 Nov 2026**, with Phase 5 closed; their Pi steps join the closing checks. Builds on the Phase 1 requirements (revision 7), the Phase 3A architecture (revision 5), the ICD (revision 4) and the Phase 4 test plan (revision 2).
+**Status:** approved, revision 20, 29 Dec 2026. Revision 20, at Ferran's request, closes A-81 without a check. Section 54, the gallery on GitHub Pages, and section 55, slice SL-17 (the energy in kcal, version 0.9.0), approved by Ferran on 29 Dec 2026; section 56, the spikes V-1 to V-3 for SL-18, waits for their results on the D100. Revision 16, approved, records version 0.8.2 as slice SL-15 (section 53): the upload to Garmin Connect, riders who share the trainer, the built-in workouts in percent of FTP, the logo and the Home Screen icon, built on `feature/garmin-upload` after Phase 5 closed; **approved by Ferran on 24 Dec 2026**, the merge into `main` still waiting for the points of 53.7. **Phase 5 is closed** for SL-01 to SL-14 (Ferran, 18 Nov 2026; section 51). Revision 15 records the documentation revision of the same day (section 52): the approved document changes applied, every phase document moved into `docs/`, and the PDF tool; **approved by Ferran on 18 Nov 2026** and closed. The slice plan; SL-01 (Bluetooth foundation) and SL-02 (first ride on screen) built, tested on the Pi and **approved by Ferran on 13 Nov 2026** (section 13). SL-03 (recording, FIT) and SL-04 (workouts) planned, built, ridden on the Pi on 13 Nov and **approved by Ferran on 14 Nov 2026** (sections 14 to 19). SL-05 (ride controls) and SL-06 (dropouts, reconnect) planned, built and gated on the laptop, first ridden on the simulator and **approved by Ferran on 15 Nov 2026** (sections 20 to 26); their rides move to the next Pi session. SL-07 (crash recovery, service), SL-08 (upload, history) and SL-09 (calibration) (sections 27 to 32), and SL-10 (settings, housekeeping), SL-11 (display finish) and SL-12 (endurance, close-out) (sections 33 to 38) planned, built and gated, and **approved by Ferran on 16 Nov 2026**; their Pi steps are the closing checks. SL-13 (route simulation) planned, built and gated on 17 Nov 2026 with the closing checks waived for it (sections 39 to 44); SL-14 (route screen), added by Ferran the same day, planned, built and gated (sections 45 to 50); app version 0.8.0, the version that goes to V&V. SL-13 and SL-14 **approved by Ferran on 18 Nov 2026**, with Phase 5 closed; their Pi steps join the closing checks. Builds on the Phase 1 requirements (revision 7), the Phase 3A architecture (revision 5), the ICD (revision 4) and the Phase 4 test plan (revision 2).
 
 ## 1 How Phase 5 works
 
@@ -1777,7 +1777,7 @@ The site is public. It shows only the test data of `testdata/display`, which the
 
 | ID | Assumption | Status | How it gets checked |
 |----|-----------|--------|---------------------|
-| A-81 | GitHub's `github-pages` environment lets only `main` deploy until `feature/garmin-upload` is added to its deployment branches. | Open | The first run on the branch |
+| A-81 | GitHub's `github-pages` environment lets only `main` deploy until `feature/garmin-upload` is added to its deployment branches. | Closed without a check, 29 Dec 2026, at Ferran's request | — |
 
 ### 54.4 Verification on 28 Dec 2026
 
@@ -1787,7 +1787,7 @@ In the workspace, on `c51412d`: the workflow's install and build steps ran as wr
 
 Do you approve section 54, the gallery on GitHub Pages as built, with IM-167 and A-81?
 
-**Approved by Ferran on 29 Dec 2026**, as built. A-81 stays open until Ferran says whether the first run needed `feature/garmin-upload` added to the `github-pages` environment.
+**Approved by Ferran on 29 Dec 2026**, as built. A-81 closed without a check the same day, at his request.
 
 ## 55 SL-17: the energy in kcal, version 0.9.0, 28 Dec 2026
 
@@ -1930,6 +1930,7 @@ The results go into the Phase 2 record as a new section, and the chosen way into
 | 17 | 28 Dec 2026 | Gallery on GitHub Pages (section 54): decision IM-167, A-81. Approved by Ferran on 29 Dec 2026. |
 | 18 | 28 Dec 2026 | SL-17 (section 55): the energy in kcal, version 0.9.0; decisions IM-168 to IM-172, A-82; SL-17 in section 2. Approved by Ferran on 29 Dec 2026. |
 | 19 | 28 Dec 2026 | Spikes for SL-18 (section 56): V-1 to V-3, how to run them and what decides. |
+| 20 | 29 Dec 2026 | At Ferran's request: A-81 closed without a check (section 54.3). |
 
 ## Sources
 
