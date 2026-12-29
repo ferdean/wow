@@ -2,7 +2,7 @@
 
 Runs structured workouts on the Van Rysel D100 from a Raspberry Pi 5; the iPhone shows the ride. Requirements, architecture, interfaces and the test plan are the phase documents in `docs/`.
 
-**State:** Phase 5 closed on 18 Nov 2026: slices SL-01 to SL-14 built and approved, from the Bluetooth foundation to routes and the route screen. SL-15, version 0.8.2 (upload to Garmin Connect, riders who share the trainer), is approved and waits on `feature/garmin-upload` for its checks on the Pi before the merge (Phase 5, section 53.7). Then Phase 6, verification and validation, starts with the closing checks on the Pi. The phase documents in `docs/` have the details.
+**State:** Phase 5 closed on 18 Nov 2026: slices SL-01 to SL-14 built and approved, from the Bluetooth foundation to routes and the route screen. SL-15, version 0.8.2 (upload to Garmin Connect, riders who share the trainer), is approved and waits on `feature/garmin-upload` for its checks on the Pi before the merge (Phase 5, section 53.7). SL-17, version 0.9.0 (the energy in kcal), is approved on `feature/kcal` and merges after it (section 55). Then Phase 6, verification and validation, starts with the closing checks on the Pi. The phase documents in `docs/` have the details.
 
 ## Set-up
 
